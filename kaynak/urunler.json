@@ -1,0 +1,3580 @@
+{
+ "birdhouse": {
+  "tr": {
+   "title": "Kuş Evi",
+   "summary": "Tek bir 18 mm tahtadan yapılan klasik beşik çatılı kuş yuvası. Drenajı, havalandırması ve açılır temizlik kapağı sayesinde kuşlar onu yıllarca kullanabilir. İlk proje için ideal: yalnızca düz kesimler, iki pah ve basit vidalı birleşimler.",
+   "specs": [
+    [
+     "Taban ölçüsü",
+     "166 × 186 mm"
+    ],
+    [
+     "Yükseklik",
+     "260 mm"
+    ],
+    [
+     "Tahta",
+     "18 × 200 × 1600 mm"
+    ],
+    [
+     "Giriş deliği",
+     "Ø32 mm"
+    ],
+    [
+     "Zorluk",
+     "Başlangıç"
+    ],
+    [
+     "Yapım süresi",
+     "Yarım gün + kuruma"
+    ]
+   ],
+   "features": [
+    "Malzeme, alet ve vida listesi",
+    "Kesim yerleşimi ve kesim listesi",
+    "Her parçanın ölçülü çizimi",
+    "Adım adım montaj çizimleri",
+    "Kuş dostu: drenaj, hava, temizlik kapağı"
+   ],
+   "skill": "Başlangıç",
+   "hours": "Yaklaşık 4 saat",
+   "parts": 8,
+   "steps": 8,
+   "materials": 7
+  },
+  "en": {
+   "title": "Birdhouse",
+   "summary": "A classic gable-roof nest box made from one 3/4\" board. It has drainage, ventilation and a swinging cleaning door, so birds can use it year after year. A good first project: only straight cuts, two bevels and simple screwed joints.",
+   "specs": [
+    [
+     "Footprint",
+     "6-1/2\" × 7-1/2\""
+    ],
+    [
+     "Height",
+     "10-5/16\""
+    ],
+    [
+     "Board",
+     "1×8 board (3/4\" × 7-1/4\"), 6 ft"
+    ],
+    [
+     "Entrance hole",
+     "Ø1-1/8\""
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "Half a day + drying"
+    ]
+   ],
+   "features": [
+    "Material, tool and fixings list",
+    "Cutting layout and cut list",
+    "Dimensioned drawing of every part",
+    "Step-by-step assembly drawings",
+    "Bird-friendly: drainage, air flow, cleaning door"
+   ],
+   "skill": "Beginner",
+   "hours": "About 4 hours",
+   "parts": 8,
+   "steps": 8,
+   "materials": 7
+  },
+  "enM": {
+   "title": "Birdhouse",
+   "summary": "A classic gable-roof nest box made from one 18 mm board. It has drainage, ventilation and a swinging cleaning door, so birds can use it year after year. A good first project: only straight cuts, two bevels and simple screwed joints.",
+   "specs": [
+    [
+     "Footprint",
+     "166 × 186 mm"
+    ],
+    [
+     "Height",
+     "260 mm"
+    ],
+    [
+     "Board",
+     "18 × 200 × 1600 mm"
+    ],
+    [
+     "Entrance hole",
+     "Ø32 mm"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "Half a day + drying"
+    ]
+   ],
+   "features": [
+    "Material, tool and fixings list",
+    "Cutting layout and cut list",
+    "Dimensioned drawing of every part",
+    "Step-by-step assembly drawings",
+    "Bird-friendly: drainage, air flow, cleaning door"
+   ],
+   "skill": "Beginner",
+   "hours": "About 4 hours",
+   "parts": 8,
+   "steps": 8,
+   "materials": 7
+  }
+ },
+ "bookshelf": {
+  "tr": {
+   "title": "Kitaplık",
+   "summary": "Bazalı, arkalıklı ve duvara sabitlenen sağlam, sade bir kitaplık. Gözler standart kitap boyuna göre ayarlı.",
+   "specs": [
+    [
+     "Genel ölçü",
+     "800 × 286 × 1800 mm"
+    ],
+    [
+     "Malzeme",
+     "Kontrplak, 18 mm"
+    ],
+    [
+     "Parça",
+     "6 (11 adet)"
+    ],
+    [
+     "Montaj adımı",
+     "7"
+    ],
+    [
+     "Zorluk",
+     "Başlangıç"
+    ],
+    [
+     "Yapım süresi",
+     "Yaklaşık 6 saat"
+    ]
+   ],
+   "features": [
+    "Malzeme, alet ve vida listesi",
+    "Kesim yerleşimi ve kesim listesi",
+    "Her parçanın ölçülü çizimi",
+    "Adım adım montaj çizimleri",
+    "Sorun giderme ve bakım rehberi"
+   ],
+   "skill": "Başlangıç",
+   "hours": "Yaklaşık 6 saat",
+   "parts": 6,
+   "steps": 7,
+   "materials": 9
+  },
+  "en": {
+   "title": "Bookshelf",
+   "summary": "A sturdy, simple bookcase with a plinth, a back panel and wall fixing. Shelf spacing suits standard books.",
+   "specs": [
+    [
+     "Overall size",
+     "30\" × 12-1/4\" × 72\""
+    ],
+    [
+     "Material",
+     "Plywood, 3/4\""
+    ],
+    [
+     "Parts",
+     "6 (11 pieces)"
+    ],
+    [
+     "Assembly steps",
+     "7"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 6 hours"
+    ]
+   ],
+   "features": [
+    "Material, tool and fixings list",
+    "Cutting layout and cut list",
+    "Dimensioned drawing of every part",
+    "Step-by-step assembly drawings",
+    "Troubleshooting and care guide"
+   ],
+   "skill": "Beginner",
+   "hours": "About 6 hours",
+   "parts": 6,
+   "steps": 7,
+   "materials": 9
+  },
+  "enM": {
+   "title": "Bookshelf",
+   "summary": "A sturdy, simple bookcase with a plinth, a back panel and wall fixing. Shelf spacing suits standard books.",
+   "specs": [
+    [
+     "Overall size",
+     "800 × 286 × 1800 mm"
+    ],
+    [
+     "Material",
+     "Plywood, 18 mm"
+    ],
+    [
+     "Parts",
+     "6 (11 pieces)"
+    ],
+    [
+     "Assembly steps",
+     "7"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 6 hours"
+    ]
+   ],
+   "features": [
+    "Material, tool and fixings list",
+    "Cutting layout and cut list",
+    "Dimensioned drawing of every part",
+    "Step-by-step assembly drawings",
+    "Troubleshooting and care guide"
+   ],
+   "skill": "Beginner",
+   "hours": "About 6 hours",
+   "parts": 6,
+   "steps": 7,
+   "materials": 9
+  }
+ },
+ "table": {
+  "tr": {
+   "title": "Orta Sehpa",
+   "summary": "Kare ayaklı, kayıtlı klasik bir orta sehpa.",
+   "specs": [
+    [
+     "Genel ölçü",
+     "1000 × 550 × 450 mm"
+    ],
+    [
+     "Malzeme",
+     "Çam, 18 mm"
+    ],
+    [
+     "Parça",
+     "4 (9 adet)"
+    ],
+    [
+     "Montaj adımı",
+     "5"
+    ],
+    [
+     "Zorluk",
+     "Başlangıç"
+    ],
+    [
+     "Yapım süresi",
+     "Yaklaşık 6 saat"
+    ]
+   ],
+   "features": [
+    "Malzeme, alet ve vida listesi",
+    "Kesim yerleşimi ve kesim listesi",
+    "Her parçanın ölçülü çizimi",
+    "Adım adım montaj çizimleri",
+    "Sorun giderme ve bakım rehberi"
+   ],
+   "skill": "Başlangıç",
+   "hours": "Yaklaşık 6 saat",
+   "parts": 4,
+   "steps": 5,
+   "materials": 6
+  },
+  "en": {
+   "title": "Coffee Table",
+   "summary": "A classic coffee table with square legs and aprons.",
+   "specs": [
+    [
+     "Overall size",
+     "42\" × 22\" × 18\""
+    ],
+    [
+     "Material",
+     "Pine, 3/4\""
+    ],
+    [
+     "Parts",
+     "4 (9 pieces)"
+    ],
+    [
+     "Assembly steps",
+     "5"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 6 hours"
+    ]
+   ],
+   "features": [
+    "Material, tool and fixings list",
+    "Cutting layout and cut list",
+    "Dimensioned drawing of every part",
+    "Step-by-step assembly drawings",
+    "Troubleshooting and care guide"
+   ],
+   "skill": "Beginner",
+   "hours": "About 6 hours",
+   "parts": 4,
+   "steps": 5,
+   "materials": 7
+  },
+  "enM": {
+   "title": "Coffee Table",
+   "summary": "A classic coffee table with square legs and aprons.",
+   "specs": [
+    [
+     "Overall size",
+     "1000 × 550 × 450 mm"
+    ],
+    [
+     "Material",
+     "Pine, 18 mm"
+    ],
+    [
+     "Parts",
+     "4 (9 pieces)"
+    ],
+    [
+     "Assembly steps",
+     "5"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 6 hours"
+    ]
+   ],
+   "features": [
+    "Material, tool and fixings list",
+    "Cutting layout and cut list",
+    "Dimensioned drawing of every part",
+    "Step-by-step assembly drawings",
+    "Troubleshooting and care guide"
+   ],
+   "skill": "Beginner",
+   "hours": "About 6 hours",
+   "parts": 4,
+   "steps": 5,
+   "materials": 6
+  }
+ },
+ "stool": {
+  "tr": {
+   "title": "Tabure",
+   "summary": "Dört ayaklı, sağlam bir oturma taburesi.",
+   "specs": [
+    [
+     "Genel ölçü",
+     "350 × 350 × 450 mm"
+    ],
+    [
+     "Malzeme",
+     "Kayın, 22 mm"
+    ],
+    [
+     "Parça",
+     "4 (9 adet)"
+    ],
+    [
+     "Montaj adımı",
+     "5"
+    ],
+    [
+     "Zorluk",
+     "Başlangıç"
+    ],
+    [
+     "Yapım süresi",
+     "Yaklaşık 4 saat"
+    ]
+   ],
+   "features": [
+    "Malzeme, alet ve vida listesi",
+    "Kesim yerleşimi ve kesim listesi",
+    "Her parçanın ölçülü çizimi",
+    "Adım adım montaj çizimleri",
+    "Sorun giderme ve bakım rehberi"
+   ],
+   "skill": "Başlangıç",
+   "hours": "Yaklaşık 4 saat",
+   "parts": 4,
+   "steps": 5,
+   "materials": 6
+  },
+  "en": {
+   "title": "Stool",
+   "summary": "A sturdy four-legged stool.",
+   "specs": [
+    [
+     "Overall size",
+     "14\" × 14\" × 18\""
+    ],
+    [
+     "Material",
+     "Maple, 3/4\""
+    ],
+    [
+     "Parts",
+     "4 (9 pieces)"
+    ],
+    [
+     "Assembly steps",
+     "5"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 4 hours"
+    ]
+   ],
+   "features": [
+    "Material, tool and fixings list",
+    "Cutting layout and cut list",
+    "Dimensioned drawing of every part",
+    "Step-by-step assembly drawings",
+    "Troubleshooting and care guide"
+   ],
+   "skill": "Beginner",
+   "hours": "About 4 hours",
+   "parts": 4,
+   "steps": 5,
+   "materials": 7
+  },
+  "enM": {
+   "title": "Stool",
+   "summary": "A sturdy four-legged stool.",
+   "specs": [
+    [
+     "Overall size",
+     "350 × 350 × 450 mm"
+    ],
+    [
+     "Material",
+     "Beech, 22 mm"
+    ],
+    [
+     "Parts",
+     "4 (9 pieces)"
+    ],
+    [
+     "Assembly steps",
+     "5"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 4 hours"
+    ]
+   ],
+   "features": [
+    "Material, tool and fixings list",
+    "Cutting layout and cut list",
+    "Dimensioned drawing of every part",
+    "Step-by-step assembly drawings",
+    "Troubleshooting and care guide"
+   ],
+   "skill": "Beginner",
+   "hours": "About 4 hours",
+   "parts": 4,
+   "steps": 5,
+   "materials": 6
+  }
+ },
+ "chest": {
+  "tr": {
+   "title": "Ahşap Sandık",
+   "summary": "Menteşeli kapaklı, çok amaçlı ahşap sandık.",
+   "specs": [
+    [
+     "Genel ölçü",
+     "500 × 300 × 298 mm"
+    ],
+    [
+     "Malzeme",
+     "Çam, 18 mm"
+    ],
+    [
+     "Parça",
+     "5 (6 adet)"
+    ],
+    [
+     "Montaj adımı",
+     "5"
+    ],
+    [
+     "Zorluk",
+     "Başlangıç"
+    ],
+    [
+     "Yapım süresi",
+     "Yaklaşık 5 saat"
+    ]
+   ],
+   "features": [
+    "Malzeme, alet ve vida listesi",
+    "Kesim yerleşimi ve kesim listesi",
+    "Her parçanın ölçülü çizimi",
+    "Adım adım montaj çizimleri",
+    "Sorun giderme ve bakım rehberi"
+   ],
+   "skill": "Başlangıç",
+   "hours": "Yaklaşık 5 saat",
+   "parts": 5,
+   "steps": 5,
+   "materials": 6
+  },
+  "en": {
+   "title": "Wooden Chest",
+   "summary": "A versatile wooden chest with a hinged lid.",
+   "specs": [
+    [
+     "Overall size",
+     "20\" × 11-1/4\" × 11-3/4\""
+    ],
+    [
+     "Material",
+     "Pine, 3/4\""
+    ],
+    [
+     "Parts",
+     "5 (6 pieces)"
+    ],
+    [
+     "Assembly steps",
+     "5"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 5 hours"
+    ]
+   ],
+   "features": [
+    "Material, tool and fixings list",
+    "Cutting layout and cut list",
+    "Dimensioned drawing of every part",
+    "Step-by-step assembly drawings",
+    "Troubleshooting and care guide"
+   ],
+   "skill": "Beginner",
+   "hours": "About 5 hours",
+   "parts": 5,
+   "steps": 5,
+   "materials": 6
+  },
+  "enM": {
+   "title": "Wooden Chest",
+   "summary": "A versatile wooden chest with a hinged lid.",
+   "specs": [
+    [
+     "Overall size",
+     "500 × 300 × 298 mm"
+    ],
+    [
+     "Material",
+     "Pine, 18 mm"
+    ],
+    [
+     "Parts",
+     "5 (6 pieces)"
+    ],
+    [
+     "Assembly steps",
+     "5"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 5 hours"
+    ]
+   ],
+   "features": [
+    "Material, tool and fixings list",
+    "Cutting layout and cut list",
+    "Dimensioned drawing of every part",
+    "Step-by-step assembly drawings",
+    "Troubleshooting and care guide"
+   ],
+   "skill": "Beginner",
+   "hours": "About 5 hours",
+   "parts": 5,
+   "steps": 5,
+   "materials": 6
+  }
+ },
+ "desk": {
+  "tr": {
+   "title": "Ders Çalışma Masası",
+   "summary": "Ders ve bilgisayar çalışması için sade, sağlam bir masa.",
+   "specs": [
+    [
+     "Genel ölçü",
+     "1200 × 600 × 750 mm"
+    ],
+    [
+     "Malzeme",
+     "Çam, 25 mm"
+    ],
+    [
+     "Parça",
+     "4 (9 adet)"
+    ],
+    [
+     "Montaj adımı",
+     "5"
+    ],
+    [
+     "Zorluk",
+     "Başlangıç"
+    ],
+    [
+     "Yapım süresi",
+     "Yaklaşık 6 saat"
+    ]
+   ],
+   "features": [
+    "Malzeme, alet ve vida listesi",
+    "Kesim yerleşimi ve kesim listesi",
+    "Her parçanın ölçülü çizimi",
+    "Adım adım montaj çizimleri",
+    "Sorun giderme ve bakım rehberi"
+   ],
+   "skill": "Başlangıç",
+   "hours": "Yaklaşık 6 saat",
+   "parts": 4,
+   "steps": 5,
+   "materials": 6
+  },
+  "en": {
+   "title": "Study Desk",
+   "summary": "A simple, sturdy desk for study and computer work.",
+   "specs": [
+    [
+     "Overall size",
+     "48\" × 24\" × 30\""
+    ],
+    [
+     "Material",
+     "Pine, 3/4\""
+    ],
+    [
+     "Parts",
+     "4 (9 pieces)"
+    ],
+    [
+     "Assembly steps",
+     "5"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 6 hours"
+    ]
+   ],
+   "features": [
+    "Material, tool and fixings list",
+    "Cutting layout and cut list",
+    "Dimensioned drawing of every part",
+    "Step-by-step assembly drawings",
+    "Troubleshooting and care guide"
+   ],
+   "skill": "Beginner",
+   "hours": "About 6 hours",
+   "parts": 4,
+   "steps": 5,
+   "materials": 7
+  },
+  "enM": {
+   "title": "Study Desk",
+   "summary": "A simple, sturdy desk for study and computer work.",
+   "specs": [
+    [
+     "Overall size",
+     "1200 × 600 × 750 mm"
+    ],
+    [
+     "Material",
+     "Pine, 25 mm"
+    ],
+    [
+     "Parts",
+     "4 (9 pieces)"
+    ],
+    [
+     "Assembly steps",
+     "5"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 6 hours"
+    ]
+   ],
+   "features": [
+    "Material, tool and fixings list",
+    "Cutting layout and cut list",
+    "Dimensioned drawing of every part",
+    "Step-by-step assembly drawings",
+    "Troubleshooting and care guide"
+   ],
+   "skill": "Beginner",
+   "hours": "About 6 hours",
+   "parts": 4,
+   "steps": 5,
+   "materials": 6
+  }
+ },
+ "living": {
+  "tr": {
+   "title": "Salon Masası",
+   "summary": "6-8 kişilik, geniş ve güçlü bir salon masası.",
+   "specs": [
+    [
+     "Genel ölçü",
+     "2000 × 1000 × 760 mm"
+    ],
+    [
+     "Malzeme",
+     "Meşe, 30 mm"
+    ],
+    [
+     "Parça",
+     "4 (9 adet)"
+    ],
+    [
+     "Montaj adımı",
+     "5"
+    ],
+    [
+     "Zorluk",
+     "Orta"
+    ],
+    [
+     "Yapım süresi",
+     "Yaklaşık 10 saat"
+    ]
+   ],
+   "features": [
+    "Malzeme, alet ve vida listesi",
+    "Kesim yerleşimi ve kesim listesi",
+    "Her parçanın ölçülü çizimi",
+    "Adım adım montaj çizimleri",
+    "Sorun giderme ve bakım rehberi"
+   ],
+   "skill": "Orta",
+   "hours": "Yaklaşık 10 saat",
+   "parts": 4,
+   "steps": 5,
+   "materials": 6
+  },
+  "en": {
+   "title": "Living Room Table",
+   "summary": "A large, strong table that seats six to eight.",
+   "specs": [
+    [
+     "Overall size",
+     "84\" × 40\" × 30\""
+    ],
+    [
+     "Material",
+     "Red oak, 3/4\""
+    ],
+    [
+     "Parts",
+     "4 (9 pieces)"
+    ],
+    [
+     "Assembly steps",
+     "5"
+    ],
+    [
+     "Skill level",
+     "Intermediate"
+    ],
+    [
+     "Build time",
+     "About 10 hours"
+    ]
+   ],
+   "features": [
+    "Material, tool and fixings list",
+    "Cutting layout and cut list",
+    "Dimensioned drawing of every part",
+    "Step-by-step assembly drawings",
+    "Troubleshooting and care guide"
+   ],
+   "skill": "Intermediate",
+   "hours": "About 10 hours",
+   "parts": 4,
+   "steps": 5,
+   "materials": 7
+  },
+  "enM": {
+   "title": "Living Room Table",
+   "summary": "A large, strong table that seats six to eight.",
+   "specs": [
+    [
+     "Overall size",
+     "2000 × 1000 × 760 mm"
+    ],
+    [
+     "Material",
+     "Oak, 30 mm"
+    ],
+    [
+     "Parts",
+     "4 (9 pieces)"
+    ],
+    [
+     "Assembly steps",
+     "5"
+    ],
+    [
+     "Skill level",
+     "Intermediate"
+    ],
+    [
+     "Build time",
+     "About 10 hours"
+    ]
+   ],
+   "features": [
+    "Material, tool and fixings list",
+    "Cutting layout and cut list",
+    "Dimensioned drawing of every part",
+    "Step-by-step assembly drawings",
+    "Troubleshooting and care guide"
+   ],
+   "skill": "Intermediate",
+   "hours": "About 10 hours",
+   "parts": 4,
+   "steps": 5,
+   "materials": 6
+  }
+ },
+ "dining": {
+  "tr": {
+   "title": "Yemek Masası",
+   "summary": "4-6 kişilik klasik bir yemek masası.",
+   "specs": [
+    [
+     "Genel ölçü",
+     "1600 × 900 × 750 mm"
+    ],
+    [
+     "Malzeme",
+     "Kayın, 28 mm"
+    ],
+    [
+     "Parça",
+     "4 (9 adet)"
+    ],
+    [
+     "Montaj adımı",
+     "5"
+    ],
+    [
+     "Zorluk",
+     "Orta"
+    ],
+    [
+     "Yapım süresi",
+     "Yaklaşık 8 saat"
+    ]
+   ],
+   "features": [
+    "Malzeme, alet ve vida listesi",
+    "Kesim yerleşimi ve kesim listesi",
+    "Her parçanın ölçülü çizimi",
+    "Adım adım montaj çizimleri",
+    "Sorun giderme ve bakım rehberi"
+   ],
+   "skill": "Orta",
+   "hours": "Yaklaşık 8 saat",
+   "parts": 4,
+   "steps": 5,
+   "materials": 6
+  },
+  "en": {
+   "title": "Dining Table",
+   "summary": "A classic dining table for four to six people.",
+   "specs": [
+    [
+     "Overall size",
+     "72\" × 36\" × 30\""
+    ],
+    [
+     "Material",
+     "Maple, 3/4\""
+    ],
+    [
+     "Parts",
+     "4 (9 pieces)"
+    ],
+    [
+     "Assembly steps",
+     "5"
+    ],
+    [
+     "Skill level",
+     "Intermediate"
+    ],
+    [
+     "Build time",
+     "About 8 hours"
+    ]
+   ],
+   "features": [
+    "Material, tool and fixings list",
+    "Cutting layout and cut list",
+    "Dimensioned drawing of every part",
+    "Step-by-step assembly drawings",
+    "Troubleshooting and care guide"
+   ],
+   "skill": "Intermediate",
+   "hours": "About 8 hours",
+   "parts": 4,
+   "steps": 5,
+   "materials": 7
+  },
+  "enM": {
+   "title": "Dining Table",
+   "summary": "A classic dining table for four to six people.",
+   "specs": [
+    [
+     "Overall size",
+     "1600 × 900 × 750 mm"
+    ],
+    [
+     "Material",
+     "Beech, 28 mm"
+    ],
+    [
+     "Parts",
+     "4 (9 pieces)"
+    ],
+    [
+     "Assembly steps",
+     "5"
+    ],
+    [
+     "Skill level",
+     "Intermediate"
+    ],
+    [
+     "Build time",
+     "About 8 hours"
+    ]
+   ],
+   "features": [
+    "Material, tool and fixings list",
+    "Cutting layout and cut list",
+    "Dimensioned drawing of every part",
+    "Step-by-step assembly drawings",
+    "Troubleshooting and care guide"
+   ],
+   "skill": "Intermediate",
+   "hours": "About 8 hours",
+   "parts": 4,
+   "steps": 5,
+   "materials": 6
+  }
+ },
+ "library": {
+  "tr": {
+   "title": "Kütüphane",
+   "summary": "Ortası dikmeli, bazalı, iki gözlü geniş kütüphane.",
+   "specs": [
+    [
+     "Genel ölçü",
+     "1600 × 356 × 2100 mm"
+    ],
+    [
+     "Malzeme",
+     "Kontrplak, 18 mm"
+    ],
+    [
+     "Parça",
+     "7 (18 adet)"
+    ],
+    [
+     "Montaj adımı",
+     "8"
+    ],
+    [
+     "Zorluk",
+     "Orta"
+    ],
+    [
+     "Yapım süresi",
+     "Yaklaşık 10 saat"
+    ]
+   ],
+   "features": [
+    "Malzeme, alet ve vida listesi",
+    "Kesim yerleşimi ve kesim listesi",
+    "Her parçanın ölçülü çizimi",
+    "Adım adım montaj çizimleri",
+    "Sorun giderme ve bakım rehberi"
+   ],
+   "skill": "Orta",
+   "hours": "Yaklaşık 10 saat",
+   "parts": 7,
+   "steps": 8,
+   "materials": 9
+  },
+  "en": {
+   "title": "Library Bookcase",
+   "summary": "A wide two-bay bookcase with a center divider and plinth.",
+   "specs": [
+    [
+     "Overall size",
+     "63\" × 14-1/4\" × 84\""
+    ],
+    [
+     "Material",
+     "Plywood, 3/4\""
+    ],
+    [
+     "Parts",
+     "7 (18 pieces)"
+    ],
+    [
+     "Assembly steps",
+     "8"
+    ],
+    [
+     "Skill level",
+     "Intermediate"
+    ],
+    [
+     "Build time",
+     "About 10 hours"
+    ]
+   ],
+   "features": [
+    "Material, tool and fixings list",
+    "Cutting layout and cut list",
+    "Dimensioned drawing of every part",
+    "Step-by-step assembly drawings",
+    "Troubleshooting and care guide"
+   ],
+   "skill": "Intermediate",
+   "hours": "About 10 hours",
+   "parts": 7,
+   "steps": 8,
+   "materials": 9
+  },
+  "enM": {
+   "title": "Library Bookcase",
+   "summary": "A wide two-bay bookcase with a center divider and plinth.",
+   "specs": [
+    [
+     "Overall size",
+     "1600 × 356 × 2100 mm"
+    ],
+    [
+     "Material",
+     "Plywood, 18 mm"
+    ],
+    [
+     "Parts",
+     "7 (18 pieces)"
+    ],
+    [
+     "Assembly steps",
+     "8"
+    ],
+    [
+     "Skill level",
+     "Intermediate"
+    ],
+    [
+     "Build time",
+     "About 10 hours"
+    ]
+   ],
+   "features": [
+    "Material, tool and fixings list",
+    "Cutting layout and cut list",
+    "Dimensioned drawing of every part",
+    "Step-by-step assembly drawings",
+    "Troubleshooting and care guide"
+   ],
+   "skill": "Intermediate",
+   "hours": "About 10 hours",
+   "parts": 7,
+   "steps": 8,
+   "materials": 9
+  }
+ },
+ "raisedbed": {
+  "tr": {
+   "title": "Yükseltilmiş Bahçe Yatağı",
+   "summary": "Sebze ve çiçek için köşe dikmeli, sağlam ve uzun ömürlü bir bahçe yatağı.",
+   "specs": [
+    [
+     "Genel ölçü",
+     "2000 × 1000 × 435 mm"
+    ],
+    [
+     "Malzeme",
+     "Emprenyeli çam, 28 mm"
+    ],
+    [
+     "Parça",
+     "4 (17 adet)"
+    ],
+    [
+     "Montaj adımı",
+     "7"
+    ],
+    [
+     "Zorluk",
+     "Başlangıç"
+    ],
+    [
+     "Yapım süresi",
+     "Yaklaşık 4 saat"
+    ]
+   ],
+   "features": [
+    "Malzeme, alet ve vida listesi",
+    "Kesim yerleşimi ve kesim listesi",
+    "Her parçanın ölçülü çizimi",
+    "Adım adım montaj çizimleri",
+    "Sorun giderme ve bakım rehberi"
+   ],
+   "skill": "Başlangıç",
+   "hours": "Yaklaşık 4 saat",
+   "parts": 4,
+   "steps": 7,
+   "materials": 6
+  },
+  "en": {
+   "title": "Raised Garden Bed",
+   "summary": "A sturdy, long-lasting raised bed with corner posts, for vegetables and flowers.",
+   "specs": [
+    [
+     "Overall size",
+     "96\" × 48\" × 16-1/2\""
+    ],
+    [
+     "Material",
+     "Cedar, 1-1/2\""
+    ],
+    [
+     "Parts",
+     "4 (17 pieces)"
+    ],
+    [
+     "Assembly steps",
+     "7"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 4 hours"
+    ]
+   ],
+   "features": [
+    "Material, tool and fixings list",
+    "Cutting layout and cut list",
+    "Dimensioned drawing of every part",
+    "Step-by-step assembly drawings",
+    "Troubleshooting and care guide"
+   ],
+   "skill": "Beginner",
+   "hours": "About 4 hours",
+   "parts": 4,
+   "steps": 7,
+   "materials": 6
+  },
+  "enM": {
+   "title": "Raised Garden Bed",
+   "summary": "A sturdy, long-lasting raised bed with corner posts, for vegetables and flowers.",
+   "specs": [
+    [
+     "Overall size",
+     "2000 × 1000 × 435 mm"
+    ],
+    [
+     "Material",
+     "Larch or Douglas fir, 28 mm"
+    ],
+    [
+     "Parts",
+     "4 (17 pieces)"
+    ],
+    [
+     "Assembly steps",
+     "7"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 4 hours"
+    ]
+   ],
+   "features": [
+    "Material, tool and fixings list",
+    "Cutting layout and cut list",
+    "Dimensioned drawing of every part",
+    "Step-by-step assembly drawings",
+    "Troubleshooting and care guide"
+   ],
+   "skill": "Beginner",
+   "hours": "About 4 hours",
+   "parts": 4,
+   "steps": 7,
+   "materials": 6
+  }
+ },
+ "shoerack": {
+  "tr": {
+   "title": "Ayakkabılık",
+   "summary": "4 katlı, 12 çift alan, üstü anahtar ve çanta için düz raf olan sade bir ayakkabılık.",
+   "specs": [
+    [
+     "Genel ölçü",
+     "800 × 336 × 800 mm"
+    ],
+    [
+     "Malzeme",
+     "Kontrplak, 18 mm"
+    ],
+    [
+     "Parça",
+     "6 (9 adet)"
+    ],
+    [
+     "Montaj adımı",
+     "6"
+    ],
+    [
+     "Zorluk",
+     "Başlangıç"
+    ],
+    [
+     "Yapım süresi",
+     "Yaklaşık 4 saat"
+    ]
+   ],
+   "features": [
+    "Malzeme, alet ve vida listesi",
+    "Kesim yerleşimi ve kesim listesi",
+    "Her parçanın ölçülü çizimi",
+    "Adım adım montaj çizimleri",
+    "Sorun giderme ve bakım rehberi"
+   ],
+   "skill": "Başlangıç",
+   "hours": "Yaklaşık 4 saat",
+   "parts": 6,
+   "steps": 6,
+   "materials": 8
+  },
+  "en": {
+   "title": "Shoe Rack",
+   "summary": "A simple four-tier shoe rack for about 12 pairs, with a flat top for keys and bags.",
+   "specs": [
+    [
+     "Overall size",
+     "30\" × 13-1/4\" × 32\""
+    ],
+    [
+     "Material",
+     "Plywood, 3/4\""
+    ],
+    [
+     "Parts",
+     "6 (9 pieces)"
+    ],
+    [
+     "Assembly steps",
+     "6"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 4 hours"
+    ]
+   ],
+   "features": [
+    "Material, tool and fixings list",
+    "Cutting layout and cut list",
+    "Dimensioned drawing of every part",
+    "Step-by-step assembly drawings",
+    "Troubleshooting and care guide"
+   ],
+   "skill": "Beginner",
+   "hours": "About 4 hours",
+   "parts": 6,
+   "steps": 6,
+   "materials": 8
+  },
+  "enM": {
+   "title": "Shoe Rack",
+   "summary": "A simple four-tier shoe rack for about 12 pairs, with a flat top for keys and bags.",
+   "specs": [
+    [
+     "Overall size",
+     "800 × 336 × 800 mm"
+    ],
+    [
+     "Material",
+     "Plywood, 18 mm"
+    ],
+    [
+     "Parts",
+     "6 (9 pieces)"
+    ],
+    [
+     "Assembly steps",
+     "6"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 4 hours"
+    ]
+   ],
+   "features": [
+    "Material, tool and fixings list",
+    "Cutting layout and cut list",
+    "Dimensioned drawing of every part",
+    "Step-by-step assembly drawings",
+    "Troubleshooting and care guide"
+   ],
+   "skill": "Beginner",
+   "hours": "About 4 hours",
+   "parts": 6,
+   "steps": 6,
+   "materials": 8
+  }
+ },
+ "workbench": {
+  "tr": {
+   "title": "Atölye Tezgâhı",
+   "summary": "Kalas iskeletli, alt raflı, sağlam ve sallanmayan bir atölye tezgâhı.",
+   "specs": [
+    [
+     "Genel ölçü",
+     "1500 × 600 × 900 mm"
+    ],
+    [
+     "Malzeme",
+     "Kalas + 18 mm kontrplak"
+    ],
+    [
+     "Parça",
+     "6 (15 adet)"
+    ],
+    [
+     "Montaj adımı",
+     "9"
+    ],
+    [
+     "Zorluk",
+     "Başlangıç"
+    ],
+    [
+     "Yapım süresi",
+     "Yaklaşık 5 saat"
+    ]
+   ],
+   "features": [
+    "Malzeme, alet ve vida listesi",
+    "Kesim yerleşimi ve kesim listesi",
+    "Her parçanın ölçülü çizimi",
+    "Adım adım montaj çizimleri",
+    "Sorun giderme ve bakım rehberi"
+   ],
+   "skill": "Başlangıç",
+   "hours": "Yaklaşık 5 saat",
+   "parts": 6,
+   "steps": 9,
+   "materials": 8
+  },
+  "en": {
+   "title": "Workbench",
+   "summary": "A rock-solid workbench with a lumber frame and a lower shelf.",
+   "specs": [
+    [
+     "Overall size",
+     "60\" × 24\" × 36\""
+    ],
+    [
+     "Material",
+     "Lumber + 3/4\" plywood"
+    ],
+    [
+     "Parts",
+     "6 (15 pieces)"
+    ],
+    [
+     "Assembly steps",
+     "9"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 5 hours"
+    ]
+   ],
+   "features": [
+    "Material, tool and fixings list",
+    "Cutting layout and cut list",
+    "Dimensioned drawing of every part",
+    "Step-by-step assembly drawings",
+    "Troubleshooting and care guide"
+   ],
+   "skill": "Beginner",
+   "hours": "About 5 hours",
+   "parts": 6,
+   "steps": 9,
+   "materials": 8
+  },
+  "enM": {
+   "title": "Workbench",
+   "summary": "A rock-solid workbench with a lumber frame and a lower shelf.",
+   "specs": [
+    [
+     "Overall size",
+     "1500 × 600 × 900 mm"
+    ],
+    [
+     "Material",
+     "Lumber + 18 mm plywood"
+    ],
+    [
+     "Parts",
+     "6 (15 pieces)"
+    ],
+    [
+     "Assembly steps",
+     "9"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 5 hours"
+    ]
+   ],
+   "features": [
+    "Material, tool and fixings list",
+    "Cutting layout and cut list",
+    "Dimensioned drawing of every part",
+    "Step-by-step assembly drawings",
+    "Troubleshooting and care guide"
+   ],
+   "skill": "Beginner",
+   "hours": "About 5 hours",
+   "parts": 6,
+   "steps": 9,
+   "materials": 8
+  }
+ },
+ "jenga": {
+  "tr": {
+   "title": "Dev Kule Oyunu",
+   "summary": "Bahçe, düğün ve davetler için dev ahşap kule oyunu: 54 eş blok, 18 kat, ilk hamleden önce yaklaşık 810 mm yükseklik.",
+   "specs": [
+    [
+     "Kule ölçüsü",
+     "285 × 285 × 810 mm"
+    ],
+    [
+     "Blok",
+     "54 (18 kat)"
+    ],
+    [
+     "Blok ölçüsü",
+     "285 × 95 × 45"
+    ],
+    [
+     "Toplam ağırlık",
+     "yaklaşık 32 kg"
+    ],
+    [
+     "Zorluk",
+     "Başlangıç"
+    ],
+    [
+     "Yapım süresi",
+     "Yaklaşık 6 saat"
+    ]
+   ],
+   "features": [
+    "Kalas alım ve kesim listesi",
+    "Fireyi en aza indiren kesim yerleşimi",
+    "Dayamayla eş blok kesme yöntemi",
+    "Kule kurulumu ve oyun kuralları",
+    "Güvenlik, bakım ve sorun giderme"
+   ],
+   "skill": "Başlangıç",
+   "hours": "Yaklaşık 6 saat",
+   "parts": 1,
+   "steps": 4,
+   "materials": 5
+  },
+  "en": {
+   "title": "Giant Tumble Tower",
+   "summary": "A giant wooden tower game for gardens, weddings and parties: 54 identical blocks, 18 levels, about 27\" tall before the first move.",
+   "specs": [
+    [
+     "Tower size",
+     "10-1/2\" × 10-1/2\" × 27\""
+    ],
+    [
+     "Blocks",
+     "54 (18 levels)"
+    ],
+    [
+     "Block size",
+     "10-1/2\" × 3-1/2\" × 1-1/2\""
+    ],
+    [
+     "Total weight",
+     "about 52 lb"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 6 hours"
+    ]
+   ],
+   "features": [
+    "Lumber shopping and cut list",
+    "Cutting layout with minimal waste",
+    "Stop-block method for identical blocks",
+    "Tower setup and game rules",
+    "Safety, care and troubleshooting"
+   ],
+   "skill": "Beginner",
+   "hours": "About 6 hours",
+   "parts": 1,
+   "steps": 4,
+   "materials": 5
+  },
+  "enM": {
+   "title": "Giant Tumble Tower",
+   "summary": "A giant wooden tower game for gardens, weddings and parties: 54 identical blocks, 18 levels, about 810 mm tall before the first move.",
+   "specs": [
+    [
+     "Tower size",
+     "285 × 285 × 810 mm"
+    ],
+    [
+     "Blocks",
+     "54 (18 levels)"
+    ],
+    [
+     "Block size",
+     "285 × 95 × 45"
+    ],
+    [
+     "Total weight",
+     "about 32 kg"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 6 hours"
+    ]
+   ],
+   "features": [
+    "Lumber shopping and cut list",
+    "Cutting layout with minimal waste",
+    "Stop-block method for identical blocks",
+    "Tower setup and game rules",
+    "Safety, care and troubleshooting"
+   ],
+   "skill": "Beginner",
+   "hours": "About 6 hours",
+   "parts": 1,
+   "steps": 4,
+   "materials": 5
+  }
+ },
+ "burr": {
+  "tr": {
+   "title": "6 Parçalı Burr Bulmaca",
+   "summary": "Klasik altı parçalı geçmeli burr bulmacası. Çentikli altı çubuk iç içe geçerek sağlam bir yıldız oluşturur; hepsini tek bir düz anahtar çubuk tutar. Tek bir 30 mm kare çıtadan, testere ve keskiyle yapılır.",
+   "specs": [
+    [
+     "Birleşik ölçü",
+     "120 × 120 × 120 mm"
+    ],
+    [
+     "Çubuk",
+     "6 × 30 × 30 × 120"
+    ],
+    [
+     "Bulmaca",
+     "6 parça, 1 anahtar"
+    ],
+    [
+     "Çözüm",
+     "5 adım, en sonda"
+    ],
+    [
+     "Zorluk",
+     "Orta"
+    ],
+    [
+     "Yapım süresi",
+     "Yaklaşık 6 saat"
+    ]
+   ],
+   "features": [
+    "Tek çıtadan altı çubuk",
+    "Her çubuğun iki yüzden ölçülü çizimi",
+    "Testere ve keskiyle çentik açma yöntemi",
+    "Adım adım resimli çözüm",
+    "Sorun giderme ve hassas ayar"
+   ],
+   "skill": "Orta",
+   "hours": "Yaklaşık 6 saat",
+   "parts": 6,
+   "steps": 4,
+   "materials": 5
+  },
+  "en": {
+   "title": "Six-Piece Burr Puzzle",
+   "summary": "A classic six-piece interlocking burr. Six notched sticks lock into a solid star; one plain key stick holds it all together. Made from a single 1-1/2\" square stick with a saw and a chisel.",
+   "specs": [
+    [
+     "Assembled size",
+     "6\" × 6\" × 6\""
+    ],
+    [
+     "Sticks",
+     "6 × 1-1/2\" × 1-1/2\" × 6\""
+    ],
+    [
+     "Puzzle",
+     "6 pieces, 1 key"
+    ],
+    [
+     "Solution",
+     "5 steps, at the end"
+    ],
+    [
+     "Skill level",
+     "Intermediate"
+    ],
+    [
+     "Build time",
+     "About 6 hours"
+    ]
+   ],
+   "features": [
+    "Six sticks from one square stick",
+    "Two-face dimensioned drawing of every stick",
+    "Notching method with saw and chisel",
+    "Illustrated step-by-step solution",
+    "Troubleshooting and fine-tuning"
+   ],
+   "skill": "Intermediate",
+   "hours": "About 6 hours",
+   "parts": 6,
+   "steps": 4,
+   "materials": 5
+  },
+  "enM": {
+   "title": "Six-Piece Burr Puzzle",
+   "summary": "A classic six-piece interlocking burr. Six notched sticks lock into a solid star; one plain key stick holds it all together. Made from a single 28 mm square stick with a saw and a chisel.",
+   "specs": [
+    [
+     "Assembled size",
+     "112 × 112 × 112 mm"
+    ],
+    [
+     "Sticks",
+     "6 × 28 × 28 × 112"
+    ],
+    [
+     "Puzzle",
+     "6 pieces, 1 key"
+    ],
+    [
+     "Solution",
+     "5 steps, at the end"
+    ],
+    [
+     "Skill level",
+     "Intermediate"
+    ],
+    [
+     "Build time",
+     "About 6 hours"
+    ]
+   ],
+   "features": [
+    "Six sticks from one square stick",
+    "Two-face dimensioned drawing of every stick",
+    "Notching method with saw and chisel",
+    "Illustrated step-by-step solution",
+    "Troubleshooting and fine-tuning"
+   ],
+   "skill": "Intermediate",
+   "hours": "About 6 hours",
+   "parts": 6,
+   "steps": 4,
+   "materials": 5
+  }
+ },
+ "soma": {
+  "tr": {
+   "title": "Soma Küpü",
+   "summary": "Ünlü Soma küpü: 27 ahşap küp, 7 farklı parçaya yapıştırılır; parçalar 75 mm bir küp ve yüzlerce başka şekil oluşturur. Yapılacak ilk bulmaca için ideal.",
+   "specs": [
+    [
+     "Küp ölçüsü",
+     "75 × 75 × 75 mm"
+    ],
+    [
+     "Parça",
+     "7 (27 küp)"
+    ],
+    [
+     "Küçük küp",
+     "25 mm"
+    ],
+    [
+     "Çözüm",
+     "Küp + 4 şekil"
+    ],
+    [
+     "Zorluk",
+     "Başlangıç"
+    ],
+    [
+     "Yapım süresi",
+     "Yaklaşık 5 saat"
+    ]
+   ],
+   "features": [
+    "Tek çıtadan 27 eş küp",
+    "Gönyeli yapıştırma kalıbı",
+    "Yedi parçanın ölçülü çizimi",
+    "Küpün adım adım çözümü",
+    "4 ek şekil ve çözümleri"
+   ],
+   "skill": "Başlangıç",
+   "hours": "Yaklaşık 5 saat",
+   "parts": 7,
+   "steps": 9,
+   "materials": 6
+  },
+  "en": {
+   "title": "Soma Cube Puzzle",
+   "summary": "The famous Soma cube: 27 wooden cubes glued into 7 different pieces that fit together into a 3\" cube, and into hundreds of other shapes. A perfect first puzzle to make.",
+   "specs": [
+    [
+     "Cube size",
+     "3\" × 3\" × 3\""
+    ],
+    [
+     "Pieces",
+     "7 (27 cubes)"
+    ],
+    [
+     "Small cube",
+     "1\""
+    ],
+    [
+     "Solutions",
+     "Cube + 4 shapes"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 5 hours"
+    ]
+   ],
+   "features": [
+    "27 identical cubes from one stick",
+    "A simple jig for square gluing",
+    "Dimensioned drawing of all seven pieces",
+    "Step-by-step cube solution",
+    "4 extra shapes with solutions"
+   ],
+   "skill": "Beginner",
+   "hours": "About 5 hours",
+   "parts": 7,
+   "steps": 9,
+   "materials": 6
+  },
+  "enM": {
+   "title": "Soma Cube Puzzle",
+   "summary": "The famous Soma cube: 27 wooden cubes glued into 7 different pieces that fit together into a 84 mm cube, and into hundreds of other shapes. A perfect first puzzle to make.",
+   "specs": [
+    [
+     "Cube size",
+     "84 × 84 × 84 mm"
+    ],
+    [
+     "Pieces",
+     "7 (27 cubes)"
+    ],
+    [
+     "Small cube",
+     "28 mm"
+    ],
+    [
+     "Solutions",
+     "Cube + 4 shapes"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 5 hours"
+    ]
+   ],
+   "features": [
+    "27 identical cubes from one stick",
+    "A simple jig for square gluing",
+    "Dimensioned drawing of all seven pieces",
+    "Step-by-step cube solution",
+    "4 extra shapes with solutions"
+   ],
+   "skill": "Beginner",
+   "hours": "About 5 hours",
+   "parts": 7,
+   "steps": 9,
+   "materials": 6
+  }
+ },
+ "tray": {
+  "tr": {
+   "title": "Oval Servis Tepsisi",
+   "summary": "Huş veya kayın kontrplaktan yumuşak oval bir servis tepsisi: 12 mm taban ve iki kulp delikli 18 mm çerçeve. İki parçayı da tek bir 1:1 çeyrek kalıptan dekupaj testeresiyle kesersiniz.",
+   "specs": [
+    [
+     "Genel ölçü",
+     "450 × 300 × 30 mm"
+    ],
+    [
+     "Malzeme",
+     "Kayın/huş kontrplak 12 + 18"
+    ],
+    [
+     "Parça",
+     "2 + 1:1 kalıp"
+    ],
+    [
+     "Montaj adımı",
+     "5"
+    ],
+    [
+     "Zorluk",
+     "Başlangıç"
+    ],
+    [
+     "Yapım süresi",
+     "Yaklaşık 5 saat"
+    ]
+   ],
+   "features": [
+    "1:1 çeyrek kalıp (A4 ve Letter)",
+    "Dekupajla eğri kesim yöntemi",
+    "Gıdaya uygun yüzey bitirme",
+    "Kulp deliği açma rehberi",
+    "Artan iç parçadan nihale fikri"
+   ],
+   "skill": "Başlangıç",
+   "hours": "Yaklaşık 5 saat",
+   "parts": 2,
+   "steps": 5,
+   "materials": 6
+  },
+  "en": {
+   "title": "Oval Serving Tray",
+   "summary": "A soft oval serving tray in birch plywood: a 1/2\" base and a 3/4\" ring with two hand slots. You cut both parts with a jigsaw from one full-size quarter template.",
+   "specs": [
+    [
+     "Overall size",
+     "18\" × 12\" × 1-1/4\""
+    ],
+    [
+     "Material",
+     "Birch plywood 1/2\" + 3/4\""
+    ],
+    [
+     "Parts",
+     "2 + 1:1 template"
+    ],
+    [
+     "Assembly steps",
+     "5"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 5 hours"
+    ]
+   ],
+   "features": [
+    "1:1 quarter template (A4 and Letter)",
+    "Curved cutting with a jigsaw",
+    "Food-safe finishing",
+    "How to cut the hand slots",
+    "A trivet from the offcut"
+   ],
+   "skill": "Beginner",
+   "hours": "About 5 hours",
+   "parts": 2,
+   "steps": 5,
+   "materials": 6
+  },
+  "enM": {
+   "title": "Oval Serving Tray",
+   "summary": "A soft oval serving tray in birch plywood: a 12 mm base and an 18 mm ring with two hand slots. You cut both parts with a jigsaw from one full-size quarter template.",
+   "specs": [
+    [
+     "Overall size",
+     "450 × 300 × 30 mm"
+    ],
+    [
+     "Material",
+     "Birch plywood 12 + 18"
+    ],
+    [
+     "Parts",
+     "2 + 1:1 template"
+    ],
+    [
+     "Assembly steps",
+     "5"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 5 hours"
+    ]
+   ],
+   "features": [
+    "1:1 quarter template (A4 and Letter)",
+    "Curved cutting with a jigsaw",
+    "Food-safe finishing",
+    "How to cut the hand slots",
+    "A trivet from the offcut"
+   ],
+   "skill": "Beginner",
+   "hours": "About 5 hours",
+   "parts": 2,
+   "steps": 5,
+   "materials": 6
+  }
+ },
+ "pentomino": {
+  "tr": {
+   "title": "Pentomino Seti",
+   "summary": "On iki pentomino ve ahşap tepsisi. Her parça beş adet 20 mm kareden oluşur ve kare çıtadan kesilen kısa çubuklarla yapılır; set 6 × 10 dikdörtgeni 2.339 farklı yoldan doldurur. Klasik bir zekâ oyunu ve harika bir eğitici oyuncak.",
+   "specs": [
+    [
+     "Tepsi ölçüsü",
+     "242 × 162 × 26 mm"
+    ],
+    [
+     "Parça",
+     "12 (60 küp)"
+    ],
+    [
+     "Küp",
+     "20 mm"
+    ],
+    [
+     "Çözüm",
+     "3 dikdörtgen"
+    ],
+    [
+     "Zorluk",
+     "Başlangıç"
+    ],
+    [
+     "Yapım süresi",
+     "Yaklaşık 6 saat"
+    ]
+   ],
+   "features": [
+    "Kare çıtadan az yapıştırmalı çubuklar",
+    "Oniki parçanın ölçülü çizimi",
+    "Gönyeli yapıştırma kalıbı ve tepsi",
+    "6 × 10 tepsinin adım adım çözümü",
+    "5 × 12 ve 4 × 15 çözümleri"
+   ],
+   "skill": "Başlangıç",
+   "hours": "Yaklaşık 6 saat",
+   "parts": 15,
+   "steps": 6,
+   "materials": 6
+  },
+  "en": {
+   "title": "Pentomino Puzzle Set",
+   "summary": "All twelve pentominoes in a wooden tray. Each piece is five 3/4\" squares, made from short bars of square stock, and the set fills a 6 × 10 rectangle in 2,339 different ways. A classic brain teaser and a great learning toy.",
+   "specs": [
+    [
+     "Tray size",
+     "9-1/16\" × 6-1/16\" × 1\""
+    ],
+    [
+     "Pieces",
+     "12 (60 cubes)"
+    ],
+    [
+     "Cube",
+     "3/4\""
+    ],
+    [
+     "Solutions",
+     "3 rectangles"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 6 hours"
+    ]
+   ],
+   "features": [
+    "Bars from square stock: few glue joints",
+    "Dimensioned drawing of all twelve pieces",
+    "Square gluing jig and a storage tray",
+    "Step-by-step solution of the 6 × 10 tray",
+    "Solutions for 5 × 12 and 4 × 15"
+   ],
+   "skill": "Beginner",
+   "hours": "About 6 hours",
+   "parts": 15,
+   "steps": 6,
+   "materials": 6
+  },
+  "enM": {
+   "title": "Pentomino Puzzle Set",
+   "summary": "All twelve pentominoes in a wooden tray. Each piece is five 20 mm squares, made from short bars of square stock, and the set fills a 6 × 10 rectangle in 2,339 different ways. A classic brain teaser and a great learning toy.",
+   "specs": [
+    [
+     "Tray size",
+     "242 × 162 × 26 mm"
+    ],
+    [
+     "Pieces",
+     "12 (60 cubes)"
+    ],
+    [
+     "Cube",
+     "20 mm"
+    ],
+    [
+     "Solutions",
+     "3 rectangles"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 6 hours"
+    ]
+   ],
+   "features": [
+    "Bars from square stock: few glue joints",
+    "Dimensioned drawing of all twelve pieces",
+    "Square gluing jig and a storage tray",
+    "Step-by-step solution of the 6 × 10 tray",
+    "Solutions for 5 × 12 and 4 × 15"
+   ],
+   "skill": "Beginner",
+   "hours": "About 6 hours",
+   "parts": 15,
+   "steps": 6,
+   "materials": 6
+  }
+ },
+ "kubb": {
+  "tr": {
+   "title": "Kubb Seti",
+   "summary": "Kubb, Viking bahçe oyunu: atış sopalarıyla rakibin ahşap bloklarını devirin, sonra kralı yıkın. Standart ölçülerde tam set: 10 kubb, taçlı bir kral, 6 atış sopası ve 4 köşe kazığı.",
+   "specs": [
+    [
+     "Set",
+     "21 parça"
+    ],
+    [
+     "Kubb",
+     "70 × 70 × 150"
+    ],
+    [
+     "Kral",
+     "90 × 90 × 300"
+    ],
+    [
+     "Oyun alanı",
+     "5 × 8 m"
+    ],
+    [
+     "Zorluk",
+     "Başlangıç"
+    ],
+    [
+     "Yapım süresi",
+     "Yaklaşık 5 saat"
+    ]
+   ],
+   "features": [
+    "Standart ölçülerde tam set",
+    "Bölgenize göre kereste listesi",
+    "Kral tacı için adım adım kesim",
+    "Saha çizimi ve oyun kuralları",
+    "Dış mekân koruma rehberi"
+   ],
+   "skill": "Başlangıç",
+   "hours": "Yaklaşık 5 saat",
+   "parts": 4,
+   "steps": 5,
+   "materials": 7
+  },
+  "en": {
+   "title": "Kubb Lawn Game Set",
+   "summary": "Kubb, the Viking lawn game: knock down your opponents' wooden blocks with throwing batons, then topple the king. A full regulation-size set: 10 kubbs, a king with a crown, 6 batons and 4 corner stakes.",
+   "specs": [
+    [
+     "Set",
+     "21 pieces"
+    ],
+    [
+     "Kubb",
+     "3-1/2\" × 3-1/2\" × 6\""
+    ],
+    [
+     "King",
+     "3-1/2\" × 3-1/2\" × 12\""
+    ],
+    [
+     "Playing field",
+     "16 × 26 ft (5 × 8 m)"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 5 hours"
+    ]
+   ],
+   "features": [
+    "A complete regulation-size set",
+    "Lumber list for your region",
+    "Step-by-step crown cut for the king",
+    "Field layout and game rules",
+    "Outdoor finishing guide"
+   ],
+   "skill": "Beginner",
+   "hours": "About 5 hours",
+   "parts": 4,
+   "steps": 5,
+   "materials": 6
+  },
+  "enM": {
+   "title": "Kubb Lawn Game Set",
+   "summary": "Kubb, the Viking lawn game: knock down your opponents' wooden blocks with throwing batons, then topple the king. A full regulation-size set: 10 kubbs, a king with a crown, 6 batons and 4 corner stakes.",
+   "specs": [
+    [
+     "Set",
+     "21 pieces"
+    ],
+    [
+     "Kubb",
+     "70 × 70 × 150"
+    ],
+    [
+     "King",
+     "90 × 90 × 300"
+    ],
+    [
+     "Playing field",
+     "5 × 8 m"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 5 hours"
+    ]
+   ],
+   "features": [
+    "A complete regulation-size set",
+    "Lumber list for your region",
+    "Step-by-step crown cut for the king",
+    "Field layout and game rules",
+    "Outdoor finishing guide"
+   ],
+   "skill": "Beginner",
+   "hours": "About 5 hours",
+   "parts": 4,
+   "steps": 5,
+   "materials": 7
+  }
+ },
+ "tangram": {
+  "tr": {
+   "title": "Tangram",
+   "summary": "Asırlık Çin bulmacası ahşapta: tek bir 150 mm kareden düz testere kesimleriyle yedi parça, bir saklama tepsisi ve çözümlü on şekil kartı.",
+   "specs": [
+    [
+     "Kare",
+     "150 × 150 × 18"
+    ],
+    [
+     "Tepsi",
+     "181 × 181"
+    ],
+    [
+     "Parça",
+     "7"
+    ],
+    [
+     "Şekil kartı",
+     "10, çözümlü"
+    ],
+    [
+     "Zorluk",
+     "Başlangıç"
+    ],
+    [
+     "Yapım süresi",
+     "Yaklaşık 3 saat"
+    ]
+   ],
+   "features": [
+    "1:1 kalıp: yedi parça tek kareden",
+    "Yalnızca düz kesimler (45° ve 90°)",
+    "Parçaları tam alan saklama tepsisi",
+    "On şekil kartı ve çözümleri",
+    "Oyuncağa uygun yüzey bitirme"
+   ],
+   "skill": "Başlangıç",
+   "hours": "Yaklaşık 3 saat",
+   "parts": 8,
+   "steps": 5,
+   "materials": 6
+  },
+  "en": {
+   "title": "Wooden Tangram Puzzle",
+   "summary": "The ancient Chinese puzzle in wood: seven pieces cut from one 6\" square with straight saw cuts, a storage tray and ten figure cards with solutions.",
+   "specs": [
+    [
+     "Square",
+     "6\" × 6\" × 3/4\""
+    ],
+    [
+     "Tray",
+     "7-5/16\" × 7-5/16\""
+    ],
+    [
+     "Pieces",
+     "7"
+    ],
+    [
+     "Figure cards",
+     "10 with solutions"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 3 hours"
+    ]
+   ],
+   "features": [
+    "1:1 template: seven pieces from one square",
+    "Straight cuts only (45° and 90°)",
+    "A storage tray that holds the set",
+    "Ten figure cards with solutions",
+    "Toy-safe finishing"
+   ],
+   "skill": "Beginner",
+   "hours": "About 3 hours",
+   "parts": 8,
+   "steps": 5,
+   "materials": 6
+  },
+  "enM": {
+   "title": "Wooden Tangram Puzzle",
+   "summary": "The ancient Chinese puzzle in wood: seven pieces cut from one 150 mm square with straight saw cuts, a storage tray and ten figure cards with solutions.",
+   "specs": [
+    [
+     "Square",
+     "150 × 150 × 18"
+    ],
+    [
+     "Tray",
+     "181 × 181"
+    ],
+    [
+     "Pieces",
+     "7"
+    ],
+    [
+     "Figure cards",
+     "10 with solutions"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 3 hours"
+    ]
+   ],
+   "features": [
+    "1:1 template: seven pieces from one square",
+    "Straight cuts only (45° and 90°)",
+    "A storage tray that holds the set",
+    "Ten figure cards with solutions",
+    "Toy-safe finishing"
+   ],
+   "skill": "Beginner",
+   "hours": "About 3 hours",
+   "parts": 8,
+   "steps": 5,
+   "materials": 6
+  }
+ },
+ "cornhole": {
+  "tr": {
+   "title": "Cornhole Oyun Panoları",
+   "summary": "Standart ölçülerde bir çift cornhole panosu: 600 × 1200 oyun yüzeyi, 152 mm delik, katlanır ayaklar. Bahçenin klasik torba atma oyunu.",
+   "specs": [
+    [
+     "Pano",
+     "600 × 1200 mm"
+    ],
+    [
+     "Delik",
+     "Ø152"
+    ],
+    [
+     "Ön / arka yükseklik",
+     "67 / 300 mm"
+    ],
+    [
+     "Pano adedi",
+     "2 (bir takım)"
+    ],
+    [
+     "Zorluk",
+     "Başlangıç"
+    ],
+    [
+     "Yapım süresi",
+     "Yaklaşık 8 saat"
+    ]
+   ],
+   "features": [
+    "Standart ölçülerde bir çift pano",
+    "Bölgenize göre malzeme listesi",
+    "1:1 delik kalıbı",
+    "Katlanır ayaklar",
+    "Saha ölçüleri ve oyun kuralları"
+   ],
+   "skill": "Başlangıç",
+   "hours": "Yaklaşık 8 saat",
+   "parts": 5,
+   "steps": 6,
+   "materials": 9
+  },
+  "en": {
+   "title": "Cornhole Boards",
+   "summary": "A pair of regulation-size cornhole boards: 24\" × 48\" playing surface, 6\" hole, folding legs. The classic backyard bean-bag toss game.",
+   "specs": [
+    [
+     "Board",
+     "24\" × 48\""
+    ],
+    [
+     "Hole",
+     "Ø6\""
+    ],
+    [
+     "Front / back height",
+     "2-15/16\" / 12\""
+    ],
+    [
+     "Boards",
+     "2 (one set)"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 8 hours"
+    ]
+   ],
+   "features": [
+    "A pair of regulation-size boards",
+    "Material list for your region",
+    "1:1 hole template",
+    "Folding legs",
+    "Court layout and game rules"
+   ],
+   "skill": "Beginner",
+   "hours": "About 8 hours",
+   "parts": 5,
+   "steps": 6,
+   "materials": 9
+  },
+  "enM": {
+   "title": "Cornhole Boards",
+   "summary": "A pair of regulation-size cornhole boards: 600 × 1200 playing surface, 152 mm hole, folding legs. The classic backyard bean-bag toss game.",
+   "specs": [
+    [
+     "Board",
+     "600 × 1200 mm"
+    ],
+    [
+     "Hole",
+     "Ø152"
+    ],
+    [
+     "Front / back height",
+     "71 / 300 mm"
+    ],
+    [
+     "Boards",
+     "2 (one set)"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 8 hours"
+    ]
+   ],
+   "features": [
+    "A pair of regulation-size boards",
+    "Material list for your region",
+    "1:1 hole template",
+    "Folding legs",
+    "Court layout and game rules"
+   ],
+   "skill": "Beginner",
+   "hours": "About 8 hours",
+   "parts": 5,
+   "steps": 6,
+   "materials": 9
+  }
+ },
+ "board": {
+  "tr": {
+   "title": "Saplı Oval Sunum Tahtası",
+   "summary": "Tek parça sert ağaçtan, saplı ve yumuşak oval bir sunum ve kesme tahtası: 450 mm boy, 220 mm en. Tam ölçekli kalıp, adım adım eğri kesim rehberi ve gıdaya uygun yüzey bitirme.",
+   "specs": [
+    [
+     "Ölçü",
+     "450 × 220 × 18 mm"
+    ],
+    [
+     "Sap",
+     "110 × 40"
+    ],
+    [
+     "Asma deliği",
+     "Ø12"
+    ],
+    [
+     "Kalıp",
+     "1:1, 2 sayfa"
+    ],
+    [
+     "Zorluk",
+     "Başlangıç"
+    ],
+    [
+     "Yapım süresi",
+     "Yaklaşık 4 saat"
+    ]
+   ],
+   "features": [
+    "Tam ölçekli yarım kalıp",
+    "Adım adım eğri kesim rehberi",
+    "Dekupaj ve freze yöntemleri",
+    "Gıdaya uygun yüzey bitirme",
+    "Üç boy seçeneği (30, 45, 60 cm)"
+   ],
+   "skill": "Başlangıç",
+   "hours": "Yaklaşık 4 saat",
+   "parts": 1,
+   "steps": 6,
+   "materials": 6
+  },
+  "en": {
+   "title": "Oval Serving Board with Handle",
+   "summary": "A soft oval serving and cutting board with a handle, cut from one piece of hardwood: 18\" long, 8-1/2\" wide. A full-size template, a step-by-step guide to cutting curves and a food-safe finish.",
+   "specs": [
+    [
+     "Size",
+     "18\" × 8-1/2\" × 3/4\""
+    ],
+    [
+     "Handle",
+     "4-1/2\" × 1-1/2\""
+    ],
+    [
+     "Hanging hole",
+     "Ø1/2\""
+    ],
+    [
+     "Template",
+     "1:1, 2 pages"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 4 hours"
+    ]
+   ],
+   "features": [
+    "Full-size half template",
+    "Step-by-step guide to cutting curves",
+    "Jigsaw and router methods",
+    "Food-safe finishing",
+    "Three size options (12, 18, 24\")"
+   ],
+   "skill": "Beginner",
+   "hours": "About 4 hours",
+   "parts": 1,
+   "steps": 6,
+   "materials": 6
+  },
+  "enM": {
+   "title": "Oval Serving Board with Handle",
+   "summary": "A soft oval serving and cutting board with a handle, cut from one piece of hardwood: 450 mm long, 220 mm wide. A full-size template, a step-by-step guide to cutting curves and a food-safe finish.",
+   "specs": [
+    [
+     "Size",
+     "450 × 220 × 18 mm"
+    ],
+    [
+     "Handle",
+     "110 × 40"
+    ],
+    [
+     "Hanging hole",
+     "Ø12"
+    ],
+    [
+     "Template",
+     "1:1, 2 pages"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 4 hours"
+    ]
+   ],
+   "features": [
+    "Full-size half template",
+    "Step-by-step guide to cutting curves",
+    "Jigsaw and router methods",
+    "Food-safe finishing",
+    "Three size options (30, 45, 60 cm)"
+   ],
+   "skill": "Beginner",
+   "hours": "About 4 hours",
+   "parts": 1,
+   "steps": 6,
+   "materials": 6
+  }
+ },
+ "catshelter": {
+  "tr": {
+   "title": "Yalıtımlı Kedi Kulübesi",
+   "summary": "Dışarıda yaşayan ve sokak kedileri için yalıtımlı bir kış barınağı: 600 mm × 450 mm, kızaklar üzerinde yükseltilmiş, 150 mm kapısı bir yana kaydırılmış ve temizlik için menteşeli çatılı.",
+   "specs": [
+    [
+     "Dış ölçü",
+     "600 × 450 mm"
+    ],
+    [
+     "İç yükseklik",
+     "305–354 mm"
+    ],
+    [
+     "Kapı",
+     "Ø150 mm"
+    ],
+    [
+     "Kedi",
+     "1-2 (küçükse 3)"
+    ],
+    [
+     "Zorluk",
+     "Başlangıç"
+    ],
+    [
+     "Yapım süresi",
+     "Yaklaşık 4 saat"
+    ]
+   ],
+   "features": [
+    "Kış için yalıtımlı",
+    "Rüzgâra karşı yana kaydırılmış kapı",
+    "Temizlik için menteşeli çatı",
+    "Zeminden yükseltilmiş",
+    "Bölgenize göre malzeme listesi"
+   ],
+   "skill": "Başlangıç",
+   "hours": "Yaklaşık 4 saat",
+   "parts": 11,
+   "steps": 6,
+   "materials": 10
+  },
+  "en": {
+   "title": "Insulated Outdoor Cat Shelter",
+   "summary": "An insulated winter shelter for outdoor and community cats: 24\" × 18\", raised on skids, with a 6\" doorway set off to one side and a hinged roof for cleaning.",
+   "specs": [
+    [
+     "Outside size",
+     "24\" × 18\""
+    ],
+    [
+     "Inside height",
+     "12-11/16\"–14-13/16\""
+    ],
+    [
+     "Doorway",
+     "Ø6\""
+    ],
+    [
+     "Cats",
+     "1-2 (3 small)"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 4 hours"
+    ]
+   ],
+   "features": [
+    "Insulated for winter",
+    "Doorway set to one side, out of the wind",
+    "Hinged roof for cleaning",
+    "Raised off the ground",
+    "Material list for your region"
+   ],
+   "skill": "Beginner",
+   "hours": "About 4 hours",
+   "parts": 11,
+   "steps": 6,
+   "materials": 10
+  },
+  "enM": {
+   "title": "Insulated Outdoor Cat Shelter",
+   "summary": "An insulated winter shelter for outdoor and community cats: 600 mm × 450 mm, raised on skids, with a 150 mm doorway set off to one side and a hinged roof for cleaning.",
+   "specs": [
+    [
+     "Outside size",
+     "600 × 450 mm"
+    ],
+    [
+     "Inside height",
+     "305–354 mm"
+    ],
+    [
+     "Doorway",
+     "Ø150 mm"
+    ],
+    [
+     "Cats",
+     "1-2 (3 small)"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 4 hours"
+    ]
+   ],
+   "features": [
+    "Insulated for winter",
+    "Doorway set to one side, out of the wind",
+    "Hinged roof for cleaning",
+    "Raised off the ground",
+    "Material list for your region"
+   ],
+   "skill": "Beginner",
+   "hours": "About 4 hours",
+   "parts": 11,
+   "steps": 6,
+   "materials": 10
+  }
+ },
+ "doghouse": {
+  "tr": {
+   "title": "Köpek Kulübesi",
+   "summary": "Köpeğinizin kendi ölçülerine göre boyutlanan, yükseltilmiş, beşik çatılı bir köpek kulübesi: içi 940 mm × 830 mm, saçağa kadar 690 mm; yana kaydırılmış kapısı yatak köşesini rüzgârdan korur.",
+   "specs": [
+    [
+     "İç ölçü",
+     "940 × 830 mm"
+    ],
+    [
+     "Saçak / mahya yüksekliği",
+     "690 / 970 mm"
+    ],
+    [
+     "Kapı",
+     "330 × 410 mm"
+    ],
+    [
+     "Köpek",
+     "orta: omuz yüksekliği 550 mm"
+    ],
+    [
+     "Zorluk",
+     "Başlangıç"
+    ],
+    [
+     "Yapım süresi",
+     "Yaklaşık 8 saat"
+    ]
+   ],
+   "features": [
+    "Köpeğinizin ölçüsüne göre boyutlanır",
+    "Zeminden yükseltilmiş taban",
+    "Rüzgâra karşı yana kaydırılmış kapı",
+    "Havalandırmalı beşik çatı",
+    "Bölgenize göre malzeme listesi"
+   ],
+   "skill": "Başlangıç",
+   "hours": "Yaklaşık 8 saat",
+   "parts": 8,
+   "steps": 7,
+   "materials": 9
+  },
+  "en": {
+   "title": "Dog House",
+   "summary": "A raised, gable-roofed dog house sized from your dog's own measurements: inside 37-1/2\" × 33\", 27-1/2\" to the eaves, with an offset doorway that keeps the sleeping corner out of the wind.",
+   "specs": [
+    [
+     "Inside",
+     "37-1/2\" × 33\""
+    ],
+    [
+     "Eave / ridge height",
+     "27-1/2\" / 38-11/16\""
+    ],
+    [
+     "Doorway",
+     "13\" × 16-1/2\""
+    ],
+    [
+     "For a dog",
+     "large: 22\" at the shoulder"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 8 hours"
+    ]
+   ],
+   "features": [
+    "Sized from your own dog",
+    "Floor raised off the ground",
+    "Offset doorway, out of the wind",
+    "Vented gable roof",
+    "Material list for your region"
+   ],
+   "skill": "Beginner",
+   "hours": "About 8 hours",
+   "parts": 8,
+   "steps": 7,
+   "materials": 9
+  },
+  "enM": {
+   "title": "Dog House",
+   "summary": "A raised, gable-roofed dog house sized from your dog's own measurements: inside 940 mm × 830 mm, 690 mm to the eaves, with an offset doorway that keeps the sleeping corner out of the wind.",
+   "specs": [
+    [
+     "Inside",
+     "940 × 830 mm"
+    ],
+    [
+     "Eave / ridge height",
+     "690 / 970 mm"
+    ],
+    [
+     "Doorway",
+     "330 × 410 mm"
+    ],
+    [
+     "For a dog",
+     "medium: 550 mm at the shoulder"
+    ],
+    [
+     "Skill level",
+     "Beginner"
+    ],
+    [
+     "Build time",
+     "About 8 hours"
+    ]
+   ],
+   "features": [
+    "Sized from your own dog",
+    "Floor raised off the ground",
+    "Offset doorway, out of the wind",
+    "Vented gable roof",
+    "Material list for your region"
+   ],
+   "skill": "Beginner",
+   "hours": "About 8 hours",
+   "parts": 8,
+   "steps": 7,
+   "materials": 9
+  }
+ },
+ "coop": {
+  "tr": {
+   "title": "Gezinme Alanlı Tavuk Kümesi",
+   "summary": "Bitişik, üstü kapalı gezinme alanlı, yükseltilmiş bir bahçe tavuk kümesi: 2400 mm × 1200 mm taban, yerden 600 mm yukarıda 1200 mm uzunluğunda kümes, iki yumurtlama kutusu, tünekler, rampa ve büyük temizlik kapağı. Yaklaşık 4 tavuk için.",
+   "specs": [
+    [
+     "Taban alanı",
+     "2400 × 1200 mm"
+    ],
+    [
+     "Kümes",
+     "1105 × 1010 mm"
+    ],
+    [
+     "Tavuk",
+     "yaklaşık 4"
+    ],
+    [
+     "Folluk",
+     "2"
+    ],
+    [
+     "Zorluk",
+     "Orta"
+    ],
+    [
+     "Yapım süresi",
+     "2-3 hafta sonu"
+    ]
+   ],
+   "features": [
+    "Yerden yükseltilmiş kümes ve altı da kullanılan gezinme alanı",
+    "2 folluk, 2 tünek, rampa",
+    "Yumurta ve temizlik için büyük arka kapak",
+    "Yırtıcılara karşı kaynaklı kare tel",
+    "Bölgenize göre malzeme listesi"
+   ],
+   "skill": "Orta",
+   "hours": "Yaklaşık 24 saat",
+   "parts": 26,
+   "steps": 9,
+   "materials": 9
+  },
+  "en": {
+   "title": "Chicken Coop with Run",
+   "summary": "A raised backyard chicken coop with an attached covered run: 96\" × 48\" footprint, a 48\" long hen house 24\" off the ground, two nest boxes, roosts, a ramp and a large clean-out door. Houses about 4 hens.",
+   "specs": [
+    [
+     "Footprint",
+     "96\" × 48\""
+    ],
+    [
+     "Hen house",
+     "44-1/2\" × 41\""
+    ],
+    [
+     "Hens",
+     "about 4"
+    ],
+    [
+     "Nest boxes",
+     "2"
+    ],
+    [
+     "Skill level",
+     "Intermediate"
+    ],
+    [
+     "Build time",
+     "2-3 weekends"
+    ]
+   ],
+   "features": [
+    "Raised hen house; the run continues underneath",
+    "2 nest boxes, 2 roosts, a ramp",
+    "Large back door for eggs and cleaning",
+    "Predator-proof welded mesh",
+    "Material list for your region"
+   ],
+   "skill": "Intermediate",
+   "hours": "About 24 hours",
+   "parts": 26,
+   "steps": 9,
+   "materials": 9
+  },
+  "enM": {
+   "title": "Chicken Coop with Run",
+   "summary": "A raised backyard chicken coop with an attached covered run: 2400 mm × 1200 mm footprint, a 1200 mm long hen house 600 mm off the ground, two nest boxes, roosts, a ramp and a large clean-out door. Houses about 4 hens.",
+   "specs": [
+    [
+     "Footprint",
+     "2400 × 1200 mm"
+    ],
+    [
+     "Hen house",
+     "1105 × 1010 mm"
+    ],
+    [
+     "Hens",
+     "about 4"
+    ],
+    [
+     "Nest boxes",
+     "2"
+    ],
+    [
+     "Skill level",
+     "Intermediate"
+    ],
+    [
+     "Build time",
+     "2-3 weekends"
+    ]
+   ],
+   "features": [
+    "Raised hen house; the run continues underneath",
+    "2 nest boxes, 2 roosts, a ramp",
+    "Large back door for eggs and cleaning",
+    "Predator-proof welded mesh",
+    "Material list for your region"
+   ],
+   "skill": "Intermediate",
+   "hours": "About 24 hours",
+   "parts": 26,
+   "steps": 9,
+   "materials": 9
+  }
+ },
+ "pergola": {
+  "tr": {
+   "title": "Bahçe Pergolası",
+   "summary": "Eve bağlanmayan, kendi direkleri üzerinde duran ahşap pergola: direk dışından dışına 3000 mm × 3000 mm, 2400 mm yükseklikte; beton temelli, metal direk ayaklı, cıvatalı çift kirişli, mertek köşebentli, üst çıtalı ve her direkte köşe payandalı.",
+   "specs": [
+    [
+     "Direkler arası",
+     "3000 × 3000 mm"
+    ],
+    [
+     "Toplam",
+     "3600 × 3600 mm"
+    ],
+    [
+     "Kiriş altı (zeminden)",
+     "~2280 mm"
+    ],
+    [
+     "Temeller",
+     "4 × Ø300 mm"
+    ],
+    [
+     "Zorluk",
+     "Orta"
+    ],
+    [
+     "Yapım süresi",
+     "3 gün, bir yardımcıyla"
+    ]
+   ],
+   "features": [
+    "Temel planı ve hızlı beton rehberi",
+    "Metal direk ayakları: ahşap betona değmez",
+    "Cıvatalı çift kiriş",
+    "Mertek köşebentleri ve 8 payanda",
+    "Adım adım kesim rehberi"
+   ],
+   "skill": "Orta",
+   "hours": "Yaklaşık 24 saat",
+   "parts": 5,
+   "steps": 9,
+   "materials": 11
+  },
+  "en": {
+   "title": "Freestanding Garden Pergola",
+   "summary": "A freestanding timber pergola, 120\" × 120\" between the outside of the posts and 95-1/2\" high: concrete footings, metal post bases, bolted double beams, rafter ties, top slats and knee braces on every post. It does not attach to the house.",
+   "specs": [
+    [
+     "Post to post",
+     "120\" × 120\""
+    ],
+    [
+     "Overall",
+     "143-1/2\" × 143-1/2\""
+    ],
+    [
+     "Under the beams",
+     "~91-1/4\""
+    ],
+    [
+     "Footings",
+     "4 × Ø12\""
+    ],
+    [
+     "Skill level",
+     "Intermediate"
+    ],
+    [
+     "Build time",
+     "3 days, with a helper"
+    ]
+   ],
+   "features": [
+    "Footing plan and quick concrete guide",
+    "Metal post bases: no wood on concrete",
+    "Bolted double beams",
+    "Rafter ties and 8 knee braces",
+    "Step-by-step cutting guide"
+   ],
+   "skill": "Intermediate",
+   "hours": "About 24 hours",
+   "parts": 5,
+   "steps": 9,
+   "materials": 11
+  },
+  "enM": {
+   "title": "Freestanding Garden Pergola",
+   "summary": "A freestanding timber pergola, 3000 mm × 3000 mm between the outside of the posts and 2400 mm high: concrete footings, metal post bases, bolted double beams, rafter ties, top slats and knee braces on every post. It does not attach to the house.",
+   "specs": [
+    [
+     "Post to post",
+     "3000 × 3000 mm"
+    ],
+    [
+     "Overall",
+     "3600 × 3600 mm"
+    ],
+    [
+     "Under the beams",
+     "~2280 mm"
+    ],
+    [
+     "Footings",
+     "4 × Ø300 mm"
+    ],
+    [
+     "Skill level",
+     "Intermediate"
+    ],
+    [
+     "Build time",
+     "3 days, with a helper"
+    ]
+   ],
+   "features": [
+    "Footing plan and quick concrete guide",
+    "Metal post bases: no wood on concrete",
+    "Bolted double beams",
+    "Rafter ties and 8 knee braces",
+    "Step-by-step cutting guide"
+   ],
+   "skill": "Intermediate",
+   "hours": "About 24 hours",
+   "parts": 5,
+   "steps": 9,
+   "materials": 11
+  }
+ },
+ "playhouse": {
+  "tr": {
+   "title": "A-Çerçeve Çocuk Oyun Evi",
+   "summary": "Masal gibi bir A-çerçeve kulübe: 2100 mm genişlikte ev, dükkân tezgâhına dönüşen iki parçalı kapı, yuvarlak lomboz pencere, çitli veranda ve içinde okuma bankı.",
+   "specs": [
+    [
+     "Taban",
+     "2100 × 2400 mm"
+    ],
+    [
+     "Çerçeve içi",
+     "2100 × 1800 mm"
+    ],
+    [
+     "Tepe yüksekliği",
+     "1819 mm"
+    ],
+    [
+     "İki parçalı kapı",
+     "560 × 1040 mm"
+    ],
+    [
+     "Zorluk",
+     "Orta"
+    ],
+    [
+     "Yapım süresi",
+     "3 hafta sonu, bir yardımcıyla"
+    ]
+   ],
+   "features": [
+    "Üst yarısı açılan kapı: dükkân tezgâhı",
+    "Yuvarlak lomboz pencere, çiçekli arka pencere",
+    "Çitli veranda, isim tabelası, basamak",
+    "İçeride oyuncak dolaplı okuma bankı",
+    "Renk planı ve kara tahta duvar"
+   ],
+   "skill": "Orta",
+   "hours": "Yaklaşık 28 saat",
+   "parts": 39,
+   "steps": 14,
+   "materials": 25
+  },
+  "en": {
+   "title": "A-Frame Playhouse",
+   "summary": "A storybook A-frame cabin: a 84\" wide house with a Dutch door that becomes a shop counter, a round porthole window, a picket-fenced porch and a reading bench inside.",
+   "specs": [
+    [
+     "Floor",
+     "84\" × 96\""
+    ],
+    [
+     "House inside the frame",
+     "84\" × 72\""
+    ],
+    [
+     "Peak height",
+     "72-3/4\""
+    ],
+    [
+     "Dutch door",
+     "22\" × 43\""
+    ],
+    [
+     "Skill level",
+     "Intermediate"
+    ],
+    [
+     "Build time",
+     "3 weekends, with a helper"
+    ]
+   ],
+   "features": [
+    "Dutch door: the top opens, a shop counter",
+    "Round porthole and a flowered back window",
+    "Picket-fenced porch, name sign, step",
+    "Reading bench with toy storage inside",
+    "Colour plan and a chalkboard wall"
+   ],
+   "skill": "Intermediate",
+   "hours": "About 28 hours",
+   "parts": 39,
+   "steps": 14,
+   "materials": 25
+  },
+  "enM": {
+   "title": "A-Frame Playhouse",
+   "summary": "A storybook A-frame cabin: a 2100 mm wide house with a Dutch door that becomes a shop counter, a round porthole window, a picket-fenced porch and a reading bench inside.",
+   "specs": [
+    [
+     "Floor",
+     "2100 × 2400 mm"
+    ],
+    [
+     "House inside the frame",
+     "2100 × 1800 mm"
+    ],
+    [
+     "Peak height",
+     "1819 mm"
+    ],
+    [
+     "Dutch door",
+     "560 × 1040 mm"
+    ],
+    [
+     "Skill level",
+     "Intermediate"
+    ],
+    [
+     "Build time",
+     "3 weekends, with a helper"
+    ]
+   ],
+   "features": [
+    "Dutch door: the top opens, a shop counter",
+    "Round porthole and a flowered back window",
+    "Picket-fenced porch, name sign, step",
+    "Reading bench with toy storage inside",
+    "Colour plan and a chalkboard wall"
+   ],
+   "skill": "Intermediate",
+   "hours": "About 28 hours",
+   "parts": 39,
+   "steps": 14,
+   "materials": 25
+  }
+ },
+ "cottage": {
+  "tr": {
+   "title": "Verandalı Çocuk Oyun Evi",
+   "summary": "Çocuğunuz için gerçek bir küçük ev: 1800 mm × 1800 mm, 800 mm verandalı; lombozlu kapı, panjurlu pencereler, çiçek kutuları ve posta kutusu.",
+   "specs": [
+    [
+     "Ev",
+     "1800 × 1800 mm"
+    ],
+    [
+     "Veranda",
+     "1800 × 800 mm"
+    ],
+    [
+     "Duvar yüksekliği",
+     "1400 mm"
+    ],
+    [
+     "Toplam yükseklik",
+     "2674 mm"
+    ],
+    [
+     "Kapı",
+     "600 × 1075 mm"
+    ],
+    [
+     "Yapım süresi",
+     "4 hafta sonu, bir yardımcıyla"
+    ]
+   ],
+   "features": [
+    "Lambri duvar, deck zemin, shingle çatı",
+    "Lombozlu kapı, pleksi camlı pencereler",
+    "Panjur, çiçek kutusu, çitli veranda, posta kutusu",
+    "Lambri haritası ve renk planı"
+   ],
+   "skill": "Orta",
+   "hours": "Yaklaşık 40 saat",
+   "parts": 51,
+   "steps": 14,
+   "materials": 28
+  },
+  "en": {
+   "title": "Cottage Playhouse with Porch",
+   "summary": "A real little house for your child: 72\" × 72\" with a 32\" porch, a porthole door, shuttered windows, flower boxes and a mailbox.",
+   "specs": [
+    [
+     "House",
+     "72\" × 72\""
+    ],
+    [
+     "Porch",
+     "72\" × 32\""
+    ],
+    [
+     "Wall height",
+     "55\""
+    ],
+    [
+     "Overall height",
+     "105-3/16\""
+    ],
+    [
+     "Door",
+     "24\" × 42-1/4\""
+    ],
+    [
+     "Build time",
+     "4 weekends, with a helper"
+    ]
+   ],
+   "features": [
+    "Clad walls, deck floor, shingled roof",
+    "Porthole door, plexiglass windows",
+    "Shutters, flower boxes, porch, mailbox",
+    "Cladding map and colour plan"
+   ],
+   "skill": "Intermediate",
+   "hours": "About 40 hours",
+   "parts": 51,
+   "steps": 14,
+   "materials": 28
+  },
+  "enM": {
+   "title": "Cottage Playhouse with Porch",
+   "summary": "A real little house for your child: 1800 mm × 1800 mm with a 800 mm porch, a porthole door, shuttered windows, flower boxes and a mailbox.",
+   "specs": [
+    [
+     "House",
+     "1800 × 1800 mm"
+    ],
+    [
+     "Porch",
+     "1800 × 800 mm"
+    ],
+    [
+     "Wall height",
+     "1400 mm"
+    ],
+    [
+     "Overall height",
+     "2674 mm"
+    ],
+    [
+     "Door",
+     "600 × 1075 mm"
+    ],
+    [
+     "Build time",
+     "4 weekends, with a helper"
+    ]
+   ],
+   "features": [
+    "Clad walls, deck floor, shingled roof",
+    "Porthole door, plexiglass windows",
+    "Shutters, flower boxes, porch, mailbox",
+    "Cladding map and colour plan"
+   ],
+   "skill": "Intermediate",
+   "hours": "About 40 hours",
+   "parts": 51,
+   "steps": 14,
+   "materials": 28
+  }
+ },
+ "dormer": {
+  "tr": {
+   "title": "Çatı Pencereli Çocuk Köşkü",
+   "summary": "Masal gibi bir oyun evi: 1900 mm × 1200 mm oda, alınlı giriş bölmesi, kemerli kapı, çatı penceresi ve gerçekten açılan pencereler.",
+   "specs": [
+    [
+     "Oda",
+     "1900 × 1200 mm"
+    ],
+    [
+     "Giriş bölmesi",
+     "900 × 500 mm"
+    ],
+    [
+     "Duvar yüksekliği",
+     "1200 mm"
+    ],
+    [
+     "Toplam yükseklik",
+     "2165 mm"
+    ],
+    [
+     "Kemerli kapı",
+     "560 × 1050 mm"
+    ],
+    [
+     "Yapım süresi",
+     "4 hafta sonu, bir yardımcıyla"
+    ]
+   ],
+   "features": [
+    "Kemerli kapı, giriş bölmesi ve basamak",
+    "Çatı penceresi, açılır kanatlı pencereler",
+    "Lambri duvar, balık pulu shingle çatı",
+    "Lambri haritası ve renk planı"
+   ],
+   "skill": "Orta",
+   "hours": "Yaklaşık 40 saat",
+   "parts": 51,
+   "steps": 15,
+   "materials": 28
+  },
+  "en": {
+   "title": "Dormer Playhouse with Arched Door",
+   "summary": "A storybook playhouse: a 75\" × 48\" room with a gabled entrance nook, an arched door, a roof dormer and windows that really open.",
+   "specs": [
+    [
+     "Room",
+     "75\" × 48\""
+    ],
+    [
+     "Entrance nook",
+     "36\" × 20\""
+    ],
+    [
+     "Wall height",
+     "47\""
+    ],
+    [
+     "Overall height",
+     "84-15/16\""
+    ],
+    [
+     "Arched door",
+     "22\" × 41-1/2\""
+    ],
+    [
+     "Build time",
+     "4 weekends, with a helper"
+    ]
+   ],
+   "features": [
+    "Arched door, entrance nook and step",
+    "Roof dormer, opening casement windows",
+    "Clad walls, fish-scale shingle roof",
+    "Cladding map and colour plan"
+   ],
+   "skill": "Intermediate",
+   "hours": "About 40 hours",
+   "parts": 51,
+   "steps": 15,
+   "materials": 28
+  },
+  "enM": {
+   "title": "Dormer Playhouse with Arched Door",
+   "summary": "A storybook playhouse: a 1900 mm × 1200 mm room with a gabled entrance nook, an arched door, a roof dormer and windows that really open.",
+   "specs": [
+    [
+     "Room",
+     "1900 × 1200 mm"
+    ],
+    [
+     "Entrance nook",
+     "900 × 500 mm"
+    ],
+    [
+     "Wall height",
+     "1200 mm"
+    ],
+    [
+     "Overall height",
+     "2165 mm"
+    ],
+    [
+     "Arched door",
+     "560 × 1050 mm"
+    ],
+    [
+     "Build time",
+     "4 weekends, with a helper"
+    ]
+   ],
+   "features": [
+    "Arched door, entrance nook and step",
+    "Roof dormer, opening casement windows",
+    "Clad walls, fish-scale shingle roof",
+    "Cladding map and colour plan"
+   ],
+   "skill": "Intermediate",
+   "hours": "About 40 hours",
+   "parts": 51,
+   "steps": 15,
+   "materials": 28
+  }
+ }
+}

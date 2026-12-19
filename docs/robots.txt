@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://structbox.com.tr/sitemap.xml

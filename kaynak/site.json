@@ -1,0 +1,94 @@
+{
+  "_aciklama": "Vitrin sitesinin ayarları. Mağaza linkleri ve iletişim bilgileri buradan değiştirilir; sonra build.py çalıştırılır.",
+  "alan_adi": "https://structbox.com.tr",
+  "magaza": {
+    "shopier": "https://www.shopier.com/structbox",
+    "etsy": "https://www.etsy.com/shop/Structbox"
+  },
+  "iletisim": {
+    "eposta": "thestructbox@gmail.com",
+    "instagram": "https://www.instagram.com/thestructbox/",
+    "instagram_ad": "@thestructbox"
+  },
+  "urun_linkleri": {
+    "_aciklama": "Her ürünün kendi Shopier / Etsy ilan linki. Boş kalırsa mağazanın ana sayfasına gider.",
+    "dormer": {
+      "shopier": "",
+      "etsy": ""
+    },
+    "playhouse": {
+      "shopier": "",
+      "etsy": ""
+    },
+    "cottage": {
+      "shopier": "",
+      "etsy": ""
+    }
+  },
+  "kategoriler": [
+    {
+      "id": "oyun-evleri",
+      "tr": "Oyun evleri",
+      "en": "Playhouses",
+      "urunler": [
+        "dormer",
+        "playhouse",
+        "cottage"
+      ]
+    },
+    {
+      "id": "bahce",
+      "tr": "Bahçe",
+      "en": "Garden",
+      "urunler": [
+        "pergola",
+        "raisedbed"
+      ]
+    },
+    {
+      "id": "hayvan-evleri",
+      "tr": "Hayvan evleri",
+      "en": "Pet & animal houses",
+      "urunler": [
+        "catshelter",
+        "doghouse",
+        "coop",
+        "birdhouse"
+      ]
+    },
+    {
+      "id": "oyunlar",
+      "tr": "Oyunlar ve bulmacalar",
+      "en": "Games & puzzles",
+      "urunler": [
+        "jenga",
+        "kubb",
+        "cornhole",
+        "burr",
+        "soma",
+        "pentomino",
+        "tangram"
+      ]
+    },
+    {
+      "id": "ev",
+      "tr": "Ev ve mutfak",
+      "en": "Home & kitchen",
+      "urunler": [
+        "bookshelf",
+        "desk",
+        "shoerack",
+        "tray",
+        "board"
+      ]
+    }
+  ],
+  "one_cikan": [
+    "dormer",
+    "playhouse",
+    "cottage",
+    "pergola",
+    "coop",
+    "catshelter"
+  ]
+}
