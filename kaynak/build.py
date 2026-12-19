@@ -257,5 +257,5 @@ adresler = [T[L][p] for L in ('tr', 'en') for p in ('home', 'cat', 'faq', 'about
 open(os.path.join(DIST, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{S["alan_adi"]}{a}</loc></url>' for a in adresler) + '</urlset>\n')
 open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {S["alan_adi"]}/sitemap.xml\n')
 open(os.path.join(DIST, '.nojekyll'), 'w').write('')
-open(os.path.join(DIST, 'CNAME'), 'w').write(S['alan_adi'].replace('https://', '') + '\n')
+if S.get('alan_adi_bagli'): open(os.path.join(DIST, 'CNAME'), 'w').write(S['alan_adi'].replace('https://', '') + '\n')
 print(sum(len(f) for _, _, f in os.walk(DIST)), 'dosya ->', DIST)
