@@ -3,7 +3,8 @@
 
 Kullanım:  cd kaynak && python3 build.py   -> ../docs/ klasörüne bütün siteyi yazar (GitHub Pages)
 Veri:      site.json (mağaza linkleri, kategoriler), urunler.json (PDF motorundan), img/
-Türkçe sayfalar kökte (/), İngilizce sayfalar /en/ altında.
+Türkçe sayfalar kökte (/), İngilizce sayfalar /en/, Arapça sayfalar /ar/ altında (sağdan sola).
+Arapça ürün metinleri urunler-ar.json dosyasındadır; Arapça sayfalar İngilizce mm PDF'e (Etsy) yönlendirir.
 """
 import json, os, re, shutil, html
 
@@ -11,6 +12,9 @@ KOK = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(os.path.dirname(KOK), 'docs')   # GitHub Pages bu klasörü yayınlar
 S = json.load(open(os.path.join(KOK, 'site.json'), encoding='utf-8'))
 U = json.load(open(os.path.join(KOK, 'urunler.json'), encoding='utf-8'))
+UA = json.load(open(os.path.join(KOK, 'urunler-ar.json'), encoding='utf-8'))
+DILLER = ('tr', 'en', 'ar')
+ETIKET = {'tr': 'TR', 'en': 'EN', 'ar': 'عربي'}
 e = html.escape
 
 TRMAP = str.maketrans('çğıöşüÇĞİÖŞÜâîûÂÎÛ', 'cgiosuCGIOSUaiuAIU')
@@ -20,6 +24,10 @@ def slug(t):
 
 SATILAN = [k for c in S['kategoriler'] for k in c['urunler']]
 KAT = {k: c for c in S['kategoriler'] for k in c['urunler']}
+def P(k, L):
+    # sayfada gösterilen ürün metni: Arapça için metrik İngilizce veri + Arapça metinler
+    if L == 'ar': return {**U[k]['enM'], **UA[k]}
+    return U[k][L]
 def ad(k, L): return U[k]['tr' if L == 'tr' else 'en']['title']
 def sl(k, L): return slug(ad(k, L))
 def link(k, magaza):
@@ -29,7 +37,7 @@ def link(k, magaza):
 T = {
  'tr': dict(
   lang='tr', home='/', cat='/katalog.html', faq='/sss.html', about='/hakkimizda.html', prod=lambda k: f'/urun/{sl(k,"tr")}.html',
-  other='EN', nav=['Planlar', 'Nasıl çalışır', 'SSS', 'Hakkımızda'],
+  ok='→', nav=['Planlar', 'Nasıl çalışır', 'SSS', 'Hakkımızda'],
   hero_t='Kendi ellerinle yap.', hero_s='Hiç bilmeyen birinin bile adım adım yapabileceği ahşap yapım planları: oyun evleri, bahçe yapıları, hayvan evleri ve ahşap oyunlar.',
   hero_b1='Planları incele', hero_b2="Shopier mağazası",
   stats=[(str(len(SATILAN)), 'yapım planı'), ('3', 'sürüm: TR mm, EN inç, EN mm'), ('PDF', 'ödemeden hemen sonra indir')],
@@ -57,7 +65,7 @@ T = {
   meta_home='Structbox · Ahşap yapım planları', meta_desc='Hiç bilmeyen birinin bile yapabileceği adım adım ahşap yapım planları: oyun evleri, pergola, kümes, kedi kulübesi ve ahşap oyunlar. PDF olarak hemen indir.'),
  'en': dict(
   lang='en', home='/en/', cat='/en/catalog.html', faq='/en/faq.html', about='/en/about.html', prod=lambda k: f'/en/plan/{sl(k,"en")}.html',
-  other='TR', nav=['Plans', 'How it works', 'FAQ', 'About'],
+  ok='→', nav=['Plans', 'How it works', 'FAQ', 'About'],
   hero_t='Build it with your own hands.', hero_s='Step-by-step woodworking plans that anyone can follow: playhouses, garden builds, pet houses and wooden games.',
   hero_b1='Browse plans', hero_b2='Shop on Etsy',
   stats=[(str(len(SATILAN)), 'woodworking plans'), ('2', 'versions: inch and metric'), ('PDF', 'instant download')],
@@ -82,15 +90,43 @@ T = {
   contact_t='Contact', mail='Email', ig='Instagram',
   foot='Woodworking plans', rights='All rights reserved.',
   meta_home='Structbox · Woodworking plans', meta_desc='Step-by-step woodworking plans anyone can follow: playhouses, pergola, chicken coop, cat shelter and wooden games. Instant PDF download in inch and metric.'),
+ 'ar': dict(
+  lang='ar', home='/ar/', cat='/ar/catalog.html', faq='/ar/faq.html', about='/ar/about.html', prod=lambda k: f'/ar/plan/{sl(k,"en")}.html',
+  ok='←', nav=['الخطط', 'كيف يعمل', 'الأسئلة الشائعة', 'من نحن'],
+  hero_t='اصنعه بيديك.', hero_s='مخططات أعمال خشبية خطوة بخطوة يستطيع أي شخص اتباعها: بيوت ألعاب، وإنشاءات للحديقة، وبيوت للحيوانات، وألعاب خشبية.',
+  hero_b1='تصفّح الخطط', hero_b2='المتجر على Etsy',
+  stats=[(str(len(SATILAN)), 'مخطط بناء'), ('2', 'نسختان: مليمتر وبوصة'), ('PDF', 'تنزيل فوري')],
+  feat_t='خطط مختارة', feat_all='كل الخطط', kat_t='الفئات',
+  in_t='داخل كل ملف PDF', in_items=[('قائمة المشتريات', 'الخشب والألواح والبراغي والطلاء المتوفرة في منطقتك، قطعة قطعة.'), ('قائمة القطع ومخطط القصّ', 'أي قطعة تُقصّ من أي لوح، مع رسم توضيحي.'), ('رسومات القطع بالمقاسات', 'مقاس كل قطعة وزواياها ومكانها.'), ('تجميع خطوة بخطوة', 'رسم لكل خطوة، مع البراغي والتحقق ونصيحة.')],
+  how_t='كيف يعمل', how=[('اختر المخطط', 'ابحث عن مشروعك في الكتالوج، واطّلع على مقاساته ومستوى صعوبته.'), ('اشترِ ونزّل', 'ادفع على Etsy ونزّل ملف PDF فوراً.'), ('إلى الورشة', 'اشترِ المواد من القائمة واتبع الخطوات بالترتيب.')],
+  cat_t='كل الخطط', cat_s='صفِّ الخطط حسب الفئة أو تصفّحها كلها.', all='الكل',
+  card_more='عرض', skill='المستوى', time='المدة', parts='القطع', steps='خطوات التجميع', specs_t='المقاسات', feats_t='أبرز المزايا',
+  buy1='اشترِ على Etsy', buy2='', buy_note='منتج رقمي: مخطط PDF باللغة الإنجليزية، بنسختين بالمليمتر وبالبوصة. لا يُشحن خشب ولا مواد.',
+  pdf_t='داخل ملف PDF', pdf_items=['الغلاف والمقاسات العامة', 'قائمة المواد والأدوات والمشتريات', 'قائمة القطع ومخطط القصّ', 'رسم بالمقاسات لكل قطعة', 'رسومات تجميع خطوة بخطوة', 'دليل الطلاء والعناية'],
+  img_alt='رسم ثلاثي الأبعاد', dim_alt='صورة المقاسات', related='خطط مشابهة',
+  faq_t='الأسئلة الشائعة', faqs=[
+   ('هل ترسلون منتجاً مادياً؟', 'لا. ما تشتريه هو مخطط بناء رقمي بصيغة PDF. لا يُشحن خشب ولا عُدّة ولا مواد؛ أنت تبني المشروع بنفسك باتباع المخطط.'),
+   ('بأي لغة المخططات؟', 'المخططات باللغة الإنجليزية، ولكل خطوة رسم توضيحي يجعلها سهلة الفهم. لكل مخطط نسختان: بالمليمتر وبالبوصة؛ وننصح بنسخة المليمتر في الدول العربية.'),
+   ('كيف أحصل على ملف PDF؟', 'بعد إتمام الدفع على Etsy مباشرة، يصبح التنزيل متاحاً في حسابك على Etsy وفي رسالة التأكيد على بريدك.'),
+   ('لم أصنع شيئاً من قبل، هل أستطيع؟', 'كل مخطط يذكر مستوى الصعوبة والمدة التقديرية. مخططات «مبتدئ» مناسبة كأول مشروع. التعليمات بجمل قصيرة، مع تحقق ونصيحة في كل خطوة.'),
+   ('ما الأدوات التي أحتاجها؟', 'يبدأ كل مخطط بقائمة الأدوات. معظم المشاريع تحتاج إلى منشار ومثقاب كهربائي وشريط قياس وميزان ماء.'),
+   ('هل يمكنني مشاركة المخطط أو بيعه؟', 'المخططات للاستخدام الشخصي. يمكنك بناء المشروع لنفسك؛ أما نسخ ملف PDF أو مشاركته أو بيعه فغير مسموح.'),
+   ('ماذا لو كانت هناك مشكلة في الملف؟', 'راسلنا وسنساعدك فوراً. معلومات التواصل في صفحة «من نحن».')],
+  about_t='من نحن', abouts=['تُعِدّ Structbox مخططات أعمال خشبية لكل من يريد أن يصنع شيئاً من الخشب. هدفنا بسيط: حتى من لم يمسك منشاراً من قبل يستطيع أن يتبع المخطط ويصنع شيئاً حقيقياً في عطلة نهاية أسبوع.',
+   'يتضمن كل مخطط كل ما تحتاجه، من قائمة المشتريات ومخطط القصّ إلى رسومات القطع بالمقاسات والتجميع خطوة بخطوة. وتتبع مخططات الأطفال قواعد سلامة إضافية: حواف مستديرة، وبراغٍ غائرة، وبلكسي بدل الزجاج، ولا أقفال.'],
+  contact_t='تواصل معنا', mail='البريد الإلكتروني', ig='إنستغرام',
+  foot='مخططات أعمال خشبية', rights='جميع الحقوق محفوظة.',
+  meta_home='Structbox · مخططات أعمال خشبية', meta_desc='مخططات أعمال خشبية خطوة بخطوة يستطيع أي شخص اتباعها: بيوت ألعاب، برجولا، قن دجاج، مأوى قطط وألعاب خشبية. تنزيل فوري بصيغة PDF بالمليمتر والبوصة.'),
 }
 
 # ---------------------------------------------------------------- yardımcılar
-def sayfa(L, yol, baslik, aciklama, govde, alternatif):
+def sayfa(L, yol, baslik, aciklama, govde, alts):
+    # alts: {dil: o dildeki aynı sayfanın adresi}
     t = T[L]
     nav = [(t['cat'], t['nav'][0]), (t['home'] + '#nasil', t['nav'][1]), (t['faq'], t['nav'][2]), (t['about'], t['nav'][3])]
     navh = ''.join(f'<a href="{h}">{e(x)}</a>' for h, x in nav)
     return f'''<!DOCTYPE html>
-<html lang="{t['lang']}">
+<html lang="{t['lang']}" dir="{'rtl' if L == 'ar' else 'ltr'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -99,7 +135,7 @@ def sayfa(L, yol, baslik, aciklama, govde, alternatif):
 <meta name="description" content="{e(aciklama)}">
 <link rel="icon" href="/img/favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="alternate" hreflang="{'en' if L=='tr' else 'tr'}" href="{S['alan_adi']}{alternatif}">
+{''.join(f'<link rel="alternate" hreflang="{x}" href="{S["alan_adi"]}{alts[x]}">' for x in DILLER)}<link rel="alternate" hreflang="x-default" href="{S['alan_adi']}{alts['tr']}">
 <meta property="og:title" content="{e(baslik)}">
 <meta property="og:description" content="{e(aciklama)}">
 <link rel="stylesheet" href="/stil.css">
@@ -108,7 +144,7 @@ def sayfa(L, yol, baslik, aciklama, govde, alternatif):
 <header class="ust"><div class="kap">
 <a class="logo" href="{t['home']}"><img src="/img/logo.svg" alt="Structbox" width="176" height="50"></a>
 <nav class="menu" id="menu">{navh}</nav>
-<a class="dil" href="{alternatif}" hreflang="{'en' if L=='tr' else 'tr'}">{t['other']}</a>
+<div class="diller">{''.join(f'<a class="dil" href="{alts[x]}" hreflang="{x}" lang="{x}">{ETIKET[x]}</a>' for x in DILLER if x != L)}</div>
 <button class="ac" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('acik')">☰</button>
 </div></header>
 <main>
@@ -124,7 +160,7 @@ def sayfa(L, yol, baslik, aciklama, govde, alternatif):
 '''
 
 def kart(k, L):
-    t, u = T[L], U[k]['tr' if L == 'tr' else 'en']
+    t, u = T[L], P(k, L)
     return f'''<a class="kart" href="{t['prod'](k)}" data-kat="{KAT[k]['id']}">
 <div class="kres"><img src="/img/urun/{k}.webp" alt="{e(u['title'])}" loading="lazy" width="900" height="900"></div>
 <div class="kbil"><span class="ketiket">{e(KAT[k][L])}</span><h3>{e(u['title'])}</h3>
@@ -169,12 +205,11 @@ def ana(L):
 <div class="btns"><a class="btn ana" href="{t['cat']}">{e(t['hero_b1'])}</a><a class="btn ikinci" href="{shop}" rel="noopener">{e(t['hero_b2'])}</a></div></div>
 <div class="hero-gorsel">{hero_img}</div></div>
 <div class="kap istat">{stats}</div></section>
-<section class="kap blok"><div class="bas"><h2>{e(t['feat_t'])}</h2><a href="{t['cat']}">{e(t['feat_all'])} →</a></div><div class="izgara">{one}</div></section>
+<section class="kap blok"><div class="bas"><h2>{e(t['feat_t'])}</h2><a href="{t['cat']}">{e(t['feat_all'])} {t['ok']}</a></div><div class="izgara">{one}</div></section>
 <section class="kap blok"><h2>{e(t['kat_t'])}</h2><div class="katlar">{kats}</div></section>
 <section class="bant"><div class="kap blok"><h2>{e(t['in_t'])}</h2><div class="dortlu">{ins}</div></div></section>
 <section class="kap blok" id="nasil"><h2>{e(t['how_t'])}</h2><div class="uclu">{how}</div></section>'''
-    alt = T['en' if L == 'tr' else 'tr']['home']
-    yaz(t['home'], sayfa(L, t['home'], t['meta_home'], t['meta_desc'], g, alt))
+    yaz(t['home'], sayfa(L, t['home'], t['meta_home'], t['meta_desc'], g, {x: T[x]['home'] for x in DILLER}))
 
 def katalog(L):
     t = T[L]
@@ -188,17 +223,16 @@ function sec(id){{f.querySelectorAll('button').forEach(function(b){{b.classList.
 f.addEventListener('click',function(ev){{if(ev.target.dataset.f){{sec(ev.target.dataset.f);history.replaceState(null,'',ev.target.dataset.f==='*'?location.pathname:'#'+ev.target.dataset.f)}}}});
 if(location.hash)sec(location.hash.slice(1));}})();
 </script>'''
-    alt = T['en' if L == 'tr' else 'tr']['cat']
-    yaz(t['cat'], sayfa(L, t['cat'], f"{t['cat_t']} · Structbox", t['meta_desc'], g, alt))
+    yaz(t['cat'], sayfa(L, t['cat'], f"{t['cat_t']} · Structbox", t['meta_desc'], g, {x: T[x]['cat'] for x in DILLER}))
 
 def urun(k, L):
-    t = T[L]; u = U[k]['tr' if L == 'tr' else 'en']; um = U[k]['enM']
+    t = T[L]; u = P(k, L); um = U[k]['enM']
     specs = ''.join(f'<tr><th>{e(a)}</th><td>{e(b)}</td></tr>' for a, b in u['specs'])
     if L == 'en':  # metric values next to the inch ones
         specs = ''.join(f'<tr><th>{e(a)}</th><td>{e(b)}' + (f'<small>{e(bm)}</small>' if bm != b and bm not in b else '') + '</td></tr>' for (a, b), (_, bm) in zip(u['specs'], um['specs']))
     feats = ''.join(f'<li>{e(x)}</li>' for x in (u['features'] or []))
     pdf = ''.join(f'<li>{e(x)}</li>' for x in t['pdf_items'])
-    dimimg = f'/img/olcu/{k}-olcu-{"tr" if L=="tr" else "en"}.webp'
+    dimimg = f'/img/olcu/{k}-olcu-{"tr" if L=="tr" else "en"}.webp'   # Arapça: inç + mm yazan İngilizce görsel
     has_dim = os.path.exists(os.path.join(KOK, dimimg.lstrip('/')))
     thumbs = f'<button class="aktif" data-src="/img/urun/{k}.webp"><img src="/img/urun/{k}.webp" alt="" width="90" height="90"></button>' + (f'<button data-src="{dimimg}"><img src="{dimimg}" alt="" width="120" height="90"></button>' if has_dim else '')
     fact = lambda a, b: f'<div><span>{e(a)}</span><b>{e(str(b))}</b></div>' if b else ''
@@ -219,15 +253,13 @@ def urun(k, L):
 <script>
 (function(){{var b=document.getElementById('gbuyuk'),k=document.getElementById('gkucuk');k.addEventListener('click',function(ev){{var x=ev.target.closest('button');if(!x)return;b.src=x.dataset.src;k.querySelectorAll('button').forEach(function(y){{y.classList.toggle('aktif',y===x)}})}})}})();
 </script>'''
-    other = 'en' if L == 'tr' else 'tr'
-    yaz(t['prod'](k), sayfa(L, t['prod'](k), f"{u['title']} · Structbox", (u['summary'] or '')[:155], g, T[other]['prod'](k)))
+    yaz(t['prod'](k), sayfa(L, t['prod'](k), f"{u['title']} · Structbox", (u['summary'] or '')[:155], g, {x: T[x]['prod'](k) for x in DILLER}))
 
 def sss(L):
     t = T[L]
     q = ''.join(f'<details><summary>{e(a)}</summary><p>{e(b)}</p></details>' for a, b in t['faqs'])
     g = f'<section class="kap blok dar"><h1>{e(t["faq_t"])}</h1><div class="sss">{q}</div></section>'
-    alt = T['en' if L == 'tr' else 'tr']['faq']
-    yaz(t['faq'], sayfa(L, t['faq'], f"{t['faq_t']} · Structbox", t['meta_desc'], g, alt))
+    yaz(t['faq'], sayfa(L, t['faq'], f"{t['faq_t']} · Structbox", t['meta_desc'], g, {x: T[x]['faq'] for x in DILLER}))
 
 def hakkinda(L):
     t = T[L]; i = S['iletisim']
@@ -238,8 +270,7 @@ def hakkinda(L):
 <a href="{i['instagram']}" rel="noopener"><span>{e(t['ig'])}</span><b>{e(i['instagram_ad'])}</b></a>
 <a href="{S['magaza']['shopier']}" rel="noopener"><span>Shopier</span><b>{e(S['magaza']['shopier'].replace('https://www.',''))}</b></a>
 <a href="{S['magaza']['etsy']}" rel="noopener"><span>Etsy</span><b>{e(S['magaza']['etsy'].replace('https://www.',''))}</b></a></div></section>'''
-    alt = T['en' if L == 'tr' else 'tr']['about']
-    yaz(t['about'], sayfa(L, t['about'], f"{t['about_t']} · Structbox", t['meta_desc'], g, alt))
+    yaz(t['about'], sayfa(L, t['about'], f"{t['about_t']} · Structbox", t['meta_desc'], g, {x: T[x]['about'] for x in DILLER}))
 
 # ---------------------------------------------------------------- çalıştır
 if os.path.exists(DIST): shutil.rmtree(DIST)
@@ -249,11 +280,11 @@ for f in os.listdir(os.path.join(DIST, 'img', 'urun')):
     if f[:-5] not in SATILAN: os.remove(os.path.join(DIST, 'img', 'urun', f))   # satılmayan ürün görselleri siteye konmaz
 shutil.copytree(os.path.join(KOK, 'fonts'), os.path.join(DIST, 'fonts'))
 shutil.copy(os.path.join(KOK, 'stil.css'), os.path.join(DIST, 'stil.css'))
-for L in ('tr', 'en'):
+for L in DILLER:
     ana(L); katalog(L); sss(L); hakkinda(L)
     for k in SATILAN: urun(k, L)
 # site haritası
-adresler = [T[L][p] for L in ('tr', 'en') for p in ('home', 'cat', 'faq', 'about')] + [T[L]['prod'](k) for L in ('tr', 'en') for k in SATILAN]
+adresler = [T[L][p] for L in DILLER for p in ('home', 'cat', 'faq', 'about')] + [T[L]['prod'](k) for L in DILLER for k in SATILAN]
 open(os.path.join(DIST, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{S["alan_adi"]}{a}</loc></url>' for a in adresler) + '</urlset>\n')
 open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {S["alan_adi"]}/sitemap.xml\n')
 open(os.path.join(DIST, '.nojekyll'), 'w').write('')
