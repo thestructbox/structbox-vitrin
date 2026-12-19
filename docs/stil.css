@@ -2,6 +2,9 @@
 @font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(fonts/poppins-regular.woff2) format("woff2")}
 @font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(fonts/poppins-medium.woff2) format("woff2")}
 @font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(fonts/poppins-bold.woff2) format("woff2")}
+@font-face{font-family:Tajawal;font-weight:400;font-display:swap;src:url(fonts/tajawal-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Tajawal;font-weight:500;font-display:swap;src:url(fonts/tajawal-500.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Tajawal;font-weight:700;font-display:swap;src:url(fonts/tajawal-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
 :root{--krem:#F7F1EA;--krem2:#EFE5D8;--lac:#1F2937;--ard:#46566B;--gri:#6B7280;--ahsap:#DE9150;--tur:#B95F22;--tur2:#9E4F1A;--beyaz:#fff;--cizgi:#E6DCCD;--r:16px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -22,6 +25,7 @@ h3{font-size:1.05rem;font-weight:500}
 .menu{display:flex;gap:26px;margin-left:auto}
 .menu a{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--ard)}
 .menu a:hover{color:var(--tur)}
+.diller{display:flex;gap:8px}
 .dil{text-decoration:none;font-weight:700;font-size:.85rem;border:1.5px solid var(--lac);border-radius:999px;padding:4px 12px}
 .dil:hover{background:var(--lac);color:var(--krem)}
 .ac{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--lac)}
@@ -119,6 +123,19 @@ h3{font-size:1.05rem;font-weight:500}
 .altlink a{text-decoration:none;font-size:.92rem}
 .altlink a:hover{color:#fff}
 .telif{display:block!important;border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding-top:16px;font-size:.8rem}
+/* Arapça: sağdan sola */
+[dir=rtl] body{font-family:Tajawal,Poppins,system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.75}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{letter-spacing:0;line-height:1.35}
+[dir=rtl] .ketiket{letter-spacing:0}
+:lang(ar){font-family:Tajawal,Poppins,system-ui,sans-serif}
+[dir=rtl] .menu{margin-left:0;margin-right:auto}
+[dir=rtl] .katk small{right:auto;left:12px}
+[dir=rtl] .olcu th,[dir=rtl] .olcu td{text-align:right}
+[dir=rtl] .tik li{padding:6px 30px 6px 0}
+[dir=rtl] .tik li:before{left:auto;right:0}
+[dir=rtl] .sss summary:after{float:left}
+[dir=rtl] .hero-gorsel{direction:ltr}
+[dir=rtl] .kart:hover{transform:translateY(-3px)}
 /* dar ekran */
 @media (max-width:900px){
  .hero-ic,.urun-ic{grid-template-columns:1fr}
@@ -133,7 +150,8 @@ h3{font-size:1.05rem;font-weight:500}
  .menu{display:none;position:absolute;top:72px;left:0;right:0;background:var(--krem);flex-direction:column;padding:16px 24px;gap:14px;border-bottom:1px solid var(--cizgi)}
  .menu.acik{display:flex}
  .ac{display:block}
- .dil{margin-left:auto}
+ .diller{margin-left:auto}
+ [dir=rtl] .diller{margin-left:0;margin-right:auto}
  .izgara,.dortlu,.iletisim{grid-template-columns:1fr}
  .katlar{grid-template-columns:repeat(2,1fr)}
  .olgu{grid-template-columns:repeat(2,1fr)}
