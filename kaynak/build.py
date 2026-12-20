@@ -156,7 +156,8 @@ def sayfa(L, yol, baslik, aciklama, govde, alts):
 <meta name="description" content="{e(aciklama)}">
 <link rel="icon" href="/img/favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-{''.join(f'<link rel="alternate" hreflang="{x}" href="{S["alan_adi"]}{alts[x]}">' for x in DILLER)}<link rel="alternate" hreflang="x-default" href="{S['alan_adi']}{alts['tr']}">
+<link rel="canonical" href="{S['alan_adi']}{temiz(yol)}">
+{''.join(f'<link rel="alternate" hreflang="{x}" href="{S["alan_adi"]}{temiz(alts[x])}">' for x in DILLER)}<link rel="alternate" hreflang="x-default" href="{S['alan_adi']}{temiz(alts['tr'])}">
 <meta property="og:title" content="{e(baslik)}">
 <meta property="og:description" content="{e(aciklama)}">
 <link rel="stylesheet" href="/stil.css">
@@ -192,13 +193,22 @@ def satin(k, L, buyuk=True):
     t = T[L]; sira = ('shopier', 'etsy') if L == 'tr' else ('etsy', 'shopier')
     return ''.join(f'<a class="btn magaza {"ana" if i == 0 else "ikinci"}" href="{link(k, m)}" rel="noopener"><b>{e(t["magaza"][m][0])}</b><small>{e(t["magaza"][m][1])}</small></a>' for i, m in enumerate(sira))
 
+def temiz(yol):
+    # sayfa adresini uzantısız yazar: /rehber.html -> /rehber, /en/index.html -> /en/
+    if yol.endswith('index.html'): return yol[:-len('index.html')]
+    return yol[:-5] if yol.endswith('.html') else yol
+
 def goreli(yol, icerik):
-    # kök-göreli bağlantıları sayfanın yerine göre göreli yapar; dizin bağlantıları index.html'e gider
+    # alan adı bağlıyken sayfa bağlantıları kökten ve uzantısız yazılır (structbox.com.tr/rehber);
+    # bağlı değilken (github.io alt klasörü) her şey sayfanın yerine göre göreli olur ve index.html'e gider
     derin = yol.count('/') - 1
     on = '../' * derin
     def cev(m):
         hedef = m.group(2); frag = ''
         if '#' in hedef: hedef, frag = hedef.split('#', 1); frag = '#' + frag
+        sayfa = hedef == '' or hedef.endswith('/') or hedef.endswith('.html')
+        if S.get('alan_adi_bagli') and m.group(1) == 'href' and sayfa:
+            return f'href="{temiz("/" + hedef)}{frag}"'
         if hedef == '' or hedef.endswith('/'): hedef += 'index.html'
         return f'{m.group(1)}="{on}{hedef}{frag}"'
     return re.sub(r'(href|src)="/(?!/)([^"]*)"', cev, icerik)
@@ -315,7 +325,7 @@ def rehber(L):
     t = T[L]; sira = [L] + [x for x in DILLER if x != L]
     def boyut(x):
         return f"{os.path.getsize(os.path.join(REH, 'pdf', PDF_AD[x])) / 1e6:.1f} MB"
-    btn = ''.join(f'<a class="btn magaza {"ana" if i == 0 else "ikinci"}" href="/rehber/{PDF_AD[x]}" download lang="{x}"><b>{e(PDF_ETIKET[x][1])}</b><small>PDF · {boyut(x)}</small></a>' for i, x in enumerate(sira))
+    btn = ''.join(f'<a class="btn magaza {"ana" if i == 0 else "ikinci"}" href="/indir/{PDF_AD[x]}" download lang="{x}"><b>{e(PDF_ETIKET[x][1])}</b><small>PDF · {boyut(x)}</small></a>' for i, x in enumerate(sira))
     maddeler = ''.join(f'<li>{e(m)}</li>' for m in t['g_list'])
     g = f'''<section class="kap blok dar"><span class="ketiket">Structbox · {e(t['nav'][2])}</span><h1>{e(t['g_t'])}</h1>
 <p class="alt-baslik">{e(t['g_s'])}</p>
@@ -331,8 +341,8 @@ for f in os.listdir(os.path.join(DIST, 'img', 'urun')):
     if f[:-5] not in SATILAN: os.remove(os.path.join(DIST, 'img', 'urun', f))   # satılmayan ürün görselleri siteye konmaz
 shutil.copytree(os.path.join(KOK, 'fonts'), os.path.join(DIST, 'fonts'))
 shutil.copy(os.path.join(KOK, 'stil.css'), os.path.join(DIST, 'stil.css'))
-os.makedirs(os.path.join(DIST, 'rehber'))
-for _f in PDF_AD.values(): shutil.copy(os.path.join(KOK, 'rehber', 'pdf', _f), os.path.join(DIST, 'rehber', _f))
+os.makedirs(os.path.join(DIST, 'indir'))
+for _f in PDF_AD.values(): shutil.copy(os.path.join(KOK, 'rehber', 'pdf', _f), os.path.join(DIST, 'indir', _f))
 # ana sayfa rehber bandı için yazısız kesit görseli (renkler sabit)
 RENK = {'--cds-text-primary': '#1F2937', '--cds-text-secondary': '#6B7280', '--cds-chart-axis': '#9CA3AF', '--cds-chart-grid': '#E5E7EB', '--cds-chart-categorical-1': '#D9843F', '--cds-chart-reference-tint': '#F3E6D6'}
 _svg = open(os.path.join(KOK, 'rehber', 'cizim', 'out', 'ev2-kesit-tr.svg'), encoding='utf-8').read()
@@ -344,7 +354,7 @@ for L in DILLER:
     for k in SATILAN: urun(k, L)
 # site haritası
 adresler = [T[L][p] for L in DILLER for p in ('home', 'cat', 'guide', 'faq', 'about')] + [T[L]['prod'](k) for L in DILLER for k in SATILAN]
-open(os.path.join(DIST, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{S["alan_adi"]}{a}</loc></url>' for a in adresler) + '</urlset>\n')
+open(os.path.join(DIST, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{S["alan_adi"]}{temiz(a)}</loc></url>' for a in adresler) + '</urlset>\n')
 open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {S["alan_adi"]}/sitemap.xml\n')
 open(os.path.join(DIST, '.nojekyll'), 'w').write('')
 if S.get('alan_adi_bagli'): open(os.path.join(DIST, 'CNAME'), 'w').write(S['alan_adi'].replace('https://', '') + '\n')
