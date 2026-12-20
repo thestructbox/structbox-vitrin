@@ -102,7 +102,6 @@
       "id": "oyun-evleri",
       "tr": "Oyun evleri",
       "en": "Playhouses",
-      "ar": "بيوت الألعاب",
       "urunler": [
         "dormer",
         "playhouse",
@@ -113,7 +112,6 @@
       "id": "bahce",
       "tr": "Bahçe",
       "en": "Garden",
-      "ar": "الحديقة",
       "urunler": [
         "pergola",
         "raisedbed"
@@ -123,7 +121,6 @@
       "id": "hayvan-evleri",
       "tr": "Hayvan evleri",
       "en": "Pet & animal houses",
-      "ar": "بيوت الحيوانات",
       "urunler": [
         "catshelter",
         "doghouse",
@@ -135,7 +132,6 @@
       "id": "oyunlar",
       "tr": "Oyunlar ve bulmacalar",
       "en": "Games & puzzles",
-      "ar": "ألعاب وألغاز",
       "urunler": [
         "jenga",
         "kubb",
@@ -150,7 +146,6 @@
       "id": "ev",
       "tr": "Ev ve mutfak",
       "en": "Home & kitchen",
-      "ar": "المنزل والمطبخ",
       "urunler": [
         "bookshelf",
         "desk",

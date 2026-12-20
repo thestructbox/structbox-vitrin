@@ -7,11 +7,10 @@ import os, re, asyncio, html
 KOK = os.path.dirname(os.path.abspath(__file__))
 FONT = os.path.join(os.path.dirname(KOK), 'fonts')
 CIKTI = os.path.join(KOK, 'pdf')
-DOSYA = {'tr': 'Structbox-Ahsap-Ev-Yapimi-Rehberi-TR.pdf', 'en': 'Structbox-Timber-House-Building-Guide-EN.pdf', 'ar': 'Structbox-Timber-House-Guide-AR.pdf'}
+DOSYA = {'tr': 'Structbox-Ahsap-Ev-Yapimi-Rehberi-TR.pdf', 'en': 'Structbox-Timber-House-Building-Guide-EN.pdf'}
 BASLIK = {
  'tr': ('Ahşap Ev Yapımı Rehberi', 'Structbox · Tek ve iki katlı ahşap karkas ev', '', ''),
  'en': ('Timber House Building Guide', 'Structbox · One- and two-storey timber-frame house', '', ''),
- 'ar': ('دليل بناء البيوت الخشبية', 'Structbox · بيت بهيكل خشبي من طابق واحد أو طابقين', '', ''),
 }
 
 def metin(L):
@@ -36,19 +35,15 @@ def metin(L):
 
 def belge(L):
     h, toc = metin(L); b, alt, ic, sur = BASLIK[L]
-    rtl = L == 'ar'
     tocs = ''.join(f'<li><a href="#b{i+1}">{html.escape(x)}</a></li>' for i, x in enumerate(toc))
-    return f'''<!DOCTYPE html><html lang="{L}" dir="{'rtl' if rtl else 'ltr'}"><head><meta charset="utf-8"><style>
+    return f'''<!DOCTYPE html><html lang="{L}" dir="ltr"><head><meta charset="utf-8"><style>
 @font-face{{font-family:Poppins;font-weight:400;src:url(file://{FONT}/poppins-regular.woff2)}}
 @font-face{{font-family:Poppins;font-weight:500;src:url(file://{FONT}/poppins-medium.woff2)}}
 @font-face{{font-family:Poppins;font-weight:700;src:url(file://{FONT}/poppins-bold.woff2)}}
-@font-face{{font-family:Tajawal;font-weight:400;src:url(file://{FONT}/tajawal-400.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}}
-@font-face{{font-family:Tajawal;font-weight:500;src:url(file://{FONT}/tajawal-500.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}}
-@font-face{{font-family:Tajawal;font-weight:700;src:url(file://{FONT}/tajawal-700.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}}
 @page{{size:A4;margin:16mm 16mm 18mm}}
 :root{{--cds-text-primary:#1F2937;--cds-text-secondary:#5B6472;--cds-chart-axis:#9CA3AF;--cds-chart-grid:#E5E7EB;--cds-chart-categorical-1:#C26A26;--cds-chart-reference-tint:#F3E6D6}}
-body{{font-family:{'Tajawal,"Liberation Sans"' if rtl else '"Liberation Sans",Arial'},sans-serif;font-size:10pt;line-height:{1.75 if rtl else 1.5};color:#1F2937;margin:0}}
-h1,h2,h3{{font-family:{'Tajawal' if rtl else '"Liberation Serif","DejaVu Serif",serif'};font-weight:{700 if rtl else 400}}}
+body{{font-family:"Liberation Sans",Arial,sans-serif;font-size:10pt;line-height:1.5;color:#1F2937;margin:0}}
+h1,h2,h3{{font-family:"Liberation Serif","DejaVu Serif",serif;font-weight:400}}
 .bas h1{{font-size:24pt;margin:0 0 1mm}}
 .bas p{{color:#5B6472;margin:0 0 6mm}}
 a{{color:#2F5FA8}}
@@ -74,7 +69,7 @@ th{{background:#EFE5D8;font-weight:700}}
 blockquote{{margin:3mm 0;padding:2.5mm 4mm;background:#FBF1E4;border-inline-start:2.5pt solid #B95F22;break-inside:avoid}}
 blockquote p{{margin:0}}
 figure.cizim{{margin:3mm 0 4mm;break-inside:avoid;border:0.6pt solid #E6DCCD;border-radius:3mm;padding:3mm}}
-figure.cizim svg{{width:100%;height:auto;font-family:Poppins,Tajawal,sans-serif}}
+figure.cizim svg{{width:100%;height:auto;font-family:Poppins,sans-serif}}
 figcaption{{font-size:8.4pt;color:#6B7280;margin-top:1.5mm}}
 ul.kontrol{{list-style:none;padding-inline-start:0;border:0.6pt solid #D9CFC1;border-radius:2mm;padding:2mm 3mm;break-inside:avoid}}
 ul.kontrol li{{position:relative;padding-inline-start:7mm}}
@@ -90,7 +85,7 @@ async def uret():
     os.makedirs(CIKTI, exist_ok=True)
     async with async_playwright() as p:
         b = await p.chromium.launch()
-        for L in ('en', 'ar'):
+        for L in ('en',):
             gecici = os.path.join(CIKTI, f'_{L}.html')
             open(gecici, 'w', encoding='utf-8').write(belge(L))
             pg = await b.new_page()

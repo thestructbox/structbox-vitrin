@@ -3,8 +3,7 @@
 
 Kullanım:  cd kaynak && python3 build.py   -> ../docs/ klasörüne bütün siteyi yazar (GitHub Pages)
 Veri:      site.json (mağaza linkleri, kategoriler), urunler.json (PDF motorundan), img/
-Türkçe sayfalar kökte (/), İngilizce sayfalar /en/ altında. Arapça sayfalar kapalı (DILLER); /ar/ adresleri İngilizceye yönlenir.
-Arapça ürün metinleri urunler-ar.json dosyasındadır; Arapça sayfalar İngilizce mm PDF'e (Etsy) yönlendirir.
+Türkçe sayfalar kökte (/), İngilizce sayfalar /en/ altında. Eski /ar/ adresleri İngilizce karşılığına yönlenir.
 """
 import json, os, re, shutil, html
 
@@ -12,11 +11,8 @@ KOK = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(os.path.dirname(KOK), 'docs')   # GitHub Pages bu klasörü yayınlar
 S = json.load(open(os.path.join(KOK, 'site.json'), encoding='utf-8'))
 U = json.load(open(os.path.join(KOK, 'urunler.json'), encoding='utf-8'))
-UA = json.load(open(os.path.join(KOK, 'urunler-ar.json'), encoding='utf-8'))
-# Sitede yayında olan diller. Arapça metinler kaynakta duruyor; geri açmak için 'ar' eklenir.
 DILLER = ('tr', 'en')
-KAPALI_DILLER = ('ar',)  # eski adresleri İngilizce karşılığına yönlendirilir
-ETIKET = {'tr': 'TR', 'en': 'EN', 'ar': 'عربي'}
+ETIKET = {'tr': 'TR', 'en': 'EN'}
 e = html.escape
 
 TRMAP = str.maketrans('çğıöşüÇĞİÖŞÜâîûÂÎÛ', 'cgiosuCGIOSUaiuAIU')
@@ -27,8 +23,6 @@ def slug(t):
 SATILAN = [k for c in S['kategoriler'] for k in c['urunler']]
 KAT = {k: c for c in S['kategoriler'] for k in c['urunler']}
 def P(k, L):
-    # sayfada gösterilen ürün metni: Arapça için metrik İngilizce veri + Arapça metinler
-    if L == 'ar': return {**U[k]['enM'], **UA[k]}
     return U[k][L]
 def ad(k, L): return U[k]['tr' if L == 'tr' else 'en']['title']
 def sl(k, L): return slug(ad(k, L))
@@ -106,40 +100,6 @@ T = {
   contact_t='Contact', mail='Email', ig='Instagram',
   foot='Woodworking plans', rights='All rights reserved.',
   meta_home='Structbox · Woodworking plans', meta_desc='Step-by-step woodworking plans anyone can follow: playhouses, pergola, chicken coop, cat shelter and wooden games. Instant PDF download in inch and metric.'),
- 'ar': dict(
-  lang='ar', home='/ar/', cat='/ar/catalog.html', faq='/ar/faq.html', about='/ar/about.html', prod=lambda k: f'/ar/plan/{sl(k,"en")}.html',
-  ok='←', nav=['الخطط', 'كيف يعمل', 'دليل البيت', 'الأسئلة الشائعة', 'من نحن'],
-  guide='/ar/guide.html', g_t='دليل بناء البيوت الخشبية', g_s='دليل PDF مجاني يشرح بناء بيت بهيكل خشبي من طابق واحد أو طابقين، خطوة بخطوة من الأساس إلى السقف. مع كود الزلازل ورسومات التفاصيل وجداول تشرح لماذا توضع كل قطعة في مكانها.',
-  g_note='مجاني. الدليل دليل تنفيذ، ولا يغني عن التصميم الإنشائي ولا عن رخصة البناء.', g_in='محتوى الدليل',
-  g_list=['كود الزلازل (TBDY 2018 الفصل 12) ومقارنة بالمعايير العالمية', 'بيت نموذجي من طابق واحد (البيت 1) ومن طابقين (البيت 2): المسقط والمقاطع والمقاسات', 'الأساس، عارضة القاعدة والمراسي، الجدران، السقف، الغلاف الخارجي', '3 رسومات لتفاصيل الوصلات وجداول تشرح سبب كل قطعة', 'قوائم فحص لكل مرحلة، وملخص الوصلات، وقائمة المواد'],
-  g_band_t='مجاناً: دليل بناء البيوت الخشبية', g_band_s='بيت بهيكل خشبي بنظام المنصّة: الأساس والجدران والسقف والغلاف ونسخة من طابقين. وفق كود الزلازل التركي والمعايير العالمية، مع رسومات التفاصيل.', g_band_b='تنزيل PDF',
-  hero_t='اصنعه بيديك.', hero_s='مخططات أعمال خشبية خطوة بخطوة يستطيع أي شخص اتباعها: بيوت ألعاب، وإنشاءات للحديقة، وبيوت للحيوانات، وألعاب خشبية.',
-  hero_b1='تصفّح الخطط', hero_b2='اشترِ من Etsy', hero_b3='اشترِ من Shopier',
-  magaza=dict(shopier=('اشترِ من Shopier', 'تركيا · ملف PDF بالتركية، بالمليمتر'), etsy=('اشترِ من Etsy', 'لكل دول العالم · ملف PDF بالإنجليزية، بالمليمتر والبوصة')),
-  dim_m='متري (مم)', dim_i='بوصة', g3b='ثلاثي الأبعاد',
-  stats=[(str(len(SATILAN)), 'مخطط بناء'), ('2', 'نسختان: مليمتر وبوصة'), ('PDF', 'تنزيل فوري')],
-  feat_t='خطط مختارة', feat_all='كل الخطط', kat_t='الفئات',
-  in_t='داخل كل ملف PDF', in_items=[('قائمة المشتريات', 'الخشب والألواح والبراغي والطلاء المتوفرة في منطقتك، قطعة قطعة.'), ('قائمة القطع ومخطط القصّ', 'أي قطعة تُقصّ من أي لوح، مع رسم توضيحي.'), ('رسومات القطع بالمقاسات', 'مقاس كل قطعة وزواياها ومكانها.'), ('تجميع خطوة بخطوة', 'رسم لكل خطوة، مع البراغي والتحقق ونصيحة.')],
-  how_t='كيف يعمل', how=[('اختر المخطط', 'ابحث عن مشروعك في الكتالوج، واطّلع على مقاساته ومستوى صعوبته.'), ('اشترِ ونزّل', 'ادفع على Etsy (لكل دول العالم) أو Shopier (تركيا)، ونزّل ملف PDF فوراً.'), ('إلى الورشة', 'اشترِ المواد من القائمة واتبع الخطوات بالترتيب.')],
-  cat_t='كل الخطط', cat_s='صفِّ الخطط حسب الفئة أو تصفّحها كلها.', all='الكل',
-  card_more='عرض', skill='المستوى', time='المدة', parts='القطع', steps='خطوات التجميع', specs_t='المقاسات', feats_t='أبرز المزايا',
-  buy_note='منتج رقمي: مخطط بصيغة PDF. لا يُشحن خشب ولا مواد.',
-  pdf_t='داخل ملف PDF', pdf_items=['الغلاف والمقاسات العامة', 'قائمة المواد والأدوات والمشتريات', 'قائمة القطع ومخطط القصّ', 'رسم بالمقاسات لكل قطعة', 'رسومات تجميع خطوة بخطوة', 'دليل الطلاء والعناية'],
-  img_alt='رسم ثلاثي الأبعاد', dim_alt='صورة المقاسات', related='خطط مشابهة',
-  faq_t='الأسئلة الشائعة', faqs=[
-   ('هل ترسلون منتجاً مادياً؟', 'لا. ما تشتريه هو مخطط بناء رقمي بصيغة PDF. لا يُشحن خشب ولا عُدّة ولا مواد؛ أنت تبني المشروع بنفسك باتباع المخطط.'),
-   ('بأي لغة المخططات؟', 'المخططات باللغة الإنجليزية، ولكل خطوة رسم توضيحي يجعلها سهلة الفهم. لكل مخطط نسختان: بالمليمتر وبالبوصة؛ وننصح بنسخة المليمتر في الدول العربية.'),
-   ('كيف أحصل على ملف PDF؟', 'بعد إتمام الدفع على Etsy أو Shopier مباشرة، يصبح التنزيل متاحاً في حسابك وفي رسالة التأكيد على بريدك.'),
-   ('Etsy أم Shopier؟', 'من خارج تركيا اشترِ من Etsy: ملف PDF بالإنجليزية بنسختين، بالمليمتر وبالبوصة. ومن داخل تركيا اشترِ من Shopier: ملف PDF بالتركية بالمليمتر. المخطط نفسه في المتجرين.'),
-   ('لم أصنع شيئاً من قبل، هل أستطيع؟', 'كل مخطط يذكر مستوى الصعوبة والمدة التقديرية. مخططات «مبتدئ» مناسبة كأول مشروع. التعليمات بجمل قصيرة، مع تحقق ونصيحة في كل خطوة.'),
-   ('ما الأدوات التي أحتاجها؟', 'يبدأ كل مخطط بقائمة الأدوات. معظم المشاريع تحتاج إلى منشار ومثقاب كهربائي وشريط قياس وميزان ماء.'),
-   ('هل يمكنني مشاركة المخطط أو بيعه؟', 'المخططات للاستخدام الشخصي. يمكنك بناء المشروع لنفسك؛ أما نسخ ملف PDF أو مشاركته أو بيعه فغير مسموح.'),
-   ('ماذا لو كانت هناك مشكلة في الملف؟', 'راسلنا وسنساعدك فوراً. معلومات التواصل في صفحة «من نحن».')],
-  about_t='من نحن', abouts=['تُعِدّ Structbox مخططات أعمال خشبية لكل من يريد أن يصنع شيئاً من الخشب. هدفنا بسيط: حتى من لم يمسك منشاراً من قبل يستطيع أن يتبع المخطط ويصنع شيئاً حقيقياً في عطلة نهاية أسبوع.',
-   'يتضمن كل مخطط كل ما تحتاجه، من قائمة المشتريات ومخطط القصّ إلى رسومات القطع بالمقاسات والتجميع خطوة بخطوة. وتتبع مخططات الأطفال قواعد سلامة إضافية: حواف مستديرة، وبراغٍ غائرة، وبلكسي بدل الزجاج، ولا أقفال.'],
-  contact_t='تواصل معنا', mail='البريد الإلكتروني', ig='إنستغرام',
-  foot='مخططات أعمال خشبية', rights='جميع الحقوق محفوظة.',
-  meta_home='Structbox · مخططات أعمال خشبية', meta_desc='مخططات أعمال خشبية خطوة بخطوة يستطيع أي شخص اتباعها: بيوت ألعاب، برجولا، قن دجاج، مأوى قطط وألعاب خشبية. تنزيل فوري بصيغة PDF بالمليمتر والبوصة.'),
 }
 
 # ---------------------------------------------------------------- yardımcılar
@@ -149,7 +109,7 @@ def sayfa(L, yol, baslik, aciklama, govde, alts):
     nav = [(t['cat'], t['nav'][0]), (t['home'] + '#nasil', t['nav'][1]), (t['guide'], t['nav'][2]), (t['faq'], t['nav'][3]), (t['about'], t['nav'][4])]
     navh = ''.join(f'<a href="{h}">{e(x)}</a>' for h, x in nav)
     return f'''<!DOCTYPE html>
-<html lang="{t['lang']}" dir="{'rtl' if L == 'ar' else 'ltr'}">
+<html lang="{t['lang']}" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -308,7 +268,7 @@ def hakkinda(L):
 
 # ---------------------------------------------------------------- ahşap ev rehberi
 REH = os.path.join(KOK, 'rehber')
-REH_TARIH = {'tr': '20 Aralık 2026', 'en': '20 December 2026', 'ar': '20 ديسمبر 2026'}
+REH_TARIH = {'tr': '20 Aralık 2026', 'en': '20 December 2026'}
 def rehber_metni(L):
     if L == 'tr':
         h = open(os.path.join(REH, 'tr.html'), encoding='utf-8').read()
@@ -320,8 +280,8 @@ def rehber_metni(L):
     h = re.sub(r'<h1>.*?</h1>\s*<p class="ust">.*?</p>', '', h, count=1, flags=re.S)
     return h
 
-PDF_AD = {'tr': 'Structbox-Ahsap-Ev-Yapimi-Rehberi-TR.pdf', 'en': 'Structbox-Timber-House-Building-Guide-EN.pdf', 'ar': 'Structbox-Timber-House-Guide-AR.pdf'}
-PDF_ETIKET = {'tr': ('Türkçe', 'Türkçe PDF'), 'en': ('English', 'English PDF'), 'ar': ('العربية', 'PDF عربي')}
+PDF_AD = {'tr': 'Structbox-Ahsap-Ev-Yapimi-Rehberi-TR.pdf', 'en': 'Structbox-Timber-House-Building-Guide-EN.pdf'}
+PDF_ETIKET = {'tr': ('Türkçe', 'Türkçe PDF'), 'en': ('English', 'English PDF')}
 def rehber(L):
     # rehber sitede gösterilmez; yalnızca dile göre indirilebilir PDF'ler sunulur (rehber/pdf.py üretir)
     t = T[L]; sira = [L] + [x for x in DILLER if x != L]
@@ -358,9 +318,9 @@ for L in DILLER:
 def yonlendir(eski, yeni):
     hedef = S['alan_adi'] + temiz(yeni)
     yaz(eski, f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>Structbox</title><link rel="canonical" href="{hedef}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={hedef}"></head><body><a href="{hedef}">{hedef}</a></body></html>')
-for L in KAPALI_DILLER:
-    for p in ('home', 'cat', 'guide', 'faq', 'about'): yonlendir(T[L][p], T['en'][p])
-    for k in SATILAN: yonlendir(T[L]['prod'](k), T['en']['prod'](k))
+# eski Arapça adresler (/ar/...) aynı yolun İngilizcesine gider
+for p in ('home', 'cat', 'guide', 'faq', 'about'): yonlendir('/ar/' + T['en'][p][len('/en/'):], T['en'][p])
+for k in SATILAN: yonlendir('/ar/' + T['en']['prod'](k)[len('/en/'):], T['en']['prod'](k))
 # site haritası
 adresler = [T[L][p] for L in DILLER for p in ('home', 'cat', 'guide', 'faq', 'about')] + [T[L]['prod'](k) for L in DILLER for k in SATILAN]
 open(os.path.join(DIST, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{S["alan_adi"]}{temiz(a)}</loc></url>' for a in adresler) + '</urlset>\n')
