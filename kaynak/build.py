@@ -103,7 +103,7 @@ T = {
 }
 
 # ---------------------------------------------------------------- yardımcılar
-def sayfa(L, yol, baslik, aciklama, govde, alts):
+def sayfa(L, yol, baslik, aciklama, govde, alts, gorsel='genel'):
     # alts: {dil: o dildeki aynı sayfanın adresi}
     t = T[L]
     nav = [(t['cat'], t['nav'][0]), (t['home'] + '#nasil', t['nav'][1]), (t['guide'], t['nav'][2]), (t['faq'], t['nav'][3]), (t['about'], t['nav'][4])]
@@ -122,6 +122,9 @@ def sayfa(L, yol, baslik, aciklama, govde, alts):
 {''.join(f'<link rel="alternate" hreflang="{x}" href="{S["alan_adi"]}{temiz(alts[x])}">' for x in DILLER)}<link rel="alternate" hreflang="x-default" href="{S['alan_adi']}{temiz(alts['tr'])}">
 <meta property="og:title" content="{e(baslik)}">
 <meta property="og:description" content="{e(aciklama)}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Structbox">
+<meta property="og:url" content="{S['alan_adi']}{temiz(yol)}"><meta property="og:image" content="{S['alan_adi']}/img/paylas/{gorsel}.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/stil.css">
 </head>
 <body id="top">
@@ -164,7 +167,7 @@ def goreli(yol, icerik):
     # alan adı bağlıyken sayfa bağlantıları kökten ve uzantısız yazılır (structbox.com.tr/rehber);
     # bağlı değilken (github.io alt klasörü) her şey sayfanın yerine göre göreli olur ve index.html'e gider
     derin = yol.count('/') - 1
-    on = '../' * derin
+    on = '/' if yol == '/404.html' else '../' * derin  # 404 her adreste açılır: kökten yazılır
     def cev(m):
         hedef = m.group(2); frag = ''
         if '#' in hedef: hedef, frag = hedef.split('#', 1); frag = '#' + frag
@@ -247,7 +250,7 @@ def urun(k, L):
 <script>
 (function(){{var b=document.getElementById('gbuyuk'),k=document.getElementById('gkucuk');k.addEventListener('click',function(ev){{var x=ev.target.closest('button');if(!x)return;b.src=x.dataset.src;k.querySelectorAll('button').forEach(function(y){{y.classList.toggle('aktif',y===x)}})}})}})();
 </script>'''
-    yaz(t['prod'](k), sayfa(L, t['prod'](k), f"{u['title']} · Structbox", (u['summary'] or '')[:155], g, {x: T[x]['prod'](k) for x in DILLER}))
+    yaz(t['prod'](k), sayfa(L, t['prod'](k), f"{u['title']} · Structbox", (u['summary'] or '')[:155], g, {x: T[x]['prod'](k) for x in DILLER}, k))
 
 def sss(L):
     t = T[L]
@@ -265,6 +268,14 @@ def hakkinda(L):
 <a href="{S['magaza']['shopier']}" rel="noopener"><span>Shopier</span><b>{e(S['magaza']['shopier'].replace('https://www.',''))}</b></a>
 <a href="{S['magaza']['etsy']}" rel="noopener"><span>Etsy</span><b>{e(S['magaza']['etsy'].replace('https://www.',''))}</b></a></div></section>'''
     yaz(t['about'], sayfa(L, t['about'], f"{t['about_t']} · Structbox", t['meta_desc'], g, {x: T[x]['about'] for x in DILLER}))
+
+def bulunamadi():
+    # GitHub Pages bulunamayan her adreste bu sayfayı gösterir (Türkçe + İngilizce)
+    t = T['tr']; te = T['en']
+    g = f'''<section class="kap blok dar"><span class="ketiket">404</span><h1>Sayfa bulunamadı</h1>
+<p class="alt-baslik">Aradığın sayfa taşınmış ya da hiç olmamış olabilir. <span lang="en">Page not found.</span></p>
+<div class="btns"><a class="btn ana" href="/">Ana sayfa</a><a class="btn ikinci" href="{t['cat']}">Bütün planlar</a><a class="btn ikinci" href="{te['home']}" lang="en">English</a></div></section>'''
+    yaz('/404.html', sayfa('tr', '/404.html', 'Sayfa bulunamadı · Structbox', t['meta_desc'], g, {x: T[x]['home'] for x in DILLER}))
 
 # ---------------------------------------------------------------- ahşap ev rehberi
 REH = os.path.join(KOK, 'rehber')
@@ -313,6 +324,8 @@ _svg = re.sub(r'var\((--[a-z0-9-]+)\)', lambda m: RENK[m.group(1)], _svg)
 open(os.path.join(DIST, 'img', 'rehber-kesit.svg'), 'w', encoding='utf-8').write(_svg)
 for L in DILLER:
     ana(L); katalog(L); sss(L); hakkinda(L); rehber(L)
+bulunamadi()
+for L in DILLER:
     for k in SATILAN: urun(k, L)
 # kapalı dillerin eski adresleri: aynı sayfanın İngilizcesine yönlendiren küçük sayfalar
 def yonlendir(eski, yeni):
@@ -321,6 +334,19 @@ def yonlendir(eski, yeni):
 # eski Arapça adresler (/ar/...) aynı yolun İngilizcesine gider
 for p in ('home', 'cat', 'guide', 'faq', 'about'): yonlendir('/ar/' + T['en'][p][len('/en/'):], T['en'][p])
 for k in SATILAN: yonlendir('/ar/' + T['en']['prod'](k)[len('/en/'):], T['en']['prod'](k))
+# paylaşım görselleri (WhatsApp, Instagram, Facebook bağlantı önizlemesi): 1200 × 630 jpg
+from PIL import Image
+def paylas_gorseli(ad, urunler):
+    zemin = Image.new('RGB', (1200, 630), (247, 240, 232))
+    n = len(urunler); boy = 600 if n == 1 else 470
+    for i, k in enumerate(urunler):
+        im = Image.open(os.path.join(KOK, 'img', 'urun', f'{k}.webp')).convert('RGBA').resize((boy, boy), Image.LANCZOS)
+        x = (1200 - boy) // 2 if n == 1 else 20 + i * 375; y = (630 - boy) // 2 + (0 if n == 1 else (40 if i == 1 else -10))
+        zemin.paste(im, (x, y), im)
+    os.makedirs(os.path.join(DIST, 'img', 'paylas'), exist_ok=True)
+    zemin.save(os.path.join(DIST, 'img', 'paylas', f'{ad}.jpg'), quality=85)
+paylas_gorseli('genel', ['dormer', 'playhouse', 'cottage'])
+for k in SATILAN: paylas_gorseli(k, [k])
 # site haritası
 adresler = [T[L][p] for L in DILLER for p in ('home', 'cat', 'guide', 'faq', 'about')] + [T[L]['prod'](k) for L in DILLER for k in SATILAN]
 open(os.path.join(DIST, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{S["alan_adi"]}{temiz(a)}</loc></url>' for a in adresler) + '</urlset>\n')
