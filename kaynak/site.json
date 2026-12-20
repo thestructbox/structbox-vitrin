@@ -13,16 +13,88 @@
   "urun_linkleri": {
     "_aciklama": "Her ürünün kendi Shopier / Etsy ilan linki. Boş kalırsa mağazanın ana sayfasına gider.",
     "dormer": {
-      "shopier": "",
-      "etsy": ""
+      "shopier": "https://www.shopier.com/structbox/54382741",
+      "etsy": "https://www.etsy.com/listing/4643148160"
     },
     "playhouse": {
-      "shopier": "",
-      "etsy": ""
+      "shopier": "https://www.shopier.com/structbox/54411673",
+      "etsy": "https://www.etsy.com/listing/4643585806"
     },
     "cottage": {
-      "shopier": "",
-      "etsy": ""
+      "shopier": "https://www.shopier.com/structbox/54339807",
+      "etsy": "https://www.etsy.com/listing/4642346214"
+    },
+    "pergola": {
+      "shopier": "https://www.shopier.com/structbox/54292455",
+      "etsy": "https://www.etsy.com/listing/4641491403"
+    },
+    "raisedbed": {
+      "shopier": "https://www.shopier.com/structbox/54087032",
+      "etsy": "https://www.etsy.com/listing/4637598489"
+    },
+    "catshelter": {
+      "shopier": "https://www.shopier.com/structbox/54171421",
+      "etsy": "https://www.etsy.com/listing/4639112220"
+    },
+    "doghouse": {
+      "shopier": "https://www.shopier.com/structbox/54172687",
+      "etsy": "https://www.etsy.com/listing/4639136276"
+    },
+    "coop": {
+      "shopier": "https://www.shopier.com/structbox/54203308",
+      "etsy": "https://www.etsy.com/listing/4639478535"
+    },
+    "birdhouse": {
+      "shopier": "https://www.shopier.com/structbox/53892082",
+      "etsy": "https://www.etsy.com/listing/4636401288"
+    },
+    "jenga": {
+      "shopier": "https://www.shopier.com/structbox/54119118",
+      "etsy": "https://www.etsy.com/listing/4638074893"
+    },
+    "kubb": {
+      "shopier": "https://www.shopier.com/structbox/54127736",
+      "etsy": "https://www.etsy.com/listing/4638370476"
+    },
+    "cornhole": {
+      "shopier": "https://www.shopier.com/structbox/54128335",
+      "etsy": "https://www.etsy.com/listing/4638397418"
+    },
+    "burr": {
+      "shopier": "https://www.shopier.com/structbox/54119783",
+      "etsy": "https://www.etsy.com/listing/4638094177"
+    },
+    "soma": {
+      "shopier": "https://www.shopier.com/structbox/54120671",
+      "etsy": "https://www.etsy.com/listing/4638106989"
+    },
+    "pentomino": {
+      "shopier": "https://www.shopier.com/structbox/54127608",
+      "etsy": "https://www.etsy.com/listing/4638367347"
+    },
+    "tangram": {
+      "shopier": "https://www.shopier.com/structbox/54127863",
+      "etsy": "https://www.etsy.com/listing/4638378037"
+    },
+    "bookshelf": {
+      "shopier": "https://www.shopier.com/structbox/54040720",
+      "etsy": "https://www.etsy.com/listing/4636776068"
+    },
+    "desk": {
+      "shopier": "https://www.shopier.com/structbox/54072210",
+      "etsy": "https://www.etsy.com/listing/4637228827"
+    },
+    "shoerack": {
+      "shopier": "https://www.shopier.com/structbox/54114742",
+      "etsy": "https://www.etsy.com/listing/4638004837"
+    },
+    "tray": {
+      "shopier": "https://www.shopier.com/structbox/54128624",
+      "etsy": "https://www.etsy.com/listing/4638411985"
+    },
+    "board": {
+      "shopier": "https://www.shopier.com/structbox/54129131",
+      "etsy": "https://www.etsy.com/listing/4638418176"
     }
   },
   "kategoriler": [
