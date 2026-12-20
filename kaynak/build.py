@@ -38,9 +38,10 @@ T = {
  'tr': dict(
   lang='tr', home='/', cat='/katalog.html', faq='/sss.html', about='/hakkimizda.html', prod=lambda k: f'/urun/{sl(k,"tr")}.html',
   ok='→', nav=['Planlar', 'Nasıl çalışır', 'Ev Rehberi', 'SSS', 'Hakkımızda'],
-  guide='/rehber.html', g_t='Ahşap Ev Yapımı Rehberi', g_s='Tek ve iki katlı ahşap karkas evi temelden çatıya adım adım anlatan, ücretsiz ve dijital rehber. Deprem yönetmeliği, detay çizimleri ve her parçanın neden orada olduğunu anlatan tablolarla.',
-  g_toc='İçindekiler', g_print='Yazdır / PDF kaydet', g_upd='Son güncelleme', g_top='Başa dön',
-  g_band_t='Ücretsiz: Ahşap Ev Yapımı Rehberi', g_band_s='Platform tipi ahşap karkas ev; temel, duvar, çatı, kabuk ve iki katlı sürüm. TBDY 2018 ve dünya standartlarına göre, detay çizimleriyle.', g_band_b='Rehberi oku',
+  guide='/rehber.html', g_t='Ahşap Ev Yapımı Rehberi', g_s='Tek ve iki katlı ahşap karkas evi temelden çatıya adım adım anlatan, ücretsiz PDF rehber. Deprem yönetmeliği, detay çizimleri ve her parçanın neden orada olduğunu anlatan tablolarla.',
+  g_note='Ücretsiz. Rehber bir yapım kılavuzudur; statik proje ve yapı ruhsatı yerine geçmez.', g_in='Rehberde neler var',
+  g_list=['Deprem yönetmeliği (TBDY 2018 Bölüm 12) ve dünya standartlarıyla karşılaştırma', 'Örnek tek katlı ev (Ev-1) ve iki katlı ev (Ev-2): plan, kesit ve ölçüler', 'Temel, taban kirişi ve ankraj, duvarlar, tavan ve çatı, dış kabuk', '3 bağlantı detayı çizimi ve her parçanın nedenini anlatan tablolar', 'Aşama aşama kontrol listeleri, bağlantı özeti ve malzeme listesi'],
+  g_band_t='Ücretsiz: Ahşap Ev Yapımı Rehberi', g_band_s='Platform tipi ahşap karkas ev; temel, duvar, çatı, kabuk ve iki katlı sürüm. TBDY 2018 ve dünya standartlarına göre, detay çizimleriyle.', g_band_b='PDF olarak indir',
   hero_t='Kendi ellerinle yap.', hero_s='Hiç bilmeyen birinin bile adım adım yapabileceği ahşap yapım planları: oyun evleri, bahçe yapıları, hayvan evleri ve ahşap oyunlar.',
   hero_b1='Planları incele', hero_b2="Shopier'den al", hero_b3="Etsy'den al",
   magaza=dict(shopier=("Shopier'den satın al", 'Türkiye · Türkçe PDF, mm'), etsy=("Etsy'den satın al", 'Dünya geneli · İngilizce PDF, inç ve mm')),
@@ -72,9 +73,10 @@ T = {
  'en': dict(
   lang='en', home='/en/', cat='/en/catalog.html', faq='/en/faq.html', about='/en/about.html', prod=lambda k: f'/en/plan/{sl(k,"en")}.html',
   ok='→', nav=['Plans', 'How it works', 'House Guide', 'FAQ', 'About'],
-  guide='/en/guide.html', g_t='Timber House Building Guide', g_s='A free digital guide to building a one- or two-storey timber-frame house, step by step from foundation to roof. With the earthquake code, detail drawings and tables explaining why every part is where it is.',
-  g_toc='Contents', g_print='Print / save as PDF', g_upd='Last updated', g_top='Back to top',
-  g_band_t='Free: Timber House Building Guide', g_band_s='A platform-framed timber house: foundation, walls, roof, envelope and a two-storey version. To the Turkish earthquake code and world standards, with detail drawings.', g_band_b='Read the guide',
+  guide='/en/guide.html', g_t='Timber House Building Guide', g_s='A free PDF guide to building a one- or two-storey timber-frame house, step by step from foundation to roof. With the earthquake code, detail drawings and tables explaining why every part is where it is.',
+  g_note='Free. The guide is a construction manual; it does not replace a structural design or a building permit.', g_in="What's inside",
+  g_list=['Earthquake code (TBDY 2018 Chapter 12) and comparison with world standards', 'Example one-storey house (House-1) and two-storey house (House-2): plan, sections and sizes', 'Foundation, sill plate and anchors, walls, ceiling and roof, envelope', '3 connection detail drawings and tables explaining why each part is there', 'Stage-by-stage checklists, connection summary and material list'],
+  g_band_t='Free: Timber House Building Guide', g_band_s='A platform-framed timber house: foundation, walls, roof, envelope and a two-storey version. To the Turkish earthquake code and world standards, with detail drawings.', g_band_b='Download the PDF',
   hero_t='Build it with your own hands.', hero_s='Step-by-step woodworking plans that anyone can follow: playhouses, garden builds, pet houses and wooden games.',
   hero_b1='Browse plans', hero_b2='Buy on Etsy', hero_b3='Buy on Shopier',
   magaza=dict(shopier=('Buy on Shopier', 'Turkey · Turkish PDF, metric'), etsy=('Buy on Etsy', 'Worldwide · English PDF, inch and metric')),
@@ -105,9 +107,10 @@ T = {
  'ar': dict(
   lang='ar', home='/ar/', cat='/ar/catalog.html', faq='/ar/faq.html', about='/ar/about.html', prod=lambda k: f'/ar/plan/{sl(k,"en")}.html',
   ok='←', nav=['الخطط', 'كيف يعمل', 'دليل البيت', 'الأسئلة الشائعة', 'من نحن'],
-  guide='/ar/guide.html', g_t='دليل بناء البيوت الخشبية', g_s='دليل رقمي مجاني يشرح بناء بيت بهيكل خشبي من طابق واحد أو طابقين، خطوة بخطوة من الأساس إلى السقف. مع كود الزلازل ورسومات التفاصيل وجداول تشرح لماذا توضع كل قطعة في مكانها.',
-  g_toc='المحتويات', g_print='طباعة / حفظ PDF', g_upd='آخر تحديث', g_top='العودة إلى الأعلى',
-  g_band_t='مجاناً: دليل بناء البيوت الخشبية', g_band_s='بيت بهيكل خشبي بنظام المنصّة: الأساس والجدران والسقف والغلاف ونسخة من طابقين. وفق كود الزلازل التركي والمعايير العالمية، مع رسومات التفاصيل.', g_band_b='اقرأ الدليل',
+  guide='/ar/guide.html', g_t='دليل بناء البيوت الخشبية', g_s='دليل PDF مجاني يشرح بناء بيت بهيكل خشبي من طابق واحد أو طابقين، خطوة بخطوة من الأساس إلى السقف. مع كود الزلازل ورسومات التفاصيل وجداول تشرح لماذا توضع كل قطعة في مكانها.',
+  g_note='مجاني. الدليل دليل تنفيذ، ولا يغني عن التصميم الإنشائي ولا عن رخصة البناء.', g_in='محتوى الدليل',
+  g_list=['كود الزلازل (TBDY 2018 الفصل 12) ومقارنة بالمعايير العالمية', 'بيت نموذجي من طابق واحد (البيت 1) ومن طابقين (البيت 2): المسقط والمقاطع والمقاسات', 'الأساس، عارضة القاعدة والمراسي، الجدران، السقف، الغلاف الخارجي', '3 رسومات لتفاصيل الوصلات وجداول تشرح سبب كل قطعة', 'قوائم فحص لكل مرحلة، وملخص الوصلات، وقائمة المواد'],
+  g_band_t='مجاناً: دليل بناء البيوت الخشبية', g_band_s='بيت بهيكل خشبي بنظام المنصّة: الأساس والجدران والسقف والغلاف ونسخة من طابقين. وفق كود الزلازل التركي والمعايير العالمية، مع رسومات التفاصيل.', g_band_b='تنزيل PDF',
   hero_t='اصنعه بيديك.', hero_s='مخططات أعمال خشبية خطوة بخطوة يستطيع أي شخص اتباعها: بيوت ألعاب، وإنشاءات للحديقة، وبيوت للحيوانات، وألعاب خشبية.',
   hero_b1='تصفّح الخطط', hero_b2='اشترِ من Etsy', hero_b3='اشترِ من Shopier',
   magaza=dict(shopier=('اشترِ من Shopier', 'تركيا · ملف PDF بالتركية، بالمليمتر'), etsy=('اشترِ من Etsy', 'لكل دول العالم · ملف PDF بالإنجليزية، بالمليمتر والبوصة')),
@@ -305,29 +308,19 @@ def rehber_metni(L):
     h = re.sub(r'<h1>.*?</h1>\s*<p class="ust">.*?</p>', '', h, count=1, flags=re.S)
     return h
 
+PDF_AD = {'tr': 'Structbox-Ahsap-Ev-Yapimi-Rehberi-TR.pdf', 'en': 'Structbox-Timber-House-Building-Guide-EN.pdf', 'ar': 'Structbox-Timber-House-Guide-AR.pdf'}
+PDF_ETIKET = {'tr': ('Türkçe', 'Türkçe PDF'), 'en': ('English', 'English PDF'), 'ar': ('العربية', 'PDF عربي')}
 def rehber(L):
-    t = T[L]; h = rehber_metni(L)
-    # başlıklara kimlik, içindekiler
-    toc = []; sayac = {}
-    def hid(m):
-        metin = re.sub(r'<[^>]+>', '', m.group(1)); k = slug(metin) or 'b'
-        sayac[k] = sayac.get(k, 0) + 1; k = k if sayac[k] == 1 else f'{k}-{sayac[k]}'
-        toc.append((k, metin)); return f'<h2 id="{k}">{m.group(1)}</h2>'
-    h = re.sub(r'<h2>(.*?)</h2>', hid, h)
-    # çizimler: statik SVG
-    def ciz(m):
-        svg = open(os.path.join(REH, 'cizim', 'out', f'{m.group(1)}-{L}.svg'), encoding='utf-8').read()
-        return f'<figure class="cizim">{svg}{m.group(2)}</figure>'
-    h = re.sub(r'<figure data-cizim="([^"]+)">(<figcaption>.*?</figcaption>)</figure>', ciz, h, flags=re.S)
-    h = re.sub(r'<table>', '<div class="tablo"><table>', h); h = h.replace('</table>', '</table></div>')
-    h = re.sub(r'<a href="(https?://[^"]+)">', r'<a href="\1" rel="noopener" target="_blank">', h)
-    tocs = ''.join(f'<li><a href="#{k}">{e(x)}</a></li>' for k, x in toc)
-    g = f'''<section class="kap blok rehber">
-<header class="r-bas"><span class="ketiket">Structbox · {e(t['nav'][2])}</span><h1>{e(t['g_t'])}</h1><p class="alt-baslik">{e(t['g_s'])}</p>
-<p class="r-meta">{e(t['g_upd'])}: {REH_TARIH[L]} <button class="btn ikinci kucukbtn" onclick="window.print()">{e(t['g_print'])}</button></p></header>
-<div class="r-ic"><nav class="r-toc" aria-label="{e(t['g_toc'])}"><details id="rtoc"><summary>{e(t['g_toc'])}</summary><ol>{tocs}</ol></details></nav>
-<article class="r-metin">{h}<p class="r-ust"><a href="#top">{e(t['g_top'])} ↑</a></p></article></div></section>
-<script>if(window.innerWidth>900)document.getElementById('rtoc').open=true;</script>'''
+    # rehber sitede gösterilmez; yalnızca dile göre indirilebilir PDF'ler sunulur (rehber/pdf.py üretir)
+    t = T[L]; sira = [L] + [x for x in DILLER if x != L]
+    def boyut(x):
+        return f"{os.path.getsize(os.path.join(REH, 'pdf', PDF_AD[x])) / 1e6:.1f} MB"
+    btn = ''.join(f'<a class="btn magaza {"ana" if i == 0 else "ikinci"}" href="/rehber/{PDF_AD[x]}" download lang="{x}"><b>{e(PDF_ETIKET[x][1])}</b><small>PDF · {boyut(x)}</small></a>' for i, x in enumerate(sira))
+    maddeler = ''.join(f'<li>{e(m)}</li>' for m in t['g_list'])
+    g = f'''<section class="kap blok dar"><span class="ketiket">Structbox · {e(t['nav'][2])}</span><h1>{e(t['g_t'])}</h1>
+<p class="alt-baslik">{e(t['g_s'])}</p>
+<div class="btns">{btn}</div><p class="not">{e(t['g_note'])}</p>
+<h2>{e(t['g_in'])}</h2><ul class="tik">{maddeler}</ul></section>'''
     yaz(t['guide'], sayfa(L, t['guide'], f"{t['g_t']} · Structbox", t['g_s'][:155], g, {x: T[x]['guide'] for x in DILLER}))
 
 # ---------------------------------------------------------------- çalıştır
@@ -338,6 +331,8 @@ for f in os.listdir(os.path.join(DIST, 'img', 'urun')):
     if f[:-5] not in SATILAN: os.remove(os.path.join(DIST, 'img', 'urun', f))   # satılmayan ürün görselleri siteye konmaz
 shutil.copytree(os.path.join(KOK, 'fonts'), os.path.join(DIST, 'fonts'))
 shutil.copy(os.path.join(KOK, 'stil.css'), os.path.join(DIST, 'stil.css'))
+os.makedirs(os.path.join(DIST, 'rehber'))
+for _f in PDF_AD.values(): shutil.copy(os.path.join(KOK, 'rehber', 'pdf', _f), os.path.join(DIST, 'rehber', _f))
 # ana sayfa rehber bandı için yazısız kesit görseli (renkler sabit)
 RENK = {'--cds-text-primary': '#1F2937', '--cds-text-secondary': '#6B7280', '--cds-chart-axis': '#9CA3AF', '--cds-chart-grid': '#E5E7EB', '--cds-chart-categorical-1': '#D9843F', '--cds-chart-reference-tint': '#F3E6D6'}
 _svg = open(os.path.join(KOK, 'rehber', 'cizim', 'out', 'ev2-kesit-tr.svg'), encoding='utf-8').read()
