@@ -3,7 +3,7 @@
 
 Kullanım:  cd kaynak && python3 build.py   -> ../docs/ klasörüne bütün siteyi yazar (GitHub Pages)
 Veri:      site.json (mağaza linkleri, kategoriler), urunler.json (PDF motorundan), img/
-Türkçe sayfalar kökte (/), İngilizce sayfalar /en/, Arapça sayfalar /ar/ altında (sağdan sola).
+Türkçe sayfalar kökte (/), İngilizce sayfalar /en/ altında. Arapça sayfalar kapalı (DILLER); /ar/ adresleri İngilizceye yönlenir.
 Arapça ürün metinleri urunler-ar.json dosyasındadır; Arapça sayfalar İngilizce mm PDF'e (Etsy) yönlendirir.
 """
 import json, os, re, shutil, html
@@ -13,7 +13,9 @@ DIST = os.path.join(os.path.dirname(KOK), 'docs')   # GitHub Pages bu klasörü 
 S = json.load(open(os.path.join(KOK, 'site.json'), encoding='utf-8'))
 U = json.load(open(os.path.join(KOK, 'urunler.json'), encoding='utf-8'))
 UA = json.load(open(os.path.join(KOK, 'urunler-ar.json'), encoding='utf-8'))
-DILLER = ('tr', 'en', 'ar')
+# Sitede yayında olan diller. Arapça metinler kaynakta duruyor; geri açmak için 'ar' eklenir.
+DILLER = ('tr', 'en')
+KAPALI_DILLER = ('ar',)  # eski adresleri İngilizce karşılığına yönlendirilir
 ETIKET = {'tr': 'TR', 'en': 'EN', 'ar': 'عربي'}
 e = html.escape
 
@@ -342,7 +344,7 @@ for f in os.listdir(os.path.join(DIST, 'img', 'urun')):
 shutil.copytree(os.path.join(KOK, 'fonts'), os.path.join(DIST, 'fonts'))
 shutil.copy(os.path.join(KOK, 'stil.css'), os.path.join(DIST, 'stil.css'))
 os.makedirs(os.path.join(DIST, 'indir'))
-for _f in PDF_AD.values(): shutil.copy(os.path.join(KOK, 'rehber', 'pdf', _f), os.path.join(DIST, 'indir', _f))
+for _f in (PDF_AD[x] for x in DILLER): shutil.copy(os.path.join(KOK, 'rehber', 'pdf', _f), os.path.join(DIST, 'indir', _f))
 # ana sayfa rehber bandı için yazısız kesit görseli (renkler sabit)
 RENK = {'--cds-text-primary': '#1F2937', '--cds-text-secondary': '#6B7280', '--cds-chart-axis': '#9CA3AF', '--cds-chart-grid': '#E5E7EB', '--cds-chart-categorical-1': '#D9843F', '--cds-chart-reference-tint': '#F3E6D6'}
 _svg = open(os.path.join(KOK, 'rehber', 'cizim', 'out', 'ev2-kesit-tr.svg'), encoding='utf-8').read()
@@ -352,6 +354,13 @@ open(os.path.join(DIST, 'img', 'rehber-kesit.svg'), 'w', encoding='utf-8').write
 for L in DILLER:
     ana(L); katalog(L); sss(L); hakkinda(L); rehber(L)
     for k in SATILAN: urun(k, L)
+# kapalı dillerin eski adresleri: aynı sayfanın İngilizcesine yönlendiren küçük sayfalar
+def yonlendir(eski, yeni):
+    hedef = S['alan_adi'] + temiz(yeni)
+    yaz(eski, f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>Structbox</title><link rel="canonical" href="{hedef}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={hedef}"></head><body><a href="{hedef}">{hedef}</a></body></html>')
+for L in KAPALI_DILLER:
+    for p in ('home', 'cat', 'guide', 'faq', 'about'): yonlendir(T[L][p], T['en'][p])
+    for k in SATILAN: yonlendir(T[L]['prod'](k), T['en']['prod'](k))
 # site haritası
 adresler = [T[L][p] for L in DILLER for p in ('home', 'cat', 'guide', 'faq', 'about')] + [T[L]['prod'](k) for L in DILLER for k in SATILAN]
 open(os.path.join(DIST, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{S["alan_adi"]}{temiz(a)}</loc></url>' for a in adresler) + '</urlset>\n')
