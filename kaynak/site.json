@@ -99,6 +99,14 @@
   },
   "kategoriler": [
     {
+      "id": "ahsap-evler",
+      "tr": "Ahşap evler",
+      "en": "Timber houses",
+      "urunler": [
+        "house"
+      ]
+    },
+    {
       "id": "oyun-evleri",
       "tr": "Oyun evleri",
       "en": "Playhouses",
