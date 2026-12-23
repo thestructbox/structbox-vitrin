@@ -11,6 +11,9 @@ KOK = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(os.path.dirname(KOK), 'docs')   # GitHub Pages bu klasörü yayınlar
 S = json.load(open(os.path.join(KOK, 'site.json'), encoding='utf-8'))
 U = json.load(open(os.path.join(KOK, 'urunler.json'), encoding='utf-8'))
+_ek = os.path.join(KOK, 'urunler-ek.json')   # motor dışı ürünler (ör. Tek Katlı Ahşap Ev)
+if os.path.exists(_ek):
+    U.update({k: v for k, v in json.load(open(_ek, encoding='utf-8')).items() if not k.startswith('_')})
 DILLER = ('tr', 'en')
 ETIKET = {'tr': 'TR', 'en': 'EN'}
 e = html.escape

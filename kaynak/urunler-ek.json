@@ -1,0 +1,38 @@
+{
+ "_aciklama": "PDF motorunun dışında hazırlanan ürünler (vitrin-veri.mjs bu dosyayı ezmez). build.py bunu urunler.json ile birleştirir.",
+ "house": {
+  "tr": {
+   "title": "Tek Katlı Ahşap Ev",
+   "summary": "84 m² brüt, 2 yatak odalı, tek katlı ahşap karkas ev. Plan temelden mahyaya kadar her aşamayı anlatır: aplikasyon, kirişli radye, duvar panelleri, çatı ve dış kabuk. Her adımda 3B çizim, numaralı talimat ve kontrol kutusu var. Hiç ev yapmamış biri de takip edebilsin diye sade yazıldı.",
+   "specs": [["Dış ölçü", "7,50 × 11,25 m"], ["Alan", "84,4 m² brüt · 72,6 m² net"], ["Odalar", "2 yatak odası, salon + mutfak, banyo"], ["Temel", "Kirişli radye"], ["Duvar", "100 × 145 C24 karkas, 625 mm aralık"], ["Çatı", "30° beşik, antrasit trapez sac"], ["Sayfa", "68 sayfa A4 yatay"]],
+   "features": ["Beton planı, temel kesitleri ve donatı listesi", "Tesisat boşlukları ve ankraj planı", "Her duvarın ölçülü iskelet ve OSB çizimi", "Mertek şablonu, alın duvarı ve saçak detayı", "Malzeme, satın alma ve kesim listeleri", "Pencere bantlama, yalıtım ve cephe kaplama adımları"],
+   "skill": "İleri",
+   "hours": "Birkaç ay (ekip ile)",
+   "parts": 478,
+   "steps": 22,
+   "materials": 40
+  },
+  "en": {
+   "title": "One-Storey Timber Frame House",
+   "summary": "A 2-bedroom, one-storey timber frame house of 864 sq ft. The plan walks through every stage from the ground up: layout, slab with thickened edges, wall panels, roof and outer shell. Each step has a 3D drawing, numbered instructions and a check box. It is written plainly enough for someone who has never built a house.",
+   "specs": [["Footprint", "24'-0\" × 36'-0\""], ["Area", "864 sq ft gross · 746 sq ft net"], ["Rooms", "2 bedrooms, living + kitchen, bath"], ["Foundation", "Slab with thickened edges"], ["Walls", "2x6 SPF at 24\" o.c."], ["Roof", "30° gable, charcoal metal panels"], ["Pages", "68 pages, landscape"]],
+   "features": ["Foundation plan, sections and rebar schedule", "Plumbing sleeves and anchor bolt plan", "Dimensioned framing and sheathing drawing for every wall", "Rafter template, gable wall and eave detail", "Material, shopping and cut lists", "Window flashing, insulation and siding steps"],
+   "skill": "Advanced",
+   "hours": "Several months (with a crew)",
+   "parts": 478,
+   "steps": 22,
+   "materials": 40
+  },
+  "enM": {
+   "title": "One-Storey Timber Frame House",
+   "summary": "A 2-bedroom, one-storey timber frame house of 84 m² gross. The plan walks through every stage from the ground up: layout, raft slab with edge beams, wall panels, roof and outer shell. Each step has a 3D drawing, numbered instructions and a check box. It is written plainly enough for someone who has never built a house.",
+   "specs": [["Footprint", "7.50 × 11.25 m"], ["Area", "84.4 m² gross · 72.6 m² net"], ["Rooms", "2 bedrooms, living + kitchen, bath"], ["Foundation", "Raft slab with edge beams"], ["Walls", "45 × 145 C24 at 625 mm"], ["Roof", "30° gable, anthracite metal sheet"], ["Pages", "68 pages, A4 landscape"]],
+   "features": ["Foundation plan, sections and rebar schedule", "Service sleeves and anchor plan", "Dimensioned framing and OSB drawing for every wall", "Rafter template, gable wall and eave detail", "Material, shopping and cut lists", "Window taping, insulation and cladding steps"],
+   "skill": "Advanced",
+   "hours": "Several months (with a crew)",
+   "parts": 478,
+   "steps": 22,
+   "materials": 40
+  }
+ }
+}
