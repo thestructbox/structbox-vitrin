@@ -329,7 +329,8 @@ for _d in os.listdir(os.path.join(DIST, '3b')):
     _k = os.path.join(DIST, '3b', _d)
     _h = hashlib.sha1(b''.join(open(os.path.join(_k, f), 'rb').read() for f in sorted(os.listdir(_k)) if f != 'index.html')).hexdigest()[:10]
     _i = os.path.join(_k, 'index.html')
-    open(_i, 'w', encoding='utf-8').write(open(_i, encoding='utf-8').read().replace('__SURUM__', _h))
+    _m = open(_i, encoding='utf-8').read().replace('__SURUM__', _h)
+    open(_i, 'w', encoding='utf-8').write(_m)
 shutil.copy(os.path.join(KOK, 'stil.css'), os.path.join(DIST, 'stil.css'))
 os.makedirs(os.path.join(DIST, 'indir'))
 for _f in (PDF_AD[x] for x in DILLER): shutil.copy(os.path.join(KOK, 'rehber', 'pdf', _f), os.path.join(DIST, 'indir', _f))
