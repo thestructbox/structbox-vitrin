@@ -184,3 +184,4 @@ ul.kontrol li:before{content:"";position:absolute;inset-inline-start:0;top:4px;w
  .olgu{grid-template-columns:repeat(2,1fr)}
  .blok{padding:40px 20px}
 }
+.model3b{margin:14px 0 4px}.model3b small{color:var(--ard);font-size:.82rem}

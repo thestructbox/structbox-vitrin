@@ -44,7 +44,7 @@ T = {
   hero_t='Kendi ellerinle yap.', hero_s='Hiç bilmeyen birinin bile adım adım yapabileceği ahşap yapım planları: oyun evleri, bahçe yapıları, hayvan evleri ve ahşap oyunlar.',
   hero_b1='Planları incele', hero_b2="Shopier'den al", hero_b3="Etsy'den al",
   magaza=dict(shopier=("Shopier'den satın al", 'Türkiye · Türkçe PDF, mm'), etsy=("Etsy'den satın al", 'Dünya geneli · İngilizce PDF, inç ve mm')),
-  dim_m='Metrik (mm)', dim_i='İnç', g3b='3B',
+  dim_m='Metrik (mm)', dim_i='İnç', g3b='3B', m3b='3B montaj modelini tarayıcıda aç', m3b_n='Programsız açılır: aşamaları montaj paftalarındaki sırayla aç, kapat, döndür.',
   stats=[(str(len(SATILAN)), 'yapım planı'), ('3', 'sürüm: TR mm, EN inç, EN mm'), ('PDF', 'ödemeden hemen sonra indir')],
   feat_t='Öne çıkan planlar', feat_all='Bütün planlar', kat_t='Kategoriler',
   in_t="Her PDF'in içinde", in_items=[('Malzeme ve alışveriş listesi', 'Bölgenizde kolayca bulunan kereste, levha, vida ve boya, adet adet.'), ('Kesim listesi ve yerleşimi', 'Hangi tahtadan hangi parçanın kesileceği, çizimiyle.'), ('Ölçülü parça çizimleri', 'Her parçanın ölçüsü, açısı ve evdeki yeri.'), ('Adım adım montaj', 'Her adımda çizim, vida bilgisi, kontrol ve ipucu.')],
@@ -79,7 +79,7 @@ T = {
   hero_t='Build it with your own hands.', hero_s='Step-by-step woodworking plans that anyone can follow: playhouses, garden builds, pet houses and wooden games.',
   hero_b1='Browse plans', hero_b2='Buy on Etsy', hero_b3='Buy on Shopier',
   magaza=dict(shopier=('Buy on Shopier', 'Turkey · Turkish PDF, metric'), etsy=('Buy on Etsy', 'Worldwide · English PDF, inch and metric')),
-  dim_m='Metric (mm)', dim_i='Inch', g3b='3D',
+  dim_m='Metric (mm)', dim_i='Inch', g3b='3D', m3b='Open the 3D assembly model in your browser', m3b_n='No software needed: switch stages on and off in assembly-sheet order and rotate the house.',
   stats=[(str(len(SATILAN)), 'woodworking plans'), ('2', 'versions: inch and metric'), ('PDF', 'instant download')],
   feat_t='Featured plans', feat_all='All plans', kat_t='Categories',
   in_t='Inside every PDF', in_items=[('Shopping list', 'Lumber, sheets, screws and paint you can find locally, piece by piece.'), ('Cut list and layout', 'Which part comes from which board, with a drawing.'), ('Dimensioned part drawings', 'Every part with its sizes, angles and where it goes.'), ('Step-by-step assembly', 'A drawing for every step, with fixings, checks and tips.')],
@@ -224,6 +224,12 @@ if(location.hash)sec(location.hash.slice(1));}})();
 </script>'''
     yaz(t['cat'], sayfa(L, t['cat'], f"{t['cat_t']} · Structbox", t['meta_desc'], g, {x: T[x]['cat'] for x in DILLER}))
 
+MODEL3B = {'house': '/3b/ev1/'}   # tarayıcıda açılan 3B montaj modeli (kaynak/3b/)
+def model3b(k, L):
+    if k not in MODEL3B: return ''
+    t = T[L]
+    return f'<p class="model3b"><a class="btn ikinci" href="{MODEL3B[k]}?lang={L}" target="_blank" rel="noopener">{e(t["m3b"])} {t["ok"]}</a><br><small>{e(t["m3b_n"])}</small></p>'
+
 def urun(k, L):
     t = T[L]; u = P(k, L); um = U[k]['enM']
     specs = ''.join(f'<tr><th>{e(a)}</th><td>{e(b)}</td></tr>' for a, b in u['specs'])
@@ -245,7 +251,7 @@ def urun(k, L):
 <div class="kucuk" id="gkucuk">{thumbs}</div></div>
 <div class="bilgi"><span class="ketiket">{e(KAT[k][L])}</span><h1>{e(u['title'])}</h1><p class="ozet">{e(u['summary'] or '')}</p>
 <div class="olgu">{fact(t['skill'], u['skill'])}{fact(t['time'], u['hours'])}{fact(t['parts'], u['parts'])}{fact(t['steps'], u['steps'])}</div>
-<div class="btns">{satin(k, L)}</div><p class="not">{e(t['buy_note'])}</p>
+<div class="btns">{satin(k, L)}</div><p class="not">{e(t['buy_note'])}</p>{model3b(k, L)}
 <h2>{e(t['specs_t'])}</h2><table class="olcu">{specs}</table>
 {f"<h2>{e(t['feats_t'])}</h2><ul class='tik'>{feats}</ul>" if feats else ''}
 <h2>{e(t['pdf_t'])}</h2><ul class="tik">{pdf}</ul></div></div></section>
@@ -316,6 +322,7 @@ shutil.copytree(os.path.join(KOK, 'img'), os.path.join(DIST, 'img'))
 for f in os.listdir(os.path.join(DIST, 'img', 'urun')):
     if f[:-5] not in SATILAN: os.remove(os.path.join(DIST, 'img', 'urun', f))   # satılmayan ürün görselleri siteye konmaz
 shutil.copytree(os.path.join(KOK, 'fonts'), os.path.join(DIST, 'fonts'))
+shutil.copytree(os.path.join(KOK, '3b'), os.path.join(DIST, '3b'))   # 3B montaj modelleri (tek başına sayfa + veri)
 shutil.copy(os.path.join(KOK, 'stil.css'), os.path.join(DIST, 'stil.css'))
 os.makedirs(os.path.join(DIST, 'indir'))
 for _f in (PDF_AD[x] for x in DILLER): shutil.copy(os.path.join(KOK, 'rehber', 'pdf', _f), os.path.join(DIST, 'indir', _f))
