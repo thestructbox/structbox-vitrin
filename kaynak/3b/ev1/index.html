@@ -85,7 +85,17 @@ let dil = qs.get('lang') === 'en' || (!qs.get('lang') && !(navigator.language ||
 const $ = (id) => document.getElementById(id);
 
 const kap = $('sahne');
-const cizici = new THREE.WebGLRenderer({antialias: true});
+let cizici;
+try {
+  cizici = new THREE.WebGLRenderer({antialias: true});
+} catch (hata) {
+  // WebGL yoksa aşama görselini göster
+  $('yukleniyor').style.pointerEvents = 'auto';
+  $('yukleniyor').innerHTML = `<div style="max-width:min(900px,92vw);margin-left:auto;text-align:center;padding:20px">
+    <p>${dil === 'tr' ? 'Tarayıcınız 3B görüntülemeyi (WebGL) desteklemiyor. Montaj aşamalarının görseli:' : 'Your browser does not support 3D viewing (WebGL). Here are the assembly stages:'}</p>
+    <img src="asamalar.webp" alt="" style="max-width:100%;max-height:80vh"></div>`;
+  throw hata;
+}
 cizici.setPixelRatio(Math.min(devicePixelRatio, 2));
 cizici.setSize(innerWidth, innerHeight);
 kap.appendChild(cizici.domElement);
