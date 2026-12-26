@@ -31,7 +31,7 @@
     ],
     [
      "Sayfa",
-     "108 sayfa A4 yatay"
+     "111 sayfa A4 yatay"
     ]
    ],
    "features": [
@@ -46,7 +46,7 @@
    "skill": "İleri",
    "hours": "5–6 ay (ekip ile)",
    "parts": 478,
-   "steps": 41,
+   "steps": 42,
    "materials": 40
   },
   "en": {
@@ -79,7 +79,7 @@
     ],
     [
      "Pages",
-     "108 pages, landscape"
+     "111 pages, landscape"
     ]
    ],
    "features": [
@@ -94,7 +94,7 @@
    "skill": "Advanced",
    "hours": "5–6 months (with a crew)",
    "parts": 478,
-   "steps": 41,
+   "steps": 42,
    "materials": 40
   },
   "enM": {
@@ -127,7 +127,7 @@
     ],
     [
      "Pages",
-     "108 pages, A4 landscape"
+     "111 pages, A4 landscape"
     ]
    ],
    "features": [
@@ -142,7 +142,7 @@
    "skill": "Advanced",
    "hours": "5–6 months (with a crew)",
    "parts": 478,
-   "steps": 41,
+   "steps": 42,
    "materials": 40
   }
  }
