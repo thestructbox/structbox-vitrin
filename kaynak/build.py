@@ -323,6 +323,13 @@ for f in os.listdir(os.path.join(DIST, 'img', 'urun')):
     if f[:-5] not in SATILAN: os.remove(os.path.join(DIST, 'img', 'urun', f))   # satılmayan ürün görselleri siteye konmaz
 shutil.copytree(os.path.join(KOK, 'fonts'), os.path.join(DIST, 'fonts'))
 shutil.copytree(os.path.join(KOK, '3b'), os.path.join(DIST, '3b'))   # 3B montaj modelleri (tek başına sayfa + veri)
+# önbellek: veri değişince adres de değişsin (GitHub Pages dosyaları 10 dk önbellekte tutar)
+import hashlib
+for _d in os.listdir(os.path.join(DIST, '3b')):
+    _k = os.path.join(DIST, '3b', _d)
+    _h = hashlib.sha1(b''.join(open(os.path.join(_k, f), 'rb').read() for f in sorted(os.listdir(_k)) if f != 'index.html')).hexdigest()[:10]
+    _i = os.path.join(_k, 'index.html')
+    open(_i, 'w', encoding='utf-8').write(open(_i, encoding='utf-8').read().replace('__SURUM__', _h))
 shutil.copy(os.path.join(KOK, 'stil.css'), os.path.join(DIST, 'stil.css'))
 os.makedirs(os.path.join(DIST, 'indir'))
 for _f in (PDF_AD[x] for x in DILLER): shutil.copy(os.path.join(KOK, 'rehber', 'pdf', _f), os.path.join(DIST, 'indir', _f))
