@@ -159,7 +159,8 @@ def kart(k, L):
 def satin(k, L, buyuk=True):
     # her dilde iki mağaza: Türkçede önce Shopier, diğerlerinde önce Etsy
     t = T[L]; sira = ('shopier', 'etsy') if L == 'tr' else ('etsy', 'shopier')
-    return ''.join(f'<a class="btn magaza {"ana" if i == 0 else "ikinci"}" href="{link(k, m)}" rel="noopener"><b>{e(t["magaza"][m][0])}</b><small>{e(t["magaza"][m][1])}</small></a>' for i, m in enumerate(sira))
+    alt = P(k, L).get('magaza_alt') or {}   # ürüne özel alt yazı (ör. DXF + PDF paftalar)
+    return ''.join(f'<a class="btn magaza {"ana" if i == 0 else "ikinci"}" href="{link(k, m)}" rel="noopener"><b>{e(t["magaza"][m][0])}</b><small>{e(alt.get(m) or t["magaza"][m][1])}</small></a>' for i, m in enumerate(sira))
 
 def temiz(yol):
     # sayfa adresini uzantısız yazar: /rehber.html -> /rehber, /en/index.html -> /en/
@@ -236,7 +237,7 @@ def urun(k, L):
     if L == 'en':  # metric values next to the inch ones
         specs = ''.join(f'<tr><th>{e(a)}</th><td>{e(b)}' + (f'<small>{e(bm)}</small>' if bm != b and bm not in b else '') + '</td></tr>' for (a, b), (_, bm) in zip(u['specs'], um['specs']))
     feats = ''.join(f'<li>{e(x)}</li>' for x in (u['features'] or []))
-    pdf = ''.join(f'<li>{e(x)}</li>' for x in t['pdf_items'])
+    pdf = ''.join(f'<li>{e(x)}</li>' for x in (u.get('icerik') or t['pdf_items']))
     # ölçü görselleri: metrik (Türkçe sayfada Türkçe mm, diğerlerinde İngilizce mm) ve inç (İngilizce, inç + mm)
     olcu = [(f'/img/olcu/{k}-olcu-{"tr" if L == "tr" else "enM"}.webp', t['dim_m']), (f'/img/olcu/{k}-olcu-en.webp', t['dim_i'])]
     olcu = [(s_, a) for s_, a in olcu if os.path.exists(os.path.join(KOK, s_.lstrip('/')))]
@@ -251,10 +252,10 @@ def urun(k, L):
 <div class="kucuk" id="gkucuk">{thumbs}</div></div>
 <div class="bilgi"><span class="ketiket">{e(KAT[k][L])}</span><h1>{e(u['title'])}</h1><p class="ozet">{e(u['summary'] or '')}</p>
 <div class="olgu">{fact(t['skill'], u['skill'])}{fact(t['time'], u['hours'])}{fact(t['parts'], u['parts'])}{fact(t['steps'], u['steps'])}</div>
-<div class="btns">{satin(k, L)}</div><p class="not">{e(t['buy_note'])}</p>{model3b(k, L)}
+<div class="btns">{satin(k, L)}</div><p class="not">{e(u.get('buy_note') or t['buy_note'])}</p>{model3b(k, L)}
 <h2>{e(t['specs_t'])}</h2><table class="olcu">{specs}</table>
 {f"<h2>{e(t['feats_t'])}</h2><ul class='tik'>{feats}</ul>" if feats else ''}
-<h2>{e(t['pdf_t'])}</h2><ul class="tik">{pdf}</ul></div></div></section>
+<h2>{e(u.get('icerik_t') or t['pdf_t'])}</h2><ul class="tik">{pdf}</ul></div></div></section>
 <section class="kap blok"><h2>{e(t['related'])}</h2><div class="izgara">{''.join(kart(x, L) for x in rel)}</div></section>
 <script>
 (function(){{var b=document.getElementById('gbuyuk'),k=document.getElementById('gkucuk');k.addEventListener('click',function(ev){{var x=ev.target.closest('button');if(!x)return;b.src=x.dataset.src;k.querySelectorAll('button').forEach(function(y){{y.classList.toggle('aktif',y===x)}})}})}})();

@@ -30,8 +30,8 @@
      "30° beşik, antrasit trapez sac"
     ],
     [
-     "Sayfa",
-     "112 sayfa A4 yatay"
+     "Paftalar",
+     "78 A3 montaj paftası · DXF + PDF"
     ]
    ],
    "features": [
@@ -48,7 +48,21 @@
    "hours": "5–6 ay (ekip ile)",
    "parts": 478,
    "steps": 41,
-   "materials": 40
+   "materials": 40,
+   "magaza_alt": {
+    "shopier": "Türkiye · Türkçe DXF + PDF paftalar, mm",
+    "etsy": "Dünya geneli · İngilizce DXF + PDF, inç ve mm"
+   },
+   "buy_note": "Dijital ürün: A3 montaj paftaları (DXF + PDF). Ahşap ya da malzeme gönderilmez.",
+   "icerik_t": "Pakette",
+   "icerik": [
+    "78 A3 montaj paftası, DXF (AutoCAD ve benzeri programlar) ve PDF",
+    "Kapak, pafta listesi, iş sırası ve süreler",
+    "Mimari planlar, kesit, cepheler ve detaylar",
+    "Malzeme, alet, bağlantı ve kesim listeleri",
+    "Her bölümde çizim ile adım adım uygulama yan yana",
+    "Kontrol kutuları, şantiye kontrol listesi ve bakım rehberi"
+   ]
   },
   "en": {
    "title": "One-Storey Timber Frame House",
@@ -79,8 +93,8 @@
      "30° gable, charcoal metal panels"
     ],
     [
-     "Pages",
-     "112 pages, landscape"
+     "Sheets",
+     "78 A3 assembly sheets · DXF + PDF"
     ]
    ],
    "features": [
@@ -97,7 +111,21 @@
    "hours": "5–6 months (with a crew)",
    "parts": 478,
    "steps": 41,
-   "materials": 40
+   "materials": 40,
+   "magaza_alt": {
+    "shopier": "Turkey · Turkish DXF + PDF sheets, metric",
+    "etsy": "Worldwide · English DXF + PDF, inch and metric"
+   },
+   "buy_note": "Digital product: A3 assembly sheets (DXF + PDF). No wood or materials are shipped.",
+   "icerik_t": "In the package",
+   "icerik": [
+    "78 A3 assembly sheets as DXF (AutoCAD and similar) and PDF",
+    "Cover, sheet list, work sequence and durations",
+    "Architectural plans, section, elevations and details",
+    "Material, tool, fastening and cut lists",
+    "Each section: drawings and step-by-step instructions side by side",
+    "Check boxes, site checklist and maintenance guide"
+   ]
   },
   "enM": {
    "title": "One-Storey Timber Frame House",
@@ -128,8 +156,8 @@
      "30° gable, anthracite metal sheet"
     ],
     [
-     "Pages",
-     "112 pages, A4 landscape"
+     "Sheets",
+     "78 A3 assembly sheets · DXF + PDF"
     ]
    ],
    "features": [
@@ -146,7 +174,21 @@
    "hours": "5–6 months (with a crew)",
    "parts": 478,
    "steps": 41,
-   "materials": 40
+   "materials": 40,
+   "magaza_alt": {
+    "shopier": "Turkey · Turkish DXF + PDF sheets, metric",
+    "etsy": "Worldwide · English DXF + PDF, inch and metric"
+   },
+   "buy_note": "Digital product: A3 assembly sheets (DXF + PDF). No wood or materials are shipped.",
+   "icerik_t": "In the package",
+   "icerik": [
+    "78 A3 assembly sheets as DXF (AutoCAD and similar) and PDF",
+    "Cover, sheet list, work sequence and durations",
+    "Architectural plans, section, elevations and details",
+    "Material, tool, fastening and cut lists",
+    "Each section: drawings and step-by-step instructions side by side",
+    "Check boxes, site checklist and maintenance guide"
+   ]
   }
  }
 }
