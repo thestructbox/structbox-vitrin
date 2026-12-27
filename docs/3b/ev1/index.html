@@ -28,6 +28,10 @@ h1{font-size:1.05rem;margin:2px 16px 2px;line-height:1.3}
 .asama .ad{font-size:.85rem;min-height:2.6em;color:var(--lac);line-height:1.3}
 .dugmeler{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .dugmeler button{flex:1;min-width:0;border:0;border-radius:999px;padding:7px 8px;font:500 .78rem Poppins,sans-serif;cursor:pointer;background:var(--lac);color:#fff}
+.cati-kutu{margin:10px 0 4px}
+.cati-kutu button{width:100%;border:0;border-radius:999px;padding:9px 12px;font:600 .84rem Poppins,sans-serif;cursor:pointer;background:var(--tur);color:#fff}
+.cati-kutu button.acik{background:#fff;color:var(--tur);border:1.5px solid var(--tur)}
+.cati-kutu button:hover{background:var(--tur2,var(--tur));color:#fff}
 .dugmeler button.ikinci{background:#fff;color:var(--lac);border:1.5px solid var(--lac)}
 .dugmeler button:hover{background:var(--tur);color:#fff;border-color:var(--tur)}
 .liste{overflow:auto;flex:1;padding:6px 8px 10px}
@@ -67,6 +71,7 @@ h1{font-size:1.05rem;margin:2px 16px 2px;line-height:1.3}
  <div class="ust"><a href="/" id="ana-link"><img src="/img/logo.svg" alt="Structbox"></a><span class="bosluk"></span><button class="dil ac" id="ac">☰</button><button class="dil" id="dil">EN</button></div>
  <h1 id="baslik">Tek Katlı Ahşap Ev · 3B montaj modeli</h1>
  <p class="alt" id="aciklama">Aşamalar montaj paftalarındaki sırayla numaralı. Kaydırıcıyla evi adım adım kur ya da her aşamayı kutucuğundan aç, kapat.</p>
+ <div class="cati-kutu"><button id="cati" type="button">Çatıyı kaldır</button></div>
  <div class="kilit" id="kilit">
   <p id="kilit-yazi"></p>
   <form id="kod-form"><input id="kod" autocomplete="off" spellcheck="false" placeholder="EV1-XXXX-XXXX" aria-label="Kod"><button id="kod-ac" type="submit"></button></form>
@@ -103,14 +108,14 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const METIN = {
   tr: {baslik: 'Tek Katlı Ahşap Ev · 3B montaj modeli', aciklama: 'Aşamalar montaj paftalarındaki sırayla numaralı. Kaydırıcıyla evi adım adım kur ya da her aşamayı kutucuğundan aç, kapat.',
-       asama: 'Montaj aşaması', bitmis: 'Bitmiş ev', hepsi: 'Hepsini aç', ipucu: 'Sol tık: döndür · Sağ tık: kaydır · Tekerlek: yakınlaştır',
+       asama: 'Montaj aşaması', bitmis: 'Bitmiş ev', hepsi: 'Hepsini aç', cati_kaldir: 'Çatıyı kaldır', cati_goster: 'Çatıyı göster', ipucu: 'Sol tık: döndür · Sağ tık: kaydır · Tekerlek: yakınlaştır',
        yukle: 'Model yükleniyor…', ana: '/', urun: '/urun/tek-katli-ahsap-ev', dil: 'EN',
        kilit: 'Burada bitmiş evi döndürerek inceleyebilirsin. Temelden anahtar teslime bütün montaj aşamalarını adım adım görmek için planı satın aldıktan sonra sana verilen kodu gir.',
        ac: 'Aşamaları aç', al1: "Shopier'den al", al2: "Etsy'den al",
        yanlis: 'Kod doğru değil. Büyük-küçük harf ve tire fark etmez; harfleri kontrol et.', bekle: 'Açılıyor…', kilitli_aciklama: 'Bitmiş evi fareyle döndür, yakınlaştır.',
        alt: 'Plan, ölçüler ve adım adım anlatım PDF montaj paftalarında. <a href="/urun/tek-katli-ahsap-ev">Ürün sayfası</a> · <a href="/">structbox.com.tr</a>'},
   en: {baslik: 'One-Storey Timber House · 3D assembly model', aciklama: 'Stages are numbered in the order of the assembly sheets. Build the house step by step with the slider, or switch each stage on and off with its checkbox.',
-       asama: 'Assembly stage', bitmis: 'Finished house', hepsi: 'Show all', ipucu: 'Left drag: rotate · Right drag: pan · Wheel: zoom',
+       asama: 'Assembly stage', bitmis: 'Finished house', hepsi: 'Show all', cati_kaldir: 'Remove roof', cati_goster: 'Show roof', ipucu: 'Left drag: rotate · Right drag: pan · Wheel: zoom',
        yukle: 'Loading model…', ana: '/en/', urun: '/en/plan/one-storey-timber-frame-house', dil: 'TR',
        kilit: 'Here you can rotate and explore the finished house. To see every assembly stage from foundation to handover, enter the code you received after buying the plan.',
        ac: 'Unlock stages', al1: 'Buy on Etsy', al2: 'Buy on Shopier',
@@ -136,6 +141,7 @@ try {
   throw hata;
 }
 cizici.setPixelRatio(Math.min(devicePixelRatio, 2));
+cizici.localClippingEnabled = true;
 cizici.setSize(innerWidth, innerHeight);
 kap.appendChild(cizici.domElement);
 const sahne = new THREE.Scene();
@@ -151,6 +157,16 @@ gunes.position.set(-6000, -9000, 14000);
 sahne.add(gunes);
 
 let V, gruplar = [], tam = false;
+// "Çatıyı kaldır": tavanın hemen altından yatay kesit; üstündeki her şey (çatı, alın duvarları, tavan) gizlenir
+let cati_kalkik = false;
+const kesit_duzlem = new THREE.Plane(new THREE.Vector3(0, 0, -1), 2850);
+function kesit_uygula() {
+  if (V && V.kesit) kesit_duzlem.constant = V.kesit;
+  const d = cati_kalkik ? [kesit_duzlem] : [];
+  for (const g of gruplar) g.traverse((o) => { if (o.material) { o.material.clippingPlanes = d; o.material.needsUpdate = true; } });
+  $('cati').textContent = cati_kalkik ? METIN[dil].cati_goster : METIN[dil].cati_kaldir;
+  $('cati').classList.toggle('acik', cati_kalkik);
+}
 function gorunur(j, i) {
   const e = V.etiketler[j];
   return j <= i && (e.a === null || i >= e.a) && (e.z === null || i <= e.z);
@@ -179,6 +195,7 @@ function metinleri_yaz() {
   $('ipucu').textContent = m.ipucu; $('dil').textContent = m.dil; $('alt-bilgi').innerHTML = m.alt;
   $('ana-link').href = m.ana; $('yukleniyor').textContent = m.yukle;
   $('kilit-yazi').textContent = m.kilit; $('kod-ac').textContent = m.ac;
+  $('cati').textContent = cati_kalkik ? m.cati_goster : m.cati_kaldir;
   const shop = ['https://www.shopier.com/structbox', 'https://www.etsy.com/shop/Structbox'];
   $('al1').textContent = m.al1; $('al2').textContent = m.al2;
   $('al1').href = dil === 'tr' ? shop[0] : shop[1]; $('al2').href = dil === 'tr' ? shop[1] : shop[0];
@@ -221,6 +238,7 @@ function kur(json, bin) {
       geo.computeBoundingBox(); kutu.union(geo.boundingBox);
     }
   }
+  kesit_uygula();
 }
 const merkez = new THREE.Vector3();
 let yaricap = 1;
@@ -244,6 +262,7 @@ function yerlestir() {
   kontrol.update();
 }
 $('kaydir').addEventListener('input', (e) => asamaya(+e.target.value));
+$('cati').onclick = () => { cati_kalkik = !cati_kalkik; kesit_uygula(); };
 $('geri').onclick = () => asamaya(Math.max(0, +$('kaydir').value - 1));
 $('ileri').onclick = () => asamaya(Math.min(V.etiketler.length - 1, +$('kaydir').value + 1));
 $('bitmis').onclick = () => asamaya(V.etiketler.length - 1);
@@ -258,7 +277,7 @@ addEventListener('resize', () => { cizici.setSize(innerWidth, innerHeight); yerl
 const b64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
 const norm = (k) => (k || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 async function coz(kod) {
-  const [kilit, enc] = await Promise.all([fetch('kilit.json?v=a8fe4ef263').then((r) => r.json()), fetch('model-tam.enc?v=a8fe4ef263').then((r) => r.arrayBuffer())]);
+  const [kilit, enc] = await Promise.all([fetch('kilit.json?v=085738cb96').then((r) => r.json()), fetch('model-tam.enc?v=085738cb96').then((r) => r.arrayBuffer())]);
   const ham = await crypto.subtle.importKey('raw', new TextEncoder().encode(norm(kod)), 'PBKDF2', false, ['deriveKey']);
   for (const a of kilit.anahtarlar) {
     try {
@@ -298,7 +317,7 @@ $('kod-form').addEventListener('submit', async (ev) => {
 });
 
 // açılış: herkese açık bitmiş ev; kayıtlı kod varsa doğrudan bütün aşamalar
-const [dj, db] = await Promise.all([fetch('model-dis.json?v=a8fe4ef263').then((r) => r.json()), fetch('model-dis.bin?v=a8fe4ef263').then((r) => r.arrayBuffer())]);
+const [dj, db] = await Promise.all([fetch('model-dis.json?v=085738cb96').then((r) => r.json()), fetch('model-dis.bin?v=085738cb96').then((r) => r.arrayBuffer())]);
 kur(dj, db);
 gruplar.forEach((g) => { g.visible = true; });
 yerlestir();
