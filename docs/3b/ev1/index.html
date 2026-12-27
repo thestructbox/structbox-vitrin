@@ -153,7 +153,6 @@ try {
   throw hata;
 }
 cizici.setPixelRatio(Math.min(devicePixelRatio, 2));
-cizici.localClippingEnabled = true;
 cizici.setSize(innerWidth, innerHeight);
 kap.appendChild(cizici.domElement);
 const sahne = new THREE.Scene();
@@ -169,14 +168,12 @@ gunes.position.set(-6000, -9000, 14000);
 sahne.add(gunes);
 
 let V, gruplar = [], tam = false;
-// "Çatıyı kaldır": tavanın hemen altından yatay kesit; üstündeki her şey (çatı, alın duvarları, tavan) gizlenir
+// "Çatıyı kaldır": tavan hizasının üstündeki malzemeler (çatı, alın üçgenleri, tavan kirişi, tavan yalıtımı ve alçısı)
+// bütünüyle gizlenir; duvarlar kesilmez
 let cati_kalkik = false;
 let olcum = false;      // uzunluk ölçme kipi
-const kesit_duzlem = new THREE.Plane(new THREE.Vector3(0, 0, -1), 2850);
 function kesit_uygula() {
-  if (V && V.kesit) kesit_duzlem.constant = V.kesit;
-  const d = cati_kalkik ? [kesit_duzlem] : [];
-  for (const g of gruplar) g.traverse((o) => { if (o.material) { o.material.clippingPlanes = d; o.material.needsUpdate = true; } });
+  for (const g of gruplar) g.children.forEach((o) => { if (o.userData.cati) o.visible = !cati_kalkik; });
   $('cati').textContent = cati_kalkik ? METIN[dil].cati_goster : METIN[dil].cati_kaldir;
   $('cati').classList.toggle('acik', cati_kalkik);
 }
@@ -247,9 +244,13 @@ function kur(json, bin) {
     geo.computeVertexNormals();
     const mat = new THREE.MeshLambertMaterial({color: new THREE.Color(p.r), side: THREE.DoubleSide,
       transparent: !!p.c, opacity: p.c ? 0.45 : 1, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1});
-    gruplar[p.e].add(new THREE.Mesh(geo, mat));
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.userData.cati = !!p.u;
+    gruplar[p.e].add(mesh);
     if (V.etiketler[p.e].k !== 'arazi') {
-      gruplar[p.e].add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), new THREE.LineBasicMaterial({color: 0x2b2f35, transparent: true, opacity: 0.35})));
+      const kenar = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), new THREE.LineBasicMaterial({color: 0x2b2f35, transparent: true, opacity: 0.35}));
+      kenar.userData.cati = !!p.u;
+      gruplar[p.e].add(kenar);
       geo.computeBoundingBox(); kutu.union(geo.boundingBox);
     }
   }
@@ -331,8 +332,8 @@ function nokta_bul(e) {
   const fare = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
   isin.setFromCamera(fare, kamera);
   const hedefler = [];
-  gruplar.forEach((g) => { if (g.visible) g.children.forEach((o) => { if (o.isMesh) hedefler.push(o); }); });
-  const vurus = isin.intersectObjects(hedefler, false).filter((h) => !(cati_kalkik && h.point.z > kesit_duzlem.constant + 0.5));
+  gruplar.forEach((g) => { if (g.visible) g.children.forEach((o) => { if (o.isMesh && o.visible) hedefler.push(o); }); });
+  const vurus = isin.intersectObjects(hedefler, false);
   if (!vurus.length) return null;
   // en öndeki yüzün ve hemen arkasındaki (aynı derinlikteki) yüzlerin köşeleri: kenarda iki yüz buluşur
   let en = null, enU = YAPIS;
@@ -414,7 +415,7 @@ addEventListener('resize', () => { cizici.setSize(innerWidth, innerHeight); yerl
 const b64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
 const norm = (k) => (k || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 async function coz(kod) {
-  const [kilit, enc] = await Promise.all([fetch('kilit.json?v=bc31dab1b3').then((r) => r.json()), fetch('model-tam.enc?v=bc31dab1b3').then((r) => r.arrayBuffer())]);
+  const [kilit, enc] = await Promise.all([fetch('kilit.json?v=4e03da79bd').then((r) => r.json()), fetch('model-tam.enc?v=4e03da79bd').then((r) => r.arrayBuffer())]);
   const ham = await crypto.subtle.importKey('raw', new TextEncoder().encode(norm(kod)), 'PBKDF2', false, ['deriveKey']);
   for (const a of kilit.anahtarlar) {
     try {
@@ -454,7 +455,7 @@ $('kod-form').addEventListener('submit', async (ev) => {
 });
 
 // açılış: herkese açık bitmiş ev; kayıtlı kod varsa doğrudan bütün aşamalar
-const [dj, db] = await Promise.all([fetch('model-dis.json?v=bc31dab1b3').then((r) => r.json()), fetch('model-dis.bin?v=bc31dab1b3').then((r) => r.arrayBuffer())]);
+const [dj, db] = await Promise.all([fetch('model-dis.json?v=4e03da79bd').then((r) => r.json()), fetch('model-dis.bin?v=4e03da79bd').then((r) => r.arrayBuffer())]);
 kur(dj, db);
 gruplar.forEach((g) => { g.visible = true; });
 yerlestir();
