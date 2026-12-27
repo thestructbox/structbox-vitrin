@@ -20,6 +20,11 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:Poppins,system-ui,-ap
 .ust .bosluk{flex:1}
 .dil{border:1.5px solid var(--lac);background:none;border-radius:999px;padding:3px 11px;font:700 .8rem Poppins,sans-serif;cursor:pointer;color:var(--lac)}
 .dil:hover{background:var(--lac);color:var(--krem)}
+.dil-sec{display:inline-flex;border:1.5px solid var(--lac);border-radius:999px;overflow:hidden}
+.dil-sec button{border:0;background:none;padding:3px 10px;font:700 .78rem Poppins,sans-serif;cursor:pointer;color:var(--lac)}
+.dil-sec button.secili{background:var(--lac);color:#fff}
+#kose{position:fixed;z-index:7;width:14px;height:14px;margin:-7px 0 0 -7px;border:2.5px solid #16A34A;background:rgba(22,163,74,.18);pointer-events:none;display:none;box-shadow:0 0 0 1px #fff}
+#imlec{position:fixed;z-index:7;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;border:1.5px solid #C2611F;background:#fff;pointer-events:none;display:none}
 h1{font-size:1.05rem;margin:2px 16px 2px;line-height:1.3}
 .alt{margin:0 16px 10px;color:var(--ard);font-size:.82rem;line-height:1.45}
 .asama{padding:10px 16px 12px;border-top:1px solid var(--cizgi);border-bottom:1px solid var(--cizgi);background:var(--krem2)}
@@ -72,7 +77,7 @@ h1{font-size:1.05rem;margin:2px 16px 2px;line-height:1.3}
 <div id="sahne"></div>
 <div id="yukleniyor">Model yükleniyor…</div>
 <aside class="panel" id="panel">
- <div class="ust"><a href="/" id="ana-link"><img src="/img/logo.svg" alt="Structbox"></a><span class="bosluk"></span><button class="dil ac" id="ac">☰</button><button class="dil" id="dil">EN</button></div>
+ <div class="ust"><a href="/" id="ana-link"><img src="/img/logo.svg" alt="Structbox"></a><span class="bosluk"></span><button class="dil ac" id="ac">☰</button><span class="dil-sec" role="group" aria-label="Dil / Language"><button id="dil-tr" lang="tr">TR</button><button id="dil-en" lang="en">EN</button></span></div>
  <h1 id="baslik">Tek Katlı Ahşap Ev · 3B montaj modeli</h1>
  <p class="alt" id="aciklama">Aşamalar montaj paftalarındaki sırayla numaralı. Kaydırıcıyla evi adım adım kur ya da her aşamayı kutucuğundan aç, kapat.</p>
  <div class="cati-kutu"><button id="cati" type="button">Çatıyı kaldır</button><button id="olc" type="button" class="acik">Uzunluk ölç</button></div>
@@ -112,14 +117,14 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const METIN = {
   tr: {baslik: 'Tek Katlı Ahşap Ev · 3B montaj modeli', aciklama: 'Aşamalar montaj paftalarındaki sırayla numaralı. Kaydırıcıyla evi adım adım kur ya da her aşamayı kutucuğundan aç, kapat.',
-       asama: 'Montaj aşaması', bitmis: 'Bitmiş ev', hepsi: 'Hepsini aç', cati_kaldir: 'Çatıyı kaldır', cati_goster: 'Çatıyı göster', olc: 'Uzunluk ölç', olc_kapat: 'Ölçmeyi kapat', olc_ipucu: 'Ölçmek için iki noktaya tıkla (köşelere yapışır) · Esc: temizle', ipucu: 'Sol tık: döndür · Sağ tık: kaydır · Tekerlek: yakınlaştır',
+       asama: 'Montaj aşaması', bitmis: 'Bitmiş ev', hepsi: 'Hepsini aç', cati_kaldir: 'Çatıyı kaldır', cati_goster: 'Çatıyı göster', olc: 'Uzunluk ölç', olc_kapat: 'Ölçmeyi kapat', olc_ipucu: 'İki noktaya tıkla · yeşil kare: köşe yakalandı · Esc: temizle', ipucu: 'Sol tık: döndür · Sağ tık: kaydır · Tekerlek: yakınlaştır',
        yukle: 'Model yükleniyor…', ana: '/', urun: '/urun/tek-katli-ahsap-ev', dil: 'EN',
        kilit: 'Burada bitmiş evi döndürerek inceleyebilirsin. Temelden anahtar teslime bütün montaj aşamalarını adım adım görmek için planı satın aldıktan sonra sana verilen kodu gir.',
        ac: 'Aşamaları aç', al1: "Shopier'den al", al2: "Etsy'den al",
        yanlis: 'Kod doğru değil. Büyük-küçük harf ve tire fark etmez; harfleri kontrol et.', bekle: 'Açılıyor…', kilitli_aciklama: 'Bitmiş evi fareyle döndür, yakınlaştır.',
        alt: 'Plan, ölçüler ve adım adım anlatım PDF montaj paftalarında. <a href="/urun/tek-katli-ahsap-ev">Ürün sayfası</a> · <a href="/">structbox.com.tr</a>'},
   en: {baslik: 'One-Storey Timber House · 3D assembly model', aciklama: 'Stages are numbered in the order of the assembly sheets. Build the house step by step with the slider, or switch each stage on and off with its checkbox.',
-       asama: 'Assembly stage', bitmis: 'Finished house', hepsi: 'Show all', cati_kaldir: 'Remove roof', cati_goster: 'Show roof', olc: 'Measure', olc_kapat: 'Stop measuring', olc_ipucu: 'Click two points to measure (snaps to corners) · Esc: clear', ipucu: 'Left drag: rotate · Right drag: pan · Wheel: zoom',
+       asama: 'Assembly stage', bitmis: 'Finished house', hepsi: 'Show all', cati_kaldir: 'Remove roof', cati_goster: 'Show roof', olc: 'Measure', olc_kapat: 'Stop measuring', olc_ipucu: 'Click two points · green square: corner snapped · Esc: clear', ipucu: 'Left drag: rotate · Right drag: pan · Wheel: zoom',
        yukle: 'Loading model…', ana: '/en/', urun: '/en/plan/one-storey-timber-frame-house', dil: 'TR',
        kilit: 'Here you can rotate and explore the finished house. To see every assembly stage from foundation to handover, enter the code you received after buying the plan.',
        ac: 'Unlock stages', al1: 'Buy on Etsy', al2: 'Buy on Shopier',
@@ -127,7 +132,10 @@ const METIN = {
        alt: 'Plans, sizes and step-by-step instructions are in the PDF assembly sheets. <a href="/en/plan/one-storey-timber-frame-house">Product page</a> · <a href="/en/">structbox.com.tr</a>'}
 };
 const qs = new URLSearchParams(location.search);
-let dil = qs.get('lang') === 'en' || (!qs.get('lang') && !(navigator.language || 'tr').toLowerCase().startsWith('tr')) ? 'en' : 'tr';
+let kayitli_dil = null;
+try { kayitli_dil = localStorage.getItem('structbox-dil'); } catch (e) {}
+let dil = qs.get('lang') === 'en' || qs.get('lang') === 'tr' ? qs.get('lang')
+  : (kayitli_dil || ((navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en'));
 const $ = (id) => document.getElementById(id);
 
 const kap = $('sahne');
@@ -197,7 +205,7 @@ function metinleri_yaz() {
   document.documentElement.lang = dil;
   $('baslik').textContent = m.baslik; $('aciklama').textContent = m.aciklama;
   $('asama-baslik').textContent = m.asama; $('bitmis').textContent = m.bitmis; $('hepsi').textContent = m.hepsi;
-  $('ipucu').textContent = m.ipucu; $('dil').textContent = m.dil; $('alt-bilgi').innerHTML = m.alt;
+  $('ipucu').textContent = m.ipucu; $('dil-tr').classList.toggle('secili', dil === 'tr'); $('dil-en').classList.toggle('secili', dil === 'en'); $('alt-bilgi').innerHTML = m.alt;
   $('ana-link').href = m.ana; $('yukleniyor').textContent = m.yukle;
   $('kilit-yazi').textContent = m.kilit; $('kod-ac').textContent = m.ac;
   $('cati').textContent = cati_kalkik ? m.cati_goster : m.cati_kaldir;
@@ -291,7 +299,7 @@ function inc_yaz(mm) {
   return yazi + ' (' + ft + '′ ' + ic(kalan, pay) + '″)';
 }
 function mm_yaz(mm) { return Math.round(mm).toLocaleString(dil === 'tr' ? 'tr-TR' : 'en-US') + ' mm'; }
-function olc_temizle() { olc_p.length = 0; olc_cizgi.visible = false; olc_etiket.style.display = 'none'; olc_n.forEach((d) => { d.style.display = 'none'; }); }
+function olc_temizle() { olc_p.length = 0; olc_onizle = null; olc_cizgi.visible = false; olc_etiket.style.display = 'none'; olc_n.forEach((d) => { d.style.display = 'none'; }); }
 function ekrana(v) {
   const p = v.clone().project(kamera);
   return [(p.x + 1) / 2 * innerWidth, (1 - p.y) / 2 * innerHeight, p.z < 1];
@@ -301,16 +309,24 @@ function olc_ciz() {
     if (i >= olc_p.length) { d.style.display = 'none'; return; }
     const [x, y, on] = ekrana(olc_p[i]); d.style.display = on ? 'block' : 'none'; d.style.left = x + 'px'; d.style.top = y + 'px';
   });
-  if (olc_p.length === 2) {
-    const [a, b] = olc_p, L = a.distanceTo(b);
+  const ikili = olc_p.length === 2 ? olc_p : (olc_p.length === 1 && olc_onizle ? [olc_p[0], olc_onizle] : null);
+  if (!ikili) { olc_etiket.style.display = 'none'; return; }
+  {
+    const [a, b] = ikili, L = a.distanceTo(b);
     const [x, y, on] = ekrana(a.clone().add(b).multiplyScalar(0.5));
     const dx = Math.abs(b.x - a.x), dy = Math.abs(b.y - a.y), dz = Math.abs(b.z - a.z);
-    olc_etiket.innerHTML = mm_yaz(L) + ' · ' + inc_yaz(L) + '<small>' + (dil === 'tr' ? 'yatay ' : 'horizontal ') + mm_yaz(Math.hypot(dx, dy)) +
-      ' · ' + (dil === 'tr' ? 'düşey ' : 'vertical ') + mm_yaz(dz) + '</small>';
+    const iki = (v) => dil === 'tr' ? mm_yaz(v) + ' · ' + inc_yaz(v) : inc_yaz(v) + ' · ' + mm_yaz(v);
+    const kisa = (v) => dil === 'tr' ? mm_yaz(v) : inc_yaz(v).replace(/ \(.*\)/, '') + ' (' + mm_yaz(v) + ')';
+    olc_etiket.innerHTML = iki(L) + '<small>' + (dil === 'tr' ? 'yatay ' : 'horizontal ') + kisa(Math.hypot(dx, dy)) +
+      ' · ' + (dil === 'tr' ? 'düşey ' : 'vertical ') + kisa(dz) + '</small>';
     olc_etiket.style.display = on ? 'block' : 'none'; olc_etiket.style.left = x + 'px'; olc_etiket.style.top = y + 'px';
   }
 }
+const YAPIS = 18;                                   // köşe yakalama yarıçapı (piksel)
+const kose_d = document.createElement('div'); kose_d.id = 'kose'; document.body.appendChild(kose_d);
+const imlec_d = document.createElement('div'); imlec_d.id = 'imlec'; document.body.appendChild(imlec_d);
 function nokta_bul(e) {
+  // {p: nokta, kose: köşeye yapıştı mı} ya da null
   const r = cizici.domElement.getBoundingClientRect();
   const fare = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
   isin.setFromCamera(fare, kamera);
@@ -318,26 +334,53 @@ function nokta_bul(e) {
   gruplar.forEach((g) => { if (g.visible) g.children.forEach((o) => { if (o.isMesh) hedefler.push(o); }); });
   const vurus = isin.intersectObjects(hedefler, false).filter((h) => !(cati_kalkik && h.point.z > kesit_duzlem.constant + 0.5));
   if (!vurus.length) return null;
-  const h = vurus[0];
-  // yüzün köşelerinden ekranda 14 pikselden yakın olanına yapış
-  const poz = h.object.geometry.attributes.position;
-  let en = h.point.clone(), enU = 14;
-  for (const i of [h.face.a, h.face.b, h.face.c]) {
-    const v = new THREE.Vector3().fromBufferAttribute(poz, i).applyMatrix4(h.object.matrixWorld);
-    const [x, y] = ekrana(v);
-    const u = Math.hypot(x - e.clientX, y - e.clientY);
-    if (u < enU) { enU = u; en = v; }
+  // en öndeki yüzün ve hemen arkasındaki (aynı derinlikteki) yüzlerin köşeleri: kenarda iki yüz buluşur
+  let en = null, enU = YAPIS;
+  const d0 = vurus[0].distance;
+  for (const h of vurus) {
+    if (h.distance > d0 * 1.02 + 20) break;
+    const poz = h.object.geometry.attributes.position;
+    for (const i of [h.face.a, h.face.b, h.face.c]) {
+      const v = new THREE.Vector3().fromBufferAttribute(poz, i).applyMatrix4(h.object.matrixWorld);
+      const [x, y] = ekrana(v);
+      const u = Math.hypot(x - e.clientX, y - e.clientY);
+      if (u < enU) { enU = u; en = v; }
+    }
   }
-  return en;
+  return en ? {p: en, kose: true} : {p: vurus[0].point.clone(), kose: false};
 }
-let bas_xy = null;
+function isaret_goster(b) {
+  kose_d.style.display = imlec_d.style.display = 'none';
+  if (!b) return;
+  const [x, y] = ekrana(b.p);
+  const d = b.kose ? kose_d : imlec_d;
+  d.style.display = 'block'; d.style.left = x + 'px'; d.style.top = y + 'px';
+}
+let bas_xy = null, son_hover = null, hover_bekle = false;
 cizici.domElement.addEventListener('pointerdown', (e) => { bas_xy = [e.clientX, e.clientY]; });
+cizici.domElement.addEventListener('pointermove', (e) => {
+  if (!olcum || e.buttons || hover_bekle) return;
+  hover_bekle = true;
+  requestAnimationFrame(() => {
+    hover_bekle = false;
+    son_hover = nokta_bul(e);
+    isaret_goster(son_hover);
+    // ilk nokta konduysa çizgi ve uzunluk fareyi izler
+    if (olc_p.length === 1 && son_hover) {
+      olc_cizgi.geometry.setFromPoints([olc_p[0], son_hover.p]); olc_cizgi.visible = true;
+      olc_onizle = son_hover.p;
+    }
+  });
+});
+cizici.domElement.addEventListener('pointerleave', () => { isaret_goster(null); });
+let olc_onizle = null;
 cizici.domElement.addEventListener('pointerup', (e) => {
   if (!olcum || !bas_xy || Math.hypot(e.clientX - bas_xy[0], e.clientY - bas_xy[1]) > 6) return;
-  const p = nokta_bul(e);
-  if (!p) return;
+  const b = nokta_bul(e);
+  if (!b) return;
   if (olc_p.length === 2) olc_temizle();
-  olc_p.push(p);
+  olc_p.push(b.p);
+  olc_onizle = null;
   if (olc_p.length === 2) { olc_cizgi.geometry.setFromPoints(olc_p); olc_cizgi.visible = true; }
   olc_ciz();
 });
@@ -345,7 +388,7 @@ $('olc').onclick = () => {
   olcum = !olcum;
   $('olc').classList.toggle('acik', !olcum);
   cizici.domElement.style.cursor = olcum ? 'crosshair' : '';
-  if (!olcum) { olc_temizle(); $('ipucu').textContent = METIN[dil].ipucu; }
+  if (!olcum) { olc_temizle(); isaret_goster(null); $('ipucu').textContent = METIN[dil].ipucu; }
   metinleri_yaz();
 };
 addEventListener('keydown', (e) => { if (e.key === 'Escape') olc_temizle(); });
@@ -353,7 +396,15 @@ $('geri').onclick = () => asamaya(Math.max(0, +$('kaydir').value - 1));
 $('ileri').onclick = () => asamaya(Math.min(V.etiketler.length - 1, +$('kaydir').value + 1));
 $('bitmis').onclick = () => asamaya(V.etiketler.length - 1);
 $('hepsi').onclick = () => { V.etiketler.forEach((e, j) => { $('k' + j).checked = true; }); uygula(); };
-$('dil').onclick = () => { dil = dil === 'tr' ? 'en' : 'tr'; history.replaceState(null, '', '?lang=' + dil); metinleri_yaz(); };
+function dil_sec(d) {
+  dil = d;
+  history.replaceState(null, '', '?lang=' + dil);
+  try { localStorage.setItem('structbox-dil', dil); } catch (e) {}
+  metinleri_yaz();
+  if (olc_p.length) olc_ciz();
+}
+$('dil-tr').onclick = () => dil_sec('tr');
+$('dil-en').onclick = () => dil_sec('en');
 $('ac').onclick = () => $('panel').classList.toggle('kapali');
 if (innerWidth <= 760) $('panel').classList.add('kapali');
 
@@ -416,7 +467,7 @@ if (kayitli) {
   if (sonuc) tam_ac(...sonuc);
 }
 
-cizici.setAnimationLoop(() => { kontrol.update(); cizici.render(sahne, kamera); if (olc_p.length) olc_ciz(); });
+cizici.setAnimationLoop(() => { kontrol.update(); cizici.render(sahne, kamera); if (olc_p.length) olc_ciz(); if (son_hover && olcum) isaret_goster(son_hover); });
 </script>
 </body>
 </html>
