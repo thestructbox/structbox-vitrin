@@ -331,8 +331,9 @@ function olc_ciz() {
     const [a, b] = ikili, L = a.distanceTo(b);
     const [x, y, on] = ekrana(a.clone().add(b).multiplyScalar(0.5));
     const dx = Math.abs(b.x - a.x), dy = Math.abs(b.y - a.y), dz = Math.abs(b.z - a.z);
-    const iki = (v) => birim === 'mm' ? mm_yaz(v) + ' · ' + inc_yaz(v) : inc_yaz(v) + ' · ' + mm_yaz(v);
-    const kisa = (v) => birim === 'mm' ? mm_yaz(v) : inc_yaz(v).replace(/ \(.*\)/, '') + ' (' + mm_yaz(v) + ')';
+    // metrik evde yalnız mm, inç evinde yalnız inç (12 inçten uzunsa ft-in de)
+    const iki = (v) => birim === 'mm' ? mm_yaz(v) : inc_yaz(v);
+    const kisa = iki;
     olc_etiket.innerHTML = iki(L) + '<small>' + (dil === 'tr' ? 'yatay ' : 'horizontal ') + kisa(Math.hypot(dx, dy)) +
       ' · ' + (dil === 'tr' ? 'düşey ' : 'vertical ') + kisa(dz) + '</small>';
     olc_etiket.style.display = on ? 'block' : 'none'; olc_etiket.style.left = x + 'px'; olc_etiket.style.top = y + 'px';
