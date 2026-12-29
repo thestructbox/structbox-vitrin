@@ -213,8 +213,9 @@ function ilerle(f, cx, cy) {
     const kalan = v0 ? v0.point.clone().sub(kamera.position).dot(ileri) : d;
     kontrol.target.copy(kamera.position).addScaledVector(ileri, Math.max(kalan, 600));
   } else {
-    const v = yon.multiplyScalar(Math.max(d * 0.14, 150) * f);
-    kamera.position.add(v);
+    // geri giderken bakış yönünün tam tersine çekil (yana kaymaz); dönme merkezi yerinde kalır
+    const ileri = kontrol.target.clone().sub(kamera.position).normalize();
+    kamera.position.addScaledVector(ileri, Math.max(d * 0.14, 150) * f);
   }
   kontrol.update();
 }
@@ -225,7 +226,14 @@ window.addEventListener('wheel', (e) => {
   ilerle(Math.max(-3, Math.min(3, -e.deltaY * k / 100)), e.clientX, e.clientY);
 }, {capture: true, passive: false});
 let orta = null;
-cizici.domElement.addEventListener('pointerdown', (e) => { if (e.button === 1) { e.preventDefault(); orta = [e.clientX, e.clientY, e.clientY]; } });
+let orta_son = 0;
+cizici.domElement.addEventListener('pointerdown', (e) => {
+  if (e.button !== 1) return;
+  e.preventDefault(); orta = [e.clientX, e.clientY, e.clientY];
+  const t = performance.now();
+  if (t - orta_son < 400) { orta = null; orta_son = 0; yerlestir(true); return; }   // tekerleğe çift tık: modeli ortala
+  orta_son = t;
+});
 window.addEventListener('pointermove', (e) => { if (orta && (e.buttons & 4)) { ilerle((orta[2] - e.clientY) / 40, orta[0], orta[1]); orta[2] = e.clientY; } });
 window.addEventListener('pointerup', (e) => { if (e.button === 1) orta = null; });
 cizici.domElement.addEventListener('mousedown', (e) => { if (e.button === 1) e.preventDefault(); });   // tarayıcının otomatik kaydırmasını kapat
@@ -336,7 +344,7 @@ function kur(json, bin) {
 }
 const merkez = new THREE.Vector3();
 let yaricap = 1;
-function yerlestir() {
+function yerlestir(yonu_koru) {
   // modeli panelin dışında kalan alana sığdır: masaüstünde panel solda, telefonda altta
   kutu.getCenter(merkez);
   yaricap = kutu.getBoundingSphere(new THREE.Sphere()).radius;
@@ -349,7 +357,7 @@ function yerlestir() {
   const yatay = Math.atan(Math.tan(dik) * gw / innerHeight);
   const ust = Math.atan(Math.tan(dik) * gh / innerHeight);
   const uzak = yaricap / Math.sin(Math.min(yatay, ust)) * 0.95;
-  const yon = new THREE.Vector3(-0.55, -0.67, 0.5).normalize();
+  const yon = yonu_koru ? kamera.position.clone().sub(kontrol.target).normalize() : new THREE.Vector3(-0.55, -0.67, 0.5).normalize();
   kontrol.target.copy(merkez);
   kamera.position.copy(merkez).addScaledVector(yon, uzak);
   kamera.updateProjectionMatrix();
