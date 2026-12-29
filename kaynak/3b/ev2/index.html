@@ -263,7 +263,7 @@ function kesit_uygula() {
 }
 function gorunur(j, i) {
   const e = V.etiketler[j];
-  return j <= i && (e.a === null || i >= e.a) && (e.z === null || i <= e.z);
+  return j === i || (j <= i && (e.a === null || i >= e.a) && (e.z === null || i <= e.z));   // seçili aşama her zaman görünür (00 arazi, 01 plan)
 }
 function uygula() {
   ciz_iste();
