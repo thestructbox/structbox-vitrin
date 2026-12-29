@@ -173,6 +173,8 @@ const kamera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 50, 400
 kamera.up.set(0, 0, 1);
 const kontrol = new OrbitControls(kamera, cizici.domElement);
 kontrol.enableDamping = true;
+kontrol.zoomSpeed = 3;          // tekerlek ve orta tuş: her adımda yaklaşık %14
+kontrol.zoomToCursor = true;    // farenin gösterdiği yere yaklaş
 kontrol.maxPolarAngle = Math.PI * 0.98;
 sahne.add(new THREE.HemisphereLight(0xffffff, 0x9a9f90, 2.2));
 const gunes = new THREE.DirectionalLight(0xffffff, 1.6);
