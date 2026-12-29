@@ -581,7 +581,7 @@ addEventListener('resize', () => { cizici.setSize(innerWidth, innerHeight); yerl
 const b64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
 const norm = (k) => (k || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 async function coz(kod) {
-  const [kilit, enc] = await Promise.all([fetch('kilit' + ek() + '.json?v=c828c60391').then((r) => r.json()), fetch('model-tam' + ek() + '.enc?v=c828c60391').then((r) => r.arrayBuffer())]);
+  const [kilit, enc] = await Promise.all([fetch('kilit' + ek() + '.json?v=d7c189420b').then((r) => r.json()), fetch('model-tam' + ek() + '.enc?v=d7c189420b').then((r) => r.arrayBuffer())]);
   const ham = await crypto.subtle.importKey('raw', new TextEncoder().encode(norm(kod)), 'PBKDF2', false, ['deriveKey']);
   for (const a of kilit.anahtarlar) {
     try {
@@ -624,7 +624,7 @@ $('kod-form').addEventListener('submit', async (ev) => {
 // açılış: herkese açık bitmiş ev; kayıtlı kod varsa doğrudan bütün aşamalar
 let acik_kod = null;
 async function dis_ac() {
-  const [dj, db] = await Promise.all([fetch('model-dis' + ek() + '.json?v=c828c60391').then((r) => r.json()), fetch('model-dis' + ek() + '.bin?v=c828c60391').then((r) => r.arrayBuffer())]);
+  const [dj, db] = await Promise.all([fetch('model-dis' + ek() + '.json?v=d7c189420b').then((r) => r.json()), fetch('model-dis' + ek() + '.bin?v=d7c189420b').then((r) => r.arrayBuffer())]);
   kur(dj, db);
   gruplar.forEach((g) => { g.visible = true; });
 }
