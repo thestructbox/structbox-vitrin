@@ -169,12 +169,49 @@ cizici.setSize(innerWidth, innerHeight);
 kap.appendChild(cizici.domElement);
 const sahne = new THREE.Scene();
 sahne.background = new THREE.Color(0xE9EEF2);
-const kamera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 50, 400000);
+const kamera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 30, 400000);
 kamera.up.set(0, 0, 1);
 const kontrol = new OrbitControls(kamera, cizici.domElement);
 kontrol.enableDamping = true;
 kontrol.zoomSpeed = 3;          // tekerlek ve orta tuş: her adımda yaklaşık %14
 kontrol.zoomToCursor = true;    // farenin gösterdiği yere yaklaş
+// Tekerlek ve orta tuş: kamera, farenin gösterdiği yöne sabit adımla ilerler; dönme merkezi de
+// onunla birlikte kayar. Böylece nesneye yaklaşınca yavaşlayıp durmaz, gerekirse içinden geçer.
+kontrol.mouseButtons.MIDDLE = -1;
+function ilerle(f, cx, cy) {
+  const r = cizici.domElement.getBoundingClientRect();
+  const fare = new THREE.Vector2((cx - r.left) / r.width * 2 - 1, -(cy - r.top) / r.height * 2 + 1);
+  const ray = new THREE.Raycaster(); ray.setFromCamera(fare, kamera);
+  const yon = ray.ray.direction.clone();
+  const d = kamera.position.distanceTo(kontrol.target);
+  if (f > 0) {
+    // farenin altındaki yüzeye olan uzaklık: uzaktaysa hızlı, yakındaysa en az 15 cm/adım; yüzeyden geçer
+    const hed = [];
+    gruplar.forEach((g) => { if (g.visible) g.children.forEach((o) => { if (o.isMesh && o.visible) hed.push(o); }); });
+    const v0 = ray.intersectObjects(hed, false)[0];
+    const h = v0 ? v0.distance : d;
+    const adim = Math.max(h * 0.14, 150) * f;
+    const ileri = kontrol.target.clone().sub(kamera.position).normalize();   // bakış yönü değişmez
+    kamera.position.addScaledVector(yon, adim);
+    const kalan = v0 ? v0.point.clone().sub(kamera.position).dot(ileri) : d;
+    kontrol.target.copy(kamera.position).addScaledVector(ileri, Math.max(kalan, 600));
+  } else {
+    const v = yon.multiplyScalar(Math.max(d * 0.14, 150) * f);
+    kamera.position.add(v);
+  }
+  kontrol.update();
+}
+window.addEventListener('wheel', (e) => {
+  if (e.target !== cizici.domElement) return;
+  e.preventDefault(); e.stopPropagation();
+  const k = e.deltaMode === 1 ? 33 : (e.deltaMode === 2 ? 400 : 1);
+  ilerle(Math.max(-3, Math.min(3, -e.deltaY * k / 100)), e.clientX, e.clientY);
+}, {capture: true, passive: false});
+let orta = null;
+cizici.domElement.addEventListener('pointerdown', (e) => { if (e.button === 1) { e.preventDefault(); orta = [e.clientX, e.clientY, e.clientY]; } });
+window.addEventListener('pointermove', (e) => { if (orta && (e.buttons & 4)) { ilerle((orta[2] - e.clientY) / 40, orta[0], orta[1]); orta[2] = e.clientY; } });
+window.addEventListener('pointerup', (e) => { if (e.button === 1) orta = null; });
+cizici.domElement.addEventListener('mousedown', (e) => { if (e.button === 1) e.preventDefault(); });   // tarayıcının otomatik kaydırmasını kapat
 kontrol.maxPolarAngle = Math.PI * 0.98;
 sahne.add(new THREE.HemisphereLight(0xffffff, 0x9a9f90, 2.2));
 const gunes = new THREE.DirectionalLight(0xffffff, 1.6);
