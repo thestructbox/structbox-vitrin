@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Verandalı Ahşap Ev 3+1 · 3B montaj modeli · Structbox</title>
-<meta name="description" content="Verandalı Ahşap Ev 3+1 planının 3B montaj modeli: temelden anahtar teslime her aşamayı montaj paftalarındaki sırayla aç, kapat, döndür.">
+<meta name="description" content="Verandalı Ahşap Ev 3+1 planının 3B montaj modeli (çatı katı dahil): temelden anahtar teslime her aşamayı montaj paftalarındaki sırayla aç, kapat, döndür.">
 <link rel="icon" href="/img/ikon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(/fonts/poppins-regular.woff2) format("woff2")}
@@ -123,14 +123,14 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const METIN = {
   tr: {baslik: 'Verandalı Ahşap Ev 3+1 · 3B montaj modeli', aciklama: 'Aşamalar montaj paftalarındaki sırayla numaralı. Kaydırıcıyla evi adım adım kur ya da her aşamayı kutucuğundan aç, kapat.',
-       asama: 'Montaj aşaması', bitmis: 'Bitmiş ev', hepsi: 'Hepsini aç', cati_kaldir: 'Çatıyı kaldır', cati_goster: 'Çatıyı göster', b_mm: 'Metrik (mm)', b_inc: 'İnç (in)', not_mm: 'Metrik ev: 12,50 × 10,00 m · Türkiye ve Avrupa paftaları', not_inc: 'İnç evi: 40 × 32 ft · ABD paftaları', olc: 'Uzunluk ölç', olc_kapat: 'Ölçmeyi kapat', olc_ipucu: 'İki noktaya tıkla · yeşil kare: köşe yakalandı · Esc: temizle', ipucu: 'Sol tık: döndür · Sağ tık: kaydır · Tekerlek: yakınlaştır',
+       asama: 'Montaj aşaması', bitmis: 'Bitmiş ev', hepsi: 'Hepsini aç', cati_kaldir: 'Çatıyı kaldır', kat_kaldir: 'Çatı katını kaldır', cati_goster: 'Çatıyı göster', b_mm: 'Metrik (mm)', b_inc: 'İnç (in)', not_mm: 'Metrik ev: 12,50 × 10,00 m · Türkiye ve Avrupa paftaları', not_inc: 'İnç evi: 40 × 32 ft · ABD paftaları', olc: 'Uzunluk ölç', olc_kapat: 'Ölçmeyi kapat', olc_ipucu: 'İki noktaya tıkla · yeşil kare: köşe yakalandı · Esc: temizle', ipucu: 'Sol tık: döndür · Sağ tık: kaydır · Tekerlek: yakınlaştır',
        yukle: 'Model yükleniyor…', ana: '/', urun: '/', dil: 'EN',
        kilit: 'Burada bitmiş evi döndürerek inceleyebilirsin. Temelden anahtar teslime bütün montaj aşamalarını adım adım görmek için planı satın aldıktan sonra sana verilen kodu gir.',
        ac: 'Aşamaları aç', al1: "Shopier'den al", al2: "Etsy'den al",
        yanlis: 'Kod doğru değil. Büyük-küçük harf ve tire fark etmez; harfleri kontrol et.', bekle: 'Açılıyor…', kilitli_aciklama: 'Bitmiş evi fareyle döndür, yakınlaştır.',
        alt: 'Plan, ölçüler ve adım adım anlatım PDF montaj paftalarında. <a href="/">structbox.com.tr</a>'},
   en: {baslik: 'Timber Frame House, 3 Bed with Veranda (Porch) · 3D assembly model', aciklama: 'Stages are numbered in the order of the assembly sheets. Build the house step by step with the slider, or switch each stage on and off with its checkbox.',
-       asama: 'Assembly stage', bitmis: 'Finished house', hepsi: 'Show all', cati_kaldir: 'Remove roof', cati_goster: 'Show roof', b_mm: 'Metric (mm)', b_inc: 'Imperial (in)', not_mm: 'Metric house: 12.50 × 10.00 m · Europe and Türkiye sheets', not_inc: 'Imperial house: 40 × 32 ft · US sheets', olc: 'Measure', olc_kapat: 'Stop measuring', olc_ipucu: 'Click two points · green square: corner snapped · Esc: clear', ipucu: 'Left drag: rotate · Right drag: pan · Wheel: zoom',
+       asama: 'Assembly stage', bitmis: 'Finished house', hepsi: 'Show all', cati_kaldir: 'Remove roof', kat_kaldir: 'Remove attic', cati_goster: 'Show roof', b_mm: 'Metric (mm)', b_inc: 'Imperial (in)', not_mm: 'Metric house: 12.50 × 10.00 m · Europe and Türkiye sheets', not_inc: 'Imperial house: 40 × 32 ft · US sheets', olc: 'Measure', olc_kapat: 'Stop measuring', olc_ipucu: 'Click two points · green square: corner snapped · Esc: clear', ipucu: 'Left drag: rotate · Right drag: pan · Wheel: zoom',
        yukle: 'Loading model…', ana: '/en/', urun: '/en/', dil: 'TR',
        kilit: 'Here you can rotate and explore the finished house. To see every assembly stage from foundation to handover, enter the code you received after buying the plan.',
        ac: 'Unlock stages', al1: 'Buy on Etsy', al2: 'Buy on Shopier',
@@ -180,14 +180,15 @@ gunes.position.set(-6000, -9000, 14000);
 sahne.add(gunes);
 
 let V, gruplar = [], tam = false;
-// "Çatıyı kaldır": tavan hizasının üstündeki malzemeler (çatı, alın üçgenleri, tavan kirişi, tavan yalıtımı ve alçısı)
-// bütünüyle gizlenir; duvarlar kesilmez
-let cati_kalkik = false;
+// Çatı düğmesi üç adımlıdır: 0 her şey görünür · 1 çatı kabuğu gizli (u = 2), çatı katı görünür ·
+// 2 çatı katı da gizli (u ≥ 1), zemin kat yukarıdan görünür. Parçalar bütünüyle gizlenir; duvarlar kesilmez.
+let cati_kalkik = 0;
 let olcum = false;      // uzunluk ölçme kipi
 function kesit_uygula() {
-  for (const g of gruplar) g.children.forEach((o) => { if (o.userData.cati) o.visible = !cati_kalkik; });
-  $('cati').textContent = cati_kalkik ? METIN[dil].cati_goster : METIN[dil].cati_kaldir;
-  $('cati').classList.toggle('acik', cati_kalkik);
+  const esik = cati_kalkik === 1 ? 2 : (cati_kalkik === 2 ? 1 : 99);
+  for (const g of gruplar) g.children.forEach((o) => { if (o.userData.cati) o.visible = o.userData.cati < esik; });
+  $('cati').textContent = [METIN[dil].cati_kaldir, METIN[dil].kat_kaldir, METIN[dil].cati_goster][cati_kalkik];
+  $('cati').classList.toggle('acik', cati_kalkik > 0);
 }
 function gorunur(j, i) {
   const e = V.etiketler[j];
@@ -217,7 +218,7 @@ function metinleri_yaz() {
   $('ipucu').textContent = m.ipucu; $('dil-tr').classList.toggle('secili', dil === 'tr'); $('dil-en').classList.toggle('secili', dil === 'en'); $('alt-bilgi').innerHTML = m.alt;
   $('ana-link').href = m.ana; $('yukleniyor').textContent = m.yukle;
   $('kilit-yazi').textContent = m.kilit; $('kod-ac').textContent = m.ac;
-  $('cati').textContent = cati_kalkik ? m.cati_goster : m.cati_kaldir;
+  $('cati').textContent = [m.cati_kaldir, m.kat_kaldir, m.cati_goster][cati_kalkik];
   $('b-mm').textContent = m.b_mm; $('b-inc').textContent = m.b_inc;
   $('b-mm').classList.toggle('secili', birim === 'mm'); $('b-inc').classList.toggle('secili', birim === 'inc');
   $('birim-not').textContent = birim === 'inc' ? m.not_inc : m.not_mm;
@@ -260,11 +261,11 @@ function kur(json, bin) {
     const mat = new THREE.MeshLambertMaterial({color: new THREE.Color(p.r), side: THREE.DoubleSide,
       transparent: !!p.c, opacity: p.c ? 0.45 : 1, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1});
     const mesh = new THREE.Mesh(geo, mat);
-    mesh.userData.cati = !!p.u;
+    mesh.userData.cati = p.u || 0;
     gruplar[p.e].add(mesh);
     if (V.etiketler[p.e].k !== 'arazi') {
       const kenar = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), new THREE.LineBasicMaterial({color: 0x2b2f35, transparent: true, opacity: 0.35}));
-      kenar.userData.cati = !!p.u;
+      kenar.userData.cati = p.u || 0;
       gruplar[p.e].add(kenar);
       geo.computeBoundingBox(); kutu.union(geo.boundingBox);
     }
@@ -293,7 +294,7 @@ function yerlestir() {
   kontrol.update();
 }
 $('kaydir').addEventListener('input', (e) => asamaya(+e.target.value));
-$('cati').onclick = () => { cati_kalkik = !cati_kalkik; kesit_uygula(); };
+$('cati').onclick = () => { cati_kalkik = (cati_kalkik + 1) % 3; kesit_uygula(); };
 
 // ---- Uzunluk ölçme: iki noktaya tıkla; en yakın köşeye yapışır; mm ve inç birlikte
 const olc_p = [];
