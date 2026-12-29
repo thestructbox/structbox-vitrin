@@ -40,6 +40,8 @@ h1{font-size:1.05rem;margin:2px 16px 2px;line-height:1.3}
 .birim-not{font-size:.72rem;color:#5b6470;margin:5px 2px 0}
 .cati-kutu{margin:10px 0 4px;display:flex;gap:8px}
 .cati-kutu button{flex:1}
+.cati-kutu button:disabled{opacity:.45;cursor:default}
+.katman-ad{margin:2px 2px 6px;font-size:.74rem;line-height:1.35;color:#5b6270;min-height:2.7em}
 #olcu-etiket{position:fixed;z-index:6;pointer-events:none;transform:translate(-50%,-130%);background:#1F2937;color:#fff;font:600 .8rem Poppins,sans-serif;padding:5px 10px;border-radius:8px;white-space:nowrap;display:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 #olcu-etiket small{display:block;font-weight:400;opacity:.8;font-size:.7rem}
 .olcu-nokta{position:fixed;z-index:6;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#C2611F;border:2px solid #fff;pointer-events:none;display:none}
@@ -101,8 +103,9 @@ h1{font-size:1.05rem;margin:2px 16px 2px;line-height:1.3}
  <h1 id="baslik">Verandalı Ahşap Ev 3+1 · 3B montaj modeli</h1>
  <p class="alt" id="aciklama">Aşamalar montaj paftalarındaki sırayla numaralı. Kaydırıcıyla evi adım adım kur ya da her aşamayı kutucuğundan aç, kapat.</p>
  <div class="birim-kutu"><div class="birim-sec" role="group"><button id="b-mm" type="button">Metrik (mm)</button><button id="b-inc" type="button">İnç (in)</button></div><p class="birim-not" id="birim-not"></p></div>
- <div class="cati-kutu"><button id="cati" type="button">Çatıyı kaldır</button><button id="olc" type="button" class="acik">Uzunluk ölç</button></div>
- <div class="cati-kutu"><button id="tef" type="button">Tefrişi kaldır</button></div>
+ <div class="cati-kutu"><button id="geri-koy" type="button" class="acik">Geri koy</button><button id="cati" type="button">Katmanı kaldır</button></div>
+ <p class="katman-ad" id="katman-ad"></p>
+ <div class="cati-kutu"><button id="tef" type="button">Tefrişi kaldır</button><button id="olc" type="button" class="acik">Uzunluk ölç</button></div>
  <div class="kilit" id="kilit">
   <p id="kilit-yazi"></p>
   <form id="kod-form"><input id="kod" autocomplete="off" spellcheck="false" placeholder="EV2-XXXX-XXXX" aria-label="Kod"><button id="kod-ac" type="submit"></button></form>
@@ -140,14 +143,14 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const METIN = {
   tr: {baslik: 'Verandalı Ahşap Ev 3+1 · 3B montaj modeli', aciklama: 'Aşamalar montaj paftalarındaki sırayla numaralı. Kaydırıcıyla evi adım adım kur ya da her aşamayı kutucuğundan aç, kapat.',
-       asama: 'Montaj aşaması', bitmis: 'Bitmiş ev', hepsi: 'Hepsini aç', cati_kaldir: 'Çatıyı kaldır', kat_kaldir: 'Çatı katını kaldır', cati_goster: 'Çatıyı göster', tef_kaldir: 'Tefrişi kaldır', tef_goster: 'Tefrişi göster', b_mm: 'Metrik (mm)', b_inc: 'İnç (in)', not_mm: 'Metrik ev: 12,50 × 10,00 m · Türkiye ve Avrupa paftaları', not_inc: 'İnç evi: 40 × 32 ft · ABD paftaları', olc: 'Uzunluk ölç', olc_kapat: 'Ölçmeyi kapat', olc_ipucu: 'İki noktaya tıkla · yeşil kare: köşe yakalandı · Esc: temizle', ipucu: 'Parçaya tıkla: özellikleri · Sol tık sürükle: döndür · Sağ tık: kaydır · Tekerlek: yakınlaştır', k_mal: 'Malzeme', k_kes: 'Kesim', k_bag: 'Bağlantı ve vidalar', k_not: 'Not', k_olcu: 'Ölçülen boyut', k_kapat: 'Kapat', k_kilit: 'Kesim ve bağlantı ayrıntıları (vida, çivi, aralık) planı aldıktan sonra kodla açılır.',
+       asama: 'Montaj aşaması', bitmis: 'Bitmiş ev', hepsi: 'Hepsini aç', cati_kaldir: 'Çatıyı kaldır', kat_kaldir: 'Çatı katını kaldır', cati_goster: 'Hepsini geri koy', katman_al: 'Katmanı kaldır', geri_koy: 'Geri koy', kaldirildi: 'Kaldırıldı: ', siradaki: 'sıradaki: ', kat_ek: ' (çatı katı)', katman_ipucu: 'Çatıyı dıştan içe, sonra çatı katını yukarıdan aşağı katman katman aç.', tef_kaldir: 'Tefrişi kaldır', tef_goster: 'Tefrişi göster', b_mm: 'Metrik (mm)', b_inc: 'İnç (in)', not_mm: 'Metrik ev: 12,50 × 10,00 m · Türkiye ve Avrupa paftaları', not_inc: 'İnç evi: 40 × 32 ft · ABD paftaları', olc: 'Uzunluk ölç', olc_kapat: 'Ölçmeyi kapat', olc_ipucu: 'İki noktaya tıkla · yeşil kare: köşe yakalandı · Esc: temizle', ipucu: 'Parçaya tıkla: özellikleri · Sol tık sürükle: döndür · Sağ tık: kaydır · Tekerlek: yakınlaştır', k_mal: 'Malzeme', k_kes: 'Kesim', k_bag: 'Bağlantı ve vidalar', k_not: 'Not', k_olcu: 'Ölçülen boyut', k_kapat: 'Kapat', k_kilit: 'Kesim ve bağlantı ayrıntıları (vida, çivi, aralık) planı aldıktan sonra kodla açılır.',
        yukle: 'Model yükleniyor…', ana: '/', urun: '/', dil: 'EN',
        kilit: 'Burada bitmiş evi döndürerek inceleyebilirsin. Temelden anahtar teslime bütün montaj aşamalarını adım adım görmek için planı satın aldıktan sonra sana verilen kodu gir.',
        ac: 'Aşamaları aç', al1: "Shopier'den al", al2: "Etsy'den al",
        yanlis: 'Kod doğru değil. Büyük-küçük harf ve tire fark etmez; harfleri kontrol et.', bekle: 'Açılıyor…', kilitli_aciklama: 'Bitmiş evi fareyle döndür, yakınlaştır.',
        alt: 'Plan, ölçüler ve adım adım anlatım PDF montaj paftalarında. <a href="/">structbox.com.tr</a>'},
   en: {baslik: 'Timber Frame House, 3 Bed with Veranda (Porch) · 3D assembly model', aciklama: 'Stages are numbered in the order of the assembly sheets. Build the house step by step with the slider, or switch each stage on and off with its checkbox.',
-       asama: 'Assembly stage', bitmis: 'Finished house', hepsi: 'Show all', cati_kaldir: 'Remove roof', kat_kaldir: 'Remove attic', cati_goster: 'Show roof', tef_kaldir: 'Hide furniture', tef_goster: 'Show furniture', b_mm: 'Metric (mm)', b_inc: 'Imperial (in)', not_mm: 'Metric house: 12.50 × 10.00 m · Europe and Türkiye sheets', not_inc: 'Imperial house: 40 × 32 ft · US sheets', olc: 'Measure', olc_kapat: 'Stop measuring', olc_ipucu: 'Click two points · green square: corner snapped · Esc: clear', ipucu: 'Click a part: details · Left drag: rotate · Right drag: pan · Wheel: zoom', k_mal: 'Material', k_kes: 'Cutting', k_bag: 'Fixing and fasteners', k_not: 'Note', k_olcu: 'Measured size', k_kapat: 'Close', k_kilit: 'Cutting and fixing details (screws, nails, spacing) unlock with the code you get with the plan.',
+       asama: 'Assembly stage', bitmis: 'Finished house', hepsi: 'Show all', cati_kaldir: 'Remove roof', kat_kaldir: 'Remove attic', cati_goster: 'Put everything back', katman_al: 'Remove layer', geri_koy: 'Put back', kaldirildi: 'Removed: ', siradaki: 'next: ', kat_ek: ' (attic)', katman_ipucu: 'Peel the roof from the outside in, then the attic from the top down, one layer at a time.', tef_kaldir: 'Hide furniture', tef_goster: 'Show furniture', b_mm: 'Metric (mm)', b_inc: 'Imperial (in)', not_mm: 'Metric house: 12.50 × 10.00 m · Europe and Türkiye sheets', not_inc: 'Imperial house: 40 × 32 ft · US sheets', olc: 'Measure', olc_kapat: 'Stop measuring', olc_ipucu: 'Click two points · green square: corner snapped · Esc: clear', ipucu: 'Click a part: details · Left drag: rotate · Right drag: pan · Wheel: zoom', k_mal: 'Material', k_kes: 'Cutting', k_bag: 'Fixing and fasteners', k_not: 'Note', k_olcu: 'Measured size', k_kapat: 'Close', k_kilit: 'Cutting and fixing details (screws, nails, spacing) unlock with the code you get with the plan.',
        yukle: 'Loading model…', ana: '/en/', urun: '/en/', dil: 'TR',
        kilit: 'Here you can rotate and explore the finished house. To see every assembly stage from foundation to handover, enter the code you received after buying the plan.',
        ac: 'Unlock stages', al1: 'Buy on Etsy', al2: 'Buy on Shopier',
@@ -181,7 +184,7 @@ try {
     <img src="/3b/ev2/onizleme.webp" alt="" style="max-width:100%;max-height:80vh"></div>`;
   throw hata;
 }
-cizici.setPixelRatio(Math.min(devicePixelRatio, 2));
+cizici.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 cizici.setSize(innerWidth, innerHeight);
 kap.appendChild(cizici.domElement);
 const sahne = new THREE.Scene();
@@ -244,24 +247,40 @@ gunes.position.set(-6000, -9000, 14000);
 sahne.add(gunes);
 
 let V, gruplar = [], tam = false;
+let kirli = true;
+function ciz_iste() { kirli = true; }
 // Çatı düğmesi üç adımlıdır: 0 her şey görünür · 1 çatı kabuğu gizli (u = 2), çatı katı görünür ·
 // 2 çatı katı da gizli (u ≥ 1), zemin kat yukarıdan görünür. Parçalar bütünüyle gizlenir; duvarlar kesilmez.
-let cati_kalkik = 0;
+// Çatı düğmesi katman katman soyar: önce çatı kabuğu dıştan içe (trapez → çıta → membran → OSB → yalıtım →
+// mertekler → alçı), sonra çatı katı yukarıdan aşağı, son yapılandan ilk yapılana (tefriş → parke → … → döşeme).
+// Her tıklama bir katmanı gizler; "Geri koy" bir öncekine döner. Parçalar bütünüyle gizlenir, kesilmez.
+let kademe = 0, katmanlar = [];
+const DIS_ICE = ['oluk', 'trapez', 'cita', 'cati_membran', 'cati_osb', 'tasyunu', 'cati', 'alci'];
+function katman_kur() {
+  const var_ = new Set();
+  gruplar.forEach((g, e) => g.children.forEach((o) => { if (o.userData.cati) var_.add(o.userData.cati + ':' + e); }));
+  const sira = (e) => { const i = DIS_ICE.indexOf(V.etiketler[e].k); return i < 0 ? DIS_ICE.indexOf('cati') + 0.5 : i; };   // saçak tahtaları, kancalar: merteklerle birlikte
+  const ust = [...var_].filter((a) => a[0] === '2').map((a) => +a.slice(2)).sort((a, b) => sira(a) - sira(b) || b - a);
+  const kat = [...var_].filter((a) => a[0] === '1').map((a) => +a.slice(2)).sort((a, b) => b - a);
+  katmanlar = ust.map((e) => [2, e]).concat(kat.map((e) => [1, e]));
+  kademe = Math.min(kademe, katmanlar.length);
+}
 let tef_kalkik = false;   // tefriş (mobilya, perde) gizli mi
 let olcum = false;      // uzunluk ölçme kipi
 function kesit_uygula() {
-  const esik = cati_kalkik === 1 ? 2 : (cati_kalkik === 2 ? 1 : 99);
-  for (const g of gruplar) g.children.forEach((o) => { o.visible = (!o.userData.cati || o.userData.cati < esik) && !(tef_kalkik && o.userData.tef); });
+  ciz_iste();
+  const gizli = new Set(katmanlar.slice(0, kademe).map(([u, e]) => u + ':' + e));
+  gruplar.forEach((g, e) => g.children.forEach((o) => { o.visible = !(o.userData.cati && gizli.has(o.userData.cati + ':' + e)) && !(tef_kalkik && o.userData.tef); }));
+  katman_yaz();
   $('tef').textContent = tef_kalkik ? METIN[dil].tef_goster : METIN[dil].tef_kaldir;
   $('tef').classList.toggle('acik', tef_kalkik);
-  $('cati').textContent = [METIN[dil].cati_kaldir, METIN[dil].kat_kaldir, METIN[dil].cati_goster][cati_kalkik];
-  $('cati').classList.toggle('acik', cati_kalkik > 0);
 }
 function gorunur(j, i) {
   const e = V.etiketler[j];
   return j <= i && (e.a === null || i >= e.a) && (e.z === null || i <= e.z);
 }
 function uygula() {
+  ciz_iste();
   V.etiketler.forEach((e, j) => { gruplar[j].visible = $('k' + j).checked; });
 }
 function asamaya(i) {
@@ -285,7 +304,7 @@ function metinleri_yaz() {
   $('ipucu').textContent = m.ipucu; $('dil-tr').classList.toggle('secili', dil === 'tr'); $('dil-en').classList.toggle('secili', dil === 'en'); $('alt-bilgi').innerHTML = m.alt;
   $('ana-link').href = m.ana; $('yukleniyor').textContent = m.yukle;
   $('kilit-yazi').textContent = m.kilit; $('kod-ac').textContent = m.ac;
-  $('cati').textContent = [m.cati_kaldir, m.kat_kaldir, m.cati_goster][cati_kalkik];
+  katman_yaz();
   $('tef').textContent = tef_kalkik ? m.tef_goster : m.tef_kaldir;
   $('b-mm').textContent = m.b_mm; $('b-inc').textContent = m.b_inc;
   $('b-mm').classList.toggle('secili', birim === 'mm'); $('b-inc').classList.toggle('secili', birim === 'inc');
@@ -321,25 +340,48 @@ function kur(json, bin) {
   const ham = new Int16Array(bin);
   kutu.makeEmpty();
   V.etiketler.forEach(() => { const g = new THREE.Group(); gruplar.push(g); sahne.add(g); });
+  // Aynı aşama, çatı sınıfı, tefriş ve cam bilgisindeki kümeler tek ağda birleşir (renk köşe başına):
+  // çizim çağrısı sayısı düşer, model akıcı döner. Her kümenin ağdaki üçgen başlangıcı p.off'ta tutulur.
+  const birlesik = new Map();
   for (const p of V.parcalar) {
-    const konum = new Float32Array(p.n);
-    for (let i = 0; i < p.n; i++) konum[i] = ham[p.o + i];
+    const a = [p.e, p.u || 0, p.t || 0, p.c ? 1 : 0].join(':');
+    if (!birlesik.has(a)) birlesik.set(a, []);
+    birlesik.get(a).push(p);
+  }
+  const renk = new THREE.Color();
+  for (const ps of birlesik.values()) {
+    const top = ps.reduce((t, p) => t + p.n, 0);
+    const konum = new Float32Array(top), rk = new Float32Array(top);
+    let k = 0;
+    for (const p of ps) {
+      p.off = k / 9;
+      renk.set(p.r);   // renk yönetimi açık: doğrusal renge kendisi çevirir
+      for (let i = 0; i < p.n; i += 3) {
+        konum[k] = ham[p.o + i]; konum[k + 1] = ham[p.o + i + 1]; konum[k + 2] = ham[p.o + i + 2];
+        rk[k] = renk.r; rk[k + 1] = renk.g; rk[k + 2] = renk.b;
+        k += 3;
+      }
+    }
+    const p0 = ps[0];
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(konum, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(rk, 3));
     geo.computeVertexNormals();
-    const mat = new THREE.MeshLambertMaterial({color: new THREE.Color(p.r), side: THREE.DoubleSide,
-      transparent: !!p.c, opacity: p.c ? 0.45 : 1, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1});
+    const mat = new THREE.MeshLambertMaterial({vertexColors: true, side: THREE.DoubleSide,
+      transparent: !!p0.c, opacity: p0.c ? 0.45 : 1, depthWrite: !p0.c, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1});
     const mesh = new THREE.Mesh(geo, mat);
-    mesh.userData.cati = p.u || 0; mesh.userData.tef = p.t || 0;
-    mesh.userData.p = p; p.mesh = mesh;
-    gruplar[p.e].add(mesh);
-    if (V.etiketler[p.e].k !== 'arazi') {
+    mesh.userData.cati = p0.u || 0; mesh.userData.tef = p0.t || 0;
+    mesh.userData.ps = ps;
+    ps.forEach((p) => { p.mesh = mesh; });
+    gruplar[p0.e].add(mesh);
+    if (V.etiketler[p0.e].k !== 'arazi') {
       const kenar = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), new THREE.LineBasicMaterial({color: 0x2b2f35, transparent: true, opacity: 0.35}));
-      kenar.userData.cati = p.u || 0; kenar.userData.tef = p.t || 0;
-      gruplar[p.e].add(kenar);
+      kenar.userData.cati = p0.u || 0; kenar.userData.tef = p0.t || 0; kenar.userData.kenar = 1;
+      gruplar[p0.e].add(kenar);
       geo.computeBoundingBox(); kutu.union(geo.boundingBox);
     }
   }
+  katman_kur();
   kesit_uygula();
 }
 const merkez = new THREE.Vector3();
@@ -364,7 +406,21 @@ function yerlestir(yonu_koru) {
   kontrol.update();
 }
 $('kaydir').addEventListener('input', (e) => asamaya(+e.target.value));
-$('cati').onclick = () => { cati_kalkik = (cati_kalkik + 1) % 3; kesit_uygula(); };
+function katman_yaz() {
+  const m = METIN[dil], son = katmanlar.length && kademe >= katmanlar.length;
+  $('cati').textContent = son ? m.cati_goster : m.katman_al;
+  $('cati').classList.toggle('acik', kademe > 0);
+  $('geri-koy').textContent = m.geri_koy; $('geri-koy').disabled = kademe === 0;
+  const ad = (j) => { const [u, e] = katmanlar[j]; return V.etiketler[e][dil].replace(/^\d\d · /, '').replace(/^M-[\d.]+ · [\d.\- ,]+ /, '') + (u === 1 ? m.kat_ek : ''); };
+  $('katman-ad').textContent = kademe === 0 ? m.katman_ipucu : m.kaldirildi + ad(kademe - 1) + (kademe < katmanlar.length ? ' · ' + m.siradaki + ad(kademe) : '');
+}
+const gor_k = (j) => gruplar[katmanlar[j][1]] && gruplar[katmanlar[j][1]].visible;
+$('cati').onclick = () => {
+  if (kademe >= katmanlar.length) kademe = 0;
+  else { do { kademe += 1; } while (kademe < katmanlar.length && !gor_k(kademe - 1)); }   // görünmeyen aşamaları atla
+  kart_kapat(); kesit_uygula();
+};
+$('geri-koy').onclick = () => { if (kademe > 0) { do { kademe -= 1; } while (kademe > 0 && !gor_k(kademe - 1)); kart_kapat(); kesit_uygula(); } };
 $('tef').onclick = () => { tef_kalkik = !tef_kalkik; kart_kapat(); kesit_uygula(); };
 
 // ---- Uzunluk ölçme: iki noktaya tıkla; en yakın köşeye yapışır; mm ve inç birlikte
@@ -488,6 +544,7 @@ const vurgu = new THREE.Group(); vurgu.renderOrder = 998; sahne.add(vurgu);
 let secim = null;
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 function kart_kapat() {
+  ciz_iste();
   secim = null;
   const k = document.getElementById('kart'); if (k) k.style.display = 'none';
   vurgu.children.slice().forEach((o) => { o.geometry.dispose(); o.material.dispose(); vurgu.remove(o); });
@@ -497,18 +554,21 @@ function parca_sec(e) {
   const fare = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
   isin.setFromCamera(fare, kamera);
   const hedefler = [];
-  gruplar.forEach((g) => { if (g.visible) g.children.forEach((o) => { if (o.isMesh && o.visible && o.userData.p) hedefler.push(o); }); });
-  const vurus = isin.intersectObjects(hedefler, false).filter((v) => !v.object.userData.p.sx);
-  if (!vurus.length || !V.sablon) { kart_kapat(); return; }
-  const h = vurus[0], p = h.object.userData.p;
-  const tri = h.faceIndex;
+  gruplar.forEach((g) => { if (g.visible) g.children.forEach((o) => { if (o.isMesh && o.visible && o.userData.ps) hedefler.push(o); }); });
+  // vuruşun ait olduğu küme (birleşik ağda üçgen başlangıcına göre); oluk şeritleri (sx) atlanır
+  const kume = (v) => { const ps = v.object.userData.ps; let a = 0, b = ps.length - 1;
+    while (a < b) { const m = (a + b + 1) >> 1; if (ps[m].off <= v.faceIndex) a = m; else b = m - 1; } return ps[a]; };
+  const h = isin.intersectObjects(hedefler, false).find((v) => !kume(v).sx);
+  if (!h || !V.sablon) { kart_kapat(); return; }
+  const p = kume(h);
+  const tri = h.faceIndex - p.off;
   let lo = 0, hi = p.ts.length - 1;
   while (lo < hi) { const m = (lo + hi + 1) >> 1; if (p.ts[m] <= tri) lo = m; else hi = m - 1; }
   // aynı nesnenin bütün katıları (kanepe, yatak, duşakabin…) birlikte seçilir
   const dilimler = [];
   const ni = p.ni ? p.ni[lo] : null;
-  const aralik = (q, i) => [q.ts[i], i + 1 < q.ts.length ? q.ts[i + 1] : q.n / 9];
-  if (ni === null) dilimler.push([h.object, ...aralik(p, lo)]);
+  const aralik = (q, i) => [q.off + q.ts[i], q.off + (i + 1 < q.ts.length ? q.ts[i + 1] : q.n / 9)];
+  if (ni === null) dilimler.push([p.mesh, ...aralik(p, lo)]);
   else V.parcalar.forEach((q) => {
     if (!q.mesh || !q.mesh.visible || !q.mesh.parent.visible || !q.ni) return;
     for (let i = 0; i < q.ni.length; i++) if (q.ni[i] === ni) dilimler.push([q.mesh, ...aralik(q, i)]);
@@ -518,6 +578,7 @@ function parca_sec(e) {
   kart_yaz();
 }
 function vurgu_ciz(dilimler) {
+  ciz_iste();
   vurgu.children.slice().forEach((o) => { o.geometry.dispose(); o.material.dispose(); vurgu.remove(o); });
   let top = 0;
   dilimler.forEach(([o, t0, t1]) => { top += (t1 - t0) * 9; });
@@ -545,14 +606,14 @@ function kart_yaz() {
   const tef = V.etiketler[p.e].k === 'tefris' || V.etiketler[p.e].k === 'arazi';
   let h = `<button class="kapat" id="kart-kapat" aria-label="${m.k_kapat}">×</button><h3>${esc(sab.b)}</h3><span class="kart-asama">${esc(et)}</span>`;
   if (!tef) {
-    const rows = satir.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
+    const rows = (sab.r || []).concat(satir).map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
     const olc = d[2] > 1 ? `${uz(d[0])} × ${uz(d[1])} × ${uz(d[2])}` : `${uz(d[0])} × ${uz(d[1])}`;
-    h += `<table>${rows}<tr><td>${m.k_olcu}</td><td>${olc}</td></tr></table>`;
+    h += `<table>${rows}${sab.r ? '' : `<tr><td>${m.k_olcu}</td><td>${olc}</td></tr>`}</table>`;   // özet satırı olan ürünlerde (pencere, kapı) ölçü özetten okunur
     if (sab.m) h += `<h4>${m.k_mal}</h4><p class="kart-mal">${esc(sab.m)}</p>`;
     if (sab.k && sab.k.length) h += `<h4>${m.k_kes}</h4><ul>${sab.k.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
     if (sab.g && sab.g.length) h += `<h4>${m.k_bag}</h4><ul>${sab.g.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
     if (sab.n && sab.n.length) h += `<h4>${m.k_not}</h4><ul>${sab.n.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
-    if (!V.acik) h += `<div class="kart-not">${m.k_kilit}</div>`;
+    if (!V.acik && !sab.r) h += `<div class="kart-not">${m.k_kilit}</div>`;
   }
   const kd = document.getElementById('kart');
   kd.innerHTML = h; kd.style.display = 'block';
@@ -581,7 +642,7 @@ addEventListener('resize', () => { cizici.setSize(innerWidth, innerHeight); yerl
 const b64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
 const norm = (k) => (k || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 async function coz(kod) {
-  const [kilit, enc] = await Promise.all([fetch('kilit' + ek() + '.json?v=d7c189420b').then((r) => r.json()), fetch('model-tam' + ek() + '.enc?v=d7c189420b').then((r) => r.arrayBuffer())]);
+  const [kilit, enc] = await Promise.all([fetch('kilit' + ek() + '.json?v=607d1ba67a').then((r) => r.json()), fetch('model-tam' + ek() + '.enc?v=607d1ba67a').then((r) => r.arrayBuffer())]);
   const ham = await crypto.subtle.importKey('raw', new TextEncoder().encode(norm(kod)), 'PBKDF2', false, ['deriveKey']);
   for (const a of kilit.anahtarlar) {
     try {
@@ -624,7 +685,7 @@ $('kod-form').addEventListener('submit', async (ev) => {
 // açılış: herkese açık bitmiş ev; kayıtlı kod varsa doğrudan bütün aşamalar
 let acik_kod = null;
 async function dis_ac() {
-  const [dj, db] = await Promise.all([fetch('model-dis' + ek() + '.json?v=d7c189420b').then((r) => r.json()), fetch('model-dis' + ek() + '.bin?v=d7c189420b').then((r) => r.arrayBuffer())]);
+  const [dj, db] = await Promise.all([fetch('model-dis' + ek() + '.json?v=607d1ba67a').then((r) => r.json()), fetch('model-dis' + ek() + '.bin?v=607d1ba67a').then((r) => r.arrayBuffer())]);
   kur(dj, db);
   gruplar.forEach((g) => { g.visible = true; });
 }
@@ -668,7 +729,16 @@ if (kayitli) {
   if (sonuc) { acik_kod = kayitli; tam_ac(...sonuc); }
 }
 
-cizici.setAnimationLoop(() => { kontrol.update(); cizici.render(sahne, kamera); if (olc_p.length) olc_ciz(); if (son_hover && olcum) isaret_goster(son_hover); });
+// Yalnız bir şey değişince çizilir (kamera, görünürlük, seçim, ölçü); boşta GPU dinlenir.
+kontrol.addEventListener('change', ciz_iste);
+['pointerdown', 'pointerup', 'wheel', 'keydown', 'click', 'resize', 'change'].forEach((t) => window.addEventListener(t, ciz_iste, {passive: true}));
+window.addEventListener('pointermove', (e) => { if (olcum || e.buttons) ciz_iste(); }, {passive: true});
+cizici.setAnimationLoop(() => {
+  const oynadi = kontrol.update();
+  if (!kirli && !oynadi) return;
+  kirli = false;
+  cizici.render(sahne, kamera); if (olc_p.length) olc_ciz(); if (son_hover && olcum) isaret_goster(son_hover);
+});
 </script>
 </body>
 </html>
