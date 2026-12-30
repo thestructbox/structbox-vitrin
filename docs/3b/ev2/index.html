@@ -236,7 +236,7 @@ const sahne = new THREE.Scene();
 sahne.background = new THREE.Color(0xE9EEF2);
 const kamera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 30, 400000);
 kamera.up.set(0, 0, 1);
-const kontrol = new OrbitControls(kamera, cizici.domElement); window.__k = {kamera, kontrol, THREE};
+const kontrol = new OrbitControls(kamera, cizici.domElement);
 kontrol.enableDamping = true;
 kontrol.zoomSpeed = 3;          // tekerlek ve orta tuş: her adımda yaklaşık %14
 kontrol.zoomToCursor = true;    // farenin gösterdiği yere yaklaş
