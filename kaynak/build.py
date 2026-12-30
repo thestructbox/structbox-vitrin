@@ -225,7 +225,7 @@ if(location.hash)sec(location.hash.slice(1));}})();
 </script>'''
     yaz(t['cat'], sayfa(L, t['cat'], f"{t['cat_t']} · Structbox", t['meta_desc'], g, {x: T[x]['cat'] for x in DILLER}))
 
-MODEL3B = {'house': '/3b/ev1/'}   # tarayıcıda açılan 3B montaj modeli (kaynak/3b/)
+MODEL3B = {'house': '/3b/ev1/', 'house2': '/3b/ev2/'}   # tarayıcıda açılan 3B montaj modeli (kaynak/3b/)
 def model3b(k, L):
     if k not in MODEL3B: return ''
     t = T[L]

@@ -193,5 +193,196 @@
     "Check boxes, site checklist and maintenance guide"
    ]
   }
+ },
+ "house2": {
+  "tr": {
+   "title": "Verandalı Ahşap Ev 3+1",
+   "summary": "Zemin katı ve kullanılabilir çatı katı olan, verandalı, 3 yatak odalı ahşap karkas ev; beton dökümünden anahtar teslime kadar. Temel, duvarlar, döşeme, diz duvarları, kapandırmalı çatı, pencere ve kapılar, elektrik ve su tesisatı, yalıtım, alçı levha, şap, seramik, laminat parke, mutfak, iki banyo ve katlanır çatı merdiveni adım adım anlatılır. Her adımda çizim, numaralı talimat ve kontrol kutusu var; hiç ev yapmamış biri de takip edebilir.",
+   "specs": [
+    [
+     "Dış ölçü",
+     "12,50 × 10,00 m"
+    ],
+    [
+     "Alan",
+     "106,5 m² kapalı zemin kat + 18,5 m² veranda · çatı katı 96 m² (tavan ≥ 1,50 m)"
+    ],
+    [
+     "Odalar",
+     "3 yatak odası, salon + yemek, mutfak, 2 banyo, çatı katı yaşam alanı"
+    ],
+    [
+     "Temel",
+     "Kirişli radye"
+    ],
+    [
+     "Duvar",
+     "100 × 145 C24 karkas, 625 mm aralık"
+    ],
+    [
+     "Çatı",
+     "30° beşik, kapandırma, antrasit trapez sac"
+    ],
+    [
+     "Paftalar",
+     "94 A3 montaj paftası · DXF + PDF"
+    ]
+   ],
+   "features": [
+    "Beton planı, temel kesitleri ve donatı listesi",
+    "Her duvarın ölçülü iskelet ve OSB çizimi",
+    "Döşeme kirişleri, merdiven boşluğu, diz duvarları ve çatı katı döşemesi",
+    "Mertek şablonu, kapandırma, alın duvarları ve çatı kaplaması",
+    "Elektrik planı, devre listesi, su ve gider planı",
+    "Yalıtım, alçı levha, şap, banyo su yalıtımı ve seramik yerleşimi",
+    "Laminat parke, iç kapılar, mutfak, vitrifiye ve katlanır çatı merdiveni",
+    "Malzeme, kesim ve kontrol listeleri; iş sırası en başta"
+   ],
+   "icerik": [
+    "94 A3 montaj paftası, DXF (AutoCAD ve benzeri programlar) ve PDF",
+    "Kapak, pafta listesi, iş sırası ve süreler",
+    "Mimari planlar, kesitler, cepheler ve detaylar",
+    "Malzeme, alet, bağlantı ve kesim listeleri",
+    "Her bölümde çizim ile adım adım uygulama yan yana",
+    "Her aşamada etiketli 3B görünüş",
+    "Satın alana 3B montaj modelinin bütün aşamalarını açan kod"
+   ],
+   "skill": "İleri",
+   "hours": "6–8 ay (ekip ile)",
+   "parts": 839,
+   "steps": 36,
+   "magaza_alt": {
+    "shopier": "Türkiye · Türkçe DXF + PDF paftalar, mm",
+    "etsy": "Dünya geneli · İngilizce DXF + PDF, inç ve mm"
+   },
+   "buy_note": "Dijital ürün: A3 montaj paftaları (DXF + PDF). Ahşap ya da malzeme gönderilmez.",
+   "icerik_t": "Pakette"
+  },
+  "en": {
+   "title": "Timber House with Porch, 3 Bedrooms",
+   "summary": "A 3-bedroom timber frame house with a covered porch and a usable attic, from the concrete pour to move-in. Foundation, walls, floor framing, knee walls, roof with a dormer, windows and doors, wiring and plumbing, insulation, drywall, floor topping, tile, laminate flooring, kitchen, two bathrooms and a folding attic ladder are all explained step by step. Each step has a drawing, numbered instructions and a check box, so someone who has never built a house can follow it.",
+   "specs": [
+    [
+     "Footprint",
+     "40'-0\" × 32'-0\""
+    ],
+    [
+     "Area",
+     "1,091 sq ft enclosed main floor + porch · attic 982 sq ft (ceiling ≥ 5 ft)"
+    ],
+    [
+     "Rooms",
+     "3 bedrooms, living + dining, kitchen, 2 baths, attic living area"
+    ],
+    [
+     "Foundation",
+     "Slab with thickened edges"
+    ],
+    [
+     "Walls",
+     "2x6 framing at 24 in. on center"
+    ],
+    [
+     "Roof",
+     "30° gable with dormer, dark metal roofing"
+    ],
+    [
+     "Sheets",
+     "94 A3 assembly sheets · DXF + PDF"
+    ]
+   ],
+   "features": [
+    "Foundation plan, sections and rebar schedule",
+    "Dimensioned framing and sheathing drawing for every wall",
+    "Floor joists, attic opening, knee walls and attic subfloor",
+    "Rafter template, dormer, gable walls and roofing",
+    "Electrical plan, circuit list, water and drain plan",
+    "Insulation, drywall, topping, shower waterproofing and tile layout",
+    "Laminate flooring, interior doors, kitchen, fixtures and folding attic ladder",
+    "Material, cut and check lists; work sequence up front"
+   ],
+   "skill": "Advanced",
+   "hours": "6–8 months (with a crew)",
+   "parts": 857,
+   "steps": 36,
+   "magaza_alt": {
+    "shopier": "Turkey · Turkish DXF + PDF, metric",
+    "etsy": "Worldwide · English DXF + PDF, inch and metric"
+   },
+   "buy_note": "Digital product: A3 assembly sheets (DXF + PDF). No wood or materials are shipped.",
+   "icerik_t": "In the package",
+   "icerik": [
+    "94 A3 assembly sheets as DXF (AutoCAD and similar) and PDF",
+    "Cover, sheet list, work sequence and durations",
+    "Architectural plans, sections, elevations and details",
+    "Material, tool, fastening and cut lists",
+    "Each section: drawings and step-by-step instructions side by side",
+    "Labelled 3D views at every stage",
+    "A code that unlocks every stage of the 3D assembly model"
+   ]
+  },
+  "enM": {
+   "title": "Timber House with Porch, 3 Bedrooms",
+   "summary": "A 3-bedroom timber frame house with a covered porch and a usable attic, from the concrete pour to move-in. Foundation, walls, floor framing, knee walls, roof with a dormer, windows and doors, wiring and plumbing, insulation, drywall, floor topping, tile, laminate flooring, kitchen, two bathrooms and a folding attic ladder are all explained step by step. Each step has a drawing, numbered instructions and a check box, so someone who has never built a house can follow it.",
+   "specs": [
+    [
+     "Footprint",
+     "12.50 × 10.00 m"
+    ],
+    [
+     "Area",
+     "106.5 m² enclosed main floor + 18.5 m² porch · attic 96 m² (ceiling ≥ 1.50 m)"
+    ],
+    [
+     "Rooms",
+     "3 bedrooms, living + dining, kitchen, 2 baths, attic living area"
+    ],
+    [
+     "Foundation",
+     "Raft slab with edge beams"
+    ],
+    [
+     "Walls",
+     "100 × 145 C24 at 625 mm"
+    ],
+    [
+     "Roof",
+     "30° gable with dormer, anthracite metal sheet"
+    ],
+    [
+     "Sheets",
+     "94 A3 assembly sheets · DXF + PDF"
+    ]
+   ],
+   "features": [
+    "Foundation plan, sections and rebar schedule",
+    "Dimensioned framing and sheathing drawing for every wall",
+    "Floor joists, attic opening, knee walls and attic subfloor",
+    "Rafter template, dormer, gable walls and roofing",
+    "Electrical plan, circuit list, water and drain plan",
+    "Insulation, drywall, topping, shower waterproofing and tile layout",
+    "Laminate flooring, interior doors, kitchen, fixtures and folding attic ladder",
+    "Material, cut and check lists; work sequence up front"
+   ],
+   "skill": "Advanced",
+   "hours": "6–8 months (with a crew)",
+   "parts": 839,
+   "steps": 36,
+   "magaza_alt": {
+    "shopier": "Turkey · Turkish DXF + PDF, metric",
+    "etsy": "Worldwide · English DXF + PDF, inch and metric"
+   },
+   "buy_note": "Digital product: A3 assembly sheets (DXF + PDF). No wood or materials are shipped.",
+   "icerik_t": "In the package",
+   "icerik": [
+    "94 A3 assembly sheets as DXF (AutoCAD and similar) and PDF",
+    "Cover, sheet list, work sequence and durations",
+    "Architectural plans, sections, elevations and details",
+    "Material, tool, fastening and cut lists",
+    "Each section: drawings and step-by-step instructions side by side",
+    "Labelled 3D views at every stage",
+    "A code that unlocks every stage of the 3D assembly model"
+   ]
+  }
  }
 }
