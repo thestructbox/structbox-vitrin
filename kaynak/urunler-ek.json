@@ -225,7 +225,7 @@
     ],
     [
      "Paftalar",
-     "94 A3 montaj paftası · DXF + PDF"
+     "96 A3 montaj paftası · DXF + PDF"
     ]
    ],
    "features": [
@@ -233,13 +233,13 @@
     "Her duvarın ölçülü iskelet ve OSB çizimi",
     "Döşeme kirişleri, merdiven boşluğu, diz duvarları ve çatı katı döşemesi",
     "Mertek şablonu, kapandırma, alın duvarları ve çatı kaplaması",
-    "Elektrik planı, devre listesi, su ve gider planı",
+    "Elektrik planı, devre devre kablo güzergâhı ve kablo metrajı, çatı katı elektrik planı, su ve gider planı",
     "Yalıtım, alçı levha, şap, banyo su yalıtımı ve seramik yerleşimi",
     "Laminat parke, iç kapılar, mutfak, vitrifiye ve katlanır çatı merdiveni",
     "Malzeme, kesim ve kontrol listeleri; iş sırası en başta"
    ],
    "icerik": [
-    "94 A3 montaj paftası, DXF (AutoCAD ve benzeri programlar) ve PDF",
+    "96 A3 montaj paftası, DXF (AutoCAD ve benzeri programlar) ve PDF",
     "Kapak, pafta listesi, iş sırası ve süreler",
     "Mimari planlar, kesitler, cepheler ve detaylar",
     "Malzeme, alet, bağlantı ve kesim listeleri",
@@ -288,7 +288,7 @@
     ],
     [
      "Sheets",
-     "94 A3 assembly sheets · DXF + PDF"
+     "96 A3 assembly sheets · DXF + PDF"
     ]
    ],
    "features": [
@@ -296,7 +296,7 @@
     "Dimensioned framing and sheathing drawing for every wall",
     "Floor joists, attic opening, knee walls and attic subfloor",
     "Rafter template, dormer, gable walls and roofing",
-    "Electrical plan, circuit list, water and drain plan",
+    "Electrical plan, cable route and cable quantity for every circuit, attic electrical plan, water and drain plan",
     "Insulation, drywall, topping, shower waterproofing and tile layout",
     "Laminate flooring, interior doors, kitchen, fixtures and folding attic ladder",
     "Material, cut and check lists; work sequence up front"
@@ -312,7 +312,7 @@
    "buy_note": "Digital product: A3 assembly sheets (DXF + PDF). No wood or materials are shipped.",
    "icerik_t": "In the package",
    "icerik": [
-    "94 A3 assembly sheets as DXF (AutoCAD and similar) and PDF",
+    "96 A3 assembly sheets as DXF (AutoCAD and similar) and PDF",
     "Cover, sheet list, work sequence and durations",
     "Architectural plans, sections, elevations and details",
     "Material, tool, fastening and cut lists",
@@ -351,7 +351,7 @@
     ],
     [
      "Sheets",
-     "94 A3 assembly sheets · DXF + PDF"
+     "96 A3 assembly sheets · DXF + PDF"
     ]
    ],
    "features": [
@@ -359,7 +359,7 @@
     "Dimensioned framing and sheathing drawing for every wall",
     "Floor joists, attic opening, knee walls and attic subfloor",
     "Rafter template, dormer, gable walls and roofing",
-    "Electrical plan, circuit list, water and drain plan",
+    "Electrical plan, cable route and cable quantity for every circuit, attic electrical plan, water and drain plan",
     "Insulation, drywall, topping, shower waterproofing and tile layout",
     "Laminate flooring, interior doors, kitchen, fixtures and folding attic ladder",
     "Material, cut and check lists; work sequence up front"
@@ -375,7 +375,7 @@
    "buy_note": "Digital product: A3 assembly sheets (DXF + PDF). No wood or materials are shipped.",
    "icerik_t": "In the package",
    "icerik": [
-    "94 A3 assembly sheets as DXF (AutoCAD and similar) and PDF",
+    "96 A3 assembly sheets as DXF (AutoCAD and similar) and PDF",
     "Cover, sheet list, work sequence and durations",
     "Architectural plans, sections, elevations and details",
     "Material, tool, fastening and cut lists",
