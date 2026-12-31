@@ -1,0 +1,13 @@
+{
+ "baslik_tr": "Tek Katlı Ahşap Ev · 3B montaj modeli",
+ "baslik_en": "One-Storey Timber House · 3D assembly model",
+ "aciklama_meta": "Tek Katlı Ahşap Ev planının 3B montaj modeli: temelden anahtar teslime her aşamayı montaj paftalarındaki sırayla aç, kapat, döndür.",
+ "not_mm_tr": "Metrik ev: 11,25 × 7,50 m · Türkiye ve Avrupa paftaları",
+ "not_inc_tr": "İnç evi: 36 × 24 ft · ABD paftaları",
+ "not_mm_en": "Metric house: 11.25 × 7.50 m · Europe and Türkiye sheets",
+ "not_inc_en": "Imperial house: 36 × 24 ft · US sheets",
+ "cati": [
+  99,
+  1
+ ]
+}

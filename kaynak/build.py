@@ -331,6 +331,19 @@ for f in os.listdir(os.path.join(DIST, 'img', 'urun')):
     if f[:-5] not in SATILAN: os.remove(os.path.join(DIST, 'img', 'urun', f))   # satılmayan ürün görselleri siteye konmaz
 shutil.copytree(os.path.join(KOK, 'fonts'), os.path.join(DIST, 'fonts'))
 shutil.copytree(os.path.join(KOK, '3b'), os.path.join(DIST, '3b'))   # 3B montaj modelleri (tek başına sayfa + veri)
+# Bütün evler tek görüntüleyiciyi kullanır (3b/ortak/izleyici.html); her evin klasöründe yalnız ev.json (başlık, ölçü notları, çatı adımları) ve model verisi durur.
+import json as _json
+_sablon = open(os.path.join(KOK, '3b', 'ortak', 'izleyici.html'), encoding='utf-8').read()
+shutil.rmtree(os.path.join(DIST, '3b', 'ortak'))
+for _d in os.listdir(os.path.join(DIST, '3b')):
+    _ej = os.path.join(DIST, '3b', _d, 'ev.json')
+    _ev = _json.load(open(_ej, encoding='utf-8'))
+    _m = _sablon.replace('{{ev_json}}', _json.dumps(_ev, ensure_ascii=False))
+    for _k in ('baslik_tr', 'aciklama_meta'):
+        _m = _m.replace('{{%s}}' % _k, e(_ev[_k]))
+    assert '{{' not in _m, _d
+    open(os.path.join(DIST, '3b', _d, 'index.html'), 'w', encoding='utf-8').write(_m)
+    os.remove(_ej)
 # önbellek: veri değişince adres de değişsin (GitHub Pages dosyaları 10 dk önbellekte tutar)
 import hashlib
 for _d in os.listdir(os.path.join(DIST, '3b')):

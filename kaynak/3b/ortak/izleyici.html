@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Tek Katlı Ahşap Ev · 3B montaj modeli · Structbox</title>
-<meta name="description" content="Tek Katlı Ahşap Ev planının 3B montaj modeli: temelden anahtar teslime her aşamayı montaj paftalarındaki sırayla aç, kapat, döndür.">
+<title>{{baslik_tr}} · Structbox</title>
+<meta name="description" content="{{aciklama_meta}}">
 <link rel="icon" href="/img/ikon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(/fonts/poppins-regular.woff2) format("woff2")}
@@ -111,7 +111,7 @@ h1{font-size:1.05rem;margin:2px 16px 2px;line-height:1.3}
 <div id="yukleniyor">Model yükleniyor…</div>
 <aside class="panel" id="panel">
  <div class="ust"><a href="/" id="ana-link"><img src="/img/logo.svg" alt="Structbox"></a><span class="bosluk"></span><button class="dil ac" id="ac">☰</button><span class="dil-sec" role="group" aria-label="Dil / Language"><button id="dil-tr" lang="tr">TR</button><button id="dil-en" lang="en">EN</button></span></div>
- <h1 id="baslik">Tek Katlı Ahşap Ev · 3B montaj modeli</h1>
+ <h1 id="baslik">{{baslik_tr}}</h1>
  <p class="alt" id="aciklama">Aşamalar montaj paftalarındaki sırayla numaralı. Kaydırıcıyla evi adım adım kur ya da her aşamayı kutucuğundan aç, kapat.</p>
  <div class="birim-kutu"><div class="birim-sec" role="group"><button id="b-mm" type="button">Metrik (mm)</button><button id="b-inc" type="button">İnç (in)</button></div><p class="birim-not" id="birim-not"></p></div>
  <div class="cati-kutu"><button id="cati" type="button">Çatıyı kaldır</button><button id="olc" type="button" class="acik">Uzunluk ölç</button></div>
@@ -145,10 +145,11 @@ setTimeout(function () {
   y.style.alignItems = innerWidth > 760 ? 'center' : 'flex-start';
   y.innerHTML = '<div style="margin-left:' + sol + 'px;max-width:calc(100vw - ' + (sol + 20) + 'px);text-align:center;padding:20px"><p>' +
     (en ? '3D view could not start in this browser (WebGL or network).' : '3B görünüm bu tarayıcıda açılamadı (WebGL ya da bağlantı).') +
-    '</p><img src="/3b/ev1/onizleme.webp" alt="" style="max-width:100%;max-height:80vh"></div>';
+    '</p><img src="onizleme.webp" alt="" style="max-width:100%;max-height:80vh"></div>';
 }, 15000);
 </script>
 <script type="module">
+const EV = {{ev_json}};   // eve özel ayarlar: kaynak/3b/<ev>/ev.json (build.py yerleştirir)
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
@@ -194,15 +195,15 @@ function dokulu(mat, d) {
 }
 
 const METIN = {
-  tr: {baslik: 'Tek Katlı Ahşap Ev · 3B montaj modeli', aciklama: 'Aşamalar montaj paftalarındaki sırayla numaralı. Kaydırıcıyla evi adım adım kur ya da her aşamayı kutucuğundan aç, kapat.',
-       asama: 'Montaj aşaması', bitmis: 'Bitmiş ev', hepsi: 'Hepsini aç', cati_kaldir: 'Çatıyı kaldır', cati_goster: 'Çatıyı göster', tef_kaldir: 'Tefrişi kaldır', tef_goster: 'Tefrişi göster', el_gizle: 'Elektrik tesisatını gizle', el_goster: 'Elektrik tesisatını göster', b_mm: 'Metrik (mm)', b_inc: 'İnç (in)', not_mm: 'Metrik ev: 11,25 × 7,50 m · Türkiye ve Avrupa paftaları', not_inc: 'İnç evi: 36 × 24 ft · ABD paftaları', olc: 'Uzunluk ölç', olc_kapat: 'Ölçmeyi kapat', olc_ipucu: 'İki noktaya tıkla · yeşil kare: köşe yakalandı · Esc: temizle', ipucu: 'Tıkla: özellikler ve Gizle düğmesi · Çift tık: gizle · Sağ tık: gizle / tümünü göster · Sol sürükle: döndür · Sağ sürükle: kaydır · Tekerlek: yakınlaştır', tumunu_goster: 'Tümünü göster', gizle_ipucu: 'Parçayı gizlemek için üstüne çift tıkla ya da tıklayıp kartta Gizle düğmesine bas.', bu_gizle: 'Bu parçayı gizle', k_gizle: 'Gizle', k_mal: 'Malzeme', k_kes: 'Kesim', k_bag: 'Bağlantı ve vidalar', k_not: 'Not', k_olcu: 'Ölçülen boyut', k_kapat: 'Kapat', k_gorsel: 'Sürükle: yukarı-aşağı / sağa-sola çevir · Tekerlek veya + −: yakınlaştır · ⤢: büyüt', k_buyut: 'Büyüt', k_yakin: 'Yakınlaştır', k_uzak: 'Uzaklaştır',
+  tr: {baslik: EV.baslik_tr, aciklama: 'Aşamalar montaj paftalarındaki sırayla numaralı. Kaydırıcıyla evi adım adım kur ya da her aşamayı kutucuğundan aç, kapat.',
+       asama: 'Montaj aşaması', bitmis: 'Bitmiş ev', hepsi: 'Hepsini aç', cati_kaldir: 'Çatıyı kaldır', kat_kaldir: 'Çatı katını kaldır', cati_goster: 'Çatıyı göster', tef_kaldir: 'Tefrişi kaldır', tef_goster: 'Tefrişi göster', el_gizle: 'Elektrik tesisatını gizle', el_goster: 'Elektrik tesisatını göster', b_mm: 'Metrik (mm)', b_inc: 'İnç (in)', not_mm: EV.not_mm_tr, not_inc: EV.not_inc_tr, olc: 'Uzunluk ölç', olc_kapat: 'Ölçmeyi kapat', olc_ipucu: 'İki noktaya tıkla · yeşil kare: köşe yakalandı · Esc: temizle', ipucu: 'Tıkla: özellikler ve Gizle düğmesi · Çift tık: gizle · Sağ tık: gizle / tümünü göster · Sol sürükle: döndür · Sağ sürükle: kaydır · Tekerlek: yakınlaştır', tumunu_goster: 'Tümünü göster', gizle_ipucu: 'Parçayı gizlemek için üstüne çift tıkla ya da tıklayıp kartta Gizle düğmesine bas.', bu_gizle: 'Bu parçayı gizle', k_gizle: 'Gizle', k_mal: 'Malzeme', k_kes: 'Kesim', k_bag: 'Bağlantı ve vidalar', k_not: 'Not', k_olcu: 'Ölçülen boyut', k_kapat: 'Kapat', k_gorsel: 'Sürükle: yukarı-aşağı / sağa-sola çevir · Tekerlek veya + −: yakınlaştır · ⤢: büyüt', k_buyut: 'Büyüt', k_yakin: 'Yakınlaştır', k_uzak: 'Uzaklaştır',
        yukle: 'Model yükleniyor…', ana: '/', urun: '/', dil: 'EN',
        kilit: 'Burada bitmiş evi döndürerek inceleyebilirsin. Temelden anahtar teslime bütün montaj aşamalarını adım adım görmek için planı satın aldıktan sonra sana verilen kodu gir.',
        ac: 'Aşamaları aç', al1: "Shopier'den al", al2: "Etsy'den al",
        yanlis: 'Kod doğru değil. Büyük-küçük harf ve tire fark etmez; harfleri kontrol et.', bekle: 'Açılıyor…', kilitli_aciklama: 'Bitmiş evi fareyle döndür, yakınlaştır.',
        alt: 'Plan, ölçüler ve adım adım anlatım PDF montaj paftalarında. <a href="/">structbox.com.tr</a>'},
-  en: {baslik: 'One-Storey Timber House · 3D assembly model', aciklama: 'Stages are numbered in the order of the assembly sheets. Build the house step by step with the slider, or switch each stage on and off with its checkbox.',
-       asama: 'Assembly stage', bitmis: 'Finished house', hepsi: 'Show all', cati_kaldir: 'Remove roof', cati_goster: 'Show roof', tef_kaldir: 'Hide furniture', tef_goster: 'Show furniture', el_gizle: 'Hide wiring', el_goster: 'Show wiring', b_mm: 'Metric (mm)', b_inc: 'Imperial (in)', not_mm: 'Metric house: 11.25 × 7.50 m · Europe and Türkiye sheets', not_inc: 'Imperial house: 36 × 24 ft · US sheets', olc: 'Measure', olc_kapat: 'Stop measuring', olc_ipucu: 'Click two points · green square: corner snapped · Esc: clear', ipucu: 'Click: details and Hide button · Double-click: hide · Right-click: hide / show all · Left drag: rotate · Right drag: pan · Wheel: zoom', tumunu_goster: 'Show all', gizle_ipucu: 'To hide a part, double-click it, or click it and press Hide on its card.', bu_gizle: 'Hide this part', k_gizle: 'Hide', k_mal: 'Material', k_kes: 'Cutting', k_bag: 'Fixing and fasteners', k_not: 'Note', k_olcu: 'Measured size', k_kapat: 'Close', k_gorsel: 'Drag: tilt up-down / turn · Wheel or + −: zoom · ⤢: enlarge', k_buyut: 'Enlarge', k_yakin: 'Zoom in', k_uzak: 'Zoom out',
+  en: {baslik: EV.baslik_en, aciklama: 'Stages are numbered in the order of the assembly sheets. Build the house step by step with the slider, or switch each stage on and off with its checkbox.',
+       asama: 'Assembly stage', bitmis: 'Finished house', hepsi: 'Show all', cati_kaldir: 'Remove roof', kat_kaldir: 'Remove attic', cati_goster: 'Show roof', tef_kaldir: 'Hide furniture', tef_goster: 'Show furniture', el_gizle: 'Hide wiring', el_goster: 'Show wiring', b_mm: 'Metric (mm)', b_inc: 'Imperial (in)', not_mm: EV.not_mm_en, not_inc: EV.not_inc_en, olc: 'Measure', olc_kapat: 'Stop measuring', olc_ipucu: 'Click two points · green square: corner snapped · Esc: clear', ipucu: 'Click: details and Hide button · Double-click: hide · Right-click: hide / show all · Left drag: rotate · Right drag: pan · Wheel: zoom', tumunu_goster: 'Show all', gizle_ipucu: 'To hide a part, double-click it, or click it and press Hide on its card.', bu_gizle: 'Hide this part', k_gizle: 'Hide', k_mal: 'Material', k_kes: 'Cutting', k_bag: 'Fixing and fasteners', k_not: 'Note', k_olcu: 'Measured size', k_kapat: 'Close', k_gorsel: 'Drag: tilt up-down / turn · Wheel or + −: zoom · ⤢: enlarge', k_buyut: 'Enlarge', k_yakin: 'Zoom in', k_uzak: 'Zoom out',
        yukle: 'Loading model…', ana: '/en/', urun: '/en/', dil: 'TR',
        kilit: 'Here you can rotate and explore the finished house. To see every assembly stage from foundation to handover, enter the code you received after buying the plan.',
        ac: 'Unlock stages', al1: 'Buy on Etsy', al2: 'Buy on Shopier',
@@ -233,7 +234,7 @@ try {
   $('aciklama').textContent = '';
   $('yukleniyor').innerHTML = `<div style="margin-left:${innerWidth > 760 ? 390 : 0}px;max-width:calc(100vw - ${innerWidth > 760 ? 410 : 20}px);text-align:center;padding:20px">
     <p>${dil === 'tr' ? 'Tarayıcınız 3B görüntülemeyi (WebGL) desteklemiyor.' : 'Your browser does not support 3D viewing (WebGL).'}</p>
-    <img src="/3b/ev1/onizleme.webp" alt="" style="max-width:100%;max-height:80vh"></div>`;
+    <img src="onizleme.webp" alt="" style="max-width:100%;max-height:80vh"></div>`;
   throw hata;
 }
 cizici.setPixelRatio(Math.min(devicePixelRatio, 1.5));
@@ -301,15 +302,16 @@ sahne.add(gunes);
 let V, gruplar = [], tam = false;
 let kirli = true;
 function ciz_iste() { kirli = true; }
-// Çatı düğmesi iki adımlıdır: 0 her şey görünür · 1 çatı, tavan ve tavandaki armatürler gizli (u ≥ 1),
-// ev yukarıdan görünür. Parçalar bütünüyle gizlenir; duvarlar kesilmez.
+// Çatı düğmesinin adımları eve göre değişir (EV.cati: her adımda gizlenecek eşik, u ≥ eşik gizli).
+// Tek katlı ev: [99, 1] → her şey görünür · çatı ve tavan gizli. Çatı katlı ev: [99, 2, 1] → her şey · çatı kabuğu gizli · çatı katı da gizli.
+// Parçalar bütünüyle gizlenir; duvarlar kesilmez.
 let cati_kalkik = 0;
 let tef_kalkik = false;   // tefriş (mobilya, perde) gizli mi
 let el_kalkik = true;     // elektrik tesisatı (kablolar, buatlar) açılışta gizli; "Elektrik tesisatını göster" ile açılır
 let olcum = false;      // uzunluk ölçme kipi
 function kesit_uygula() {
   ciz_iste();
-  const esik = cati_kalkik === 1 ? 1 : 99;
+  const esik = EV.cati[cati_kalkik];
   for (const g of gruplar) g.children.forEach((o) => { o.visible = (!o.userData.cati || o.userData.cati < esik) && !(tef_kalkik && o.userData.tef === 1) && !(el_kalkik && o.userData.tef === 2); });
   cati_yaz();
   $('tef').textContent = tef_kalkik ? METIN[dil].tef_goster : METIN[dil].tef_kaldir;
@@ -454,10 +456,10 @@ function yerlestir(yonu_koru) {
 $('kaydir').addEventListener('input', (e) => asamaya(+e.target.value));
 function cati_yaz() {
   const m = METIN[dil];
-  $('cati').textContent = [m.cati_kaldir, m.cati_goster][cati_kalkik];
+  $('cati').textContent = cati_kalkik === EV.cati.length - 1 ? m.cati_goster : (cati_kalkik === 0 ? m.cati_kaldir : m.kat_kaldir);
   $('cati').classList.toggle('acik', cati_kalkik > 0);
 }
-$('cati').onclick = () => { cati_kalkik = (cati_kalkik + 1) % 2; kart_kapat(); kesit_uygula(); };
+$('cati').onclick = () => { cati_kalkik = (cati_kalkik + 1) % EV.cati.length; kart_kapat(); kesit_uygula(); };
 $('tef').onclick = () => { tef_kalkik = !tef_kalkik; kart_kapat(); kesit_uygula(); };
 $('elk').onclick = () => { el_kalkik = !el_kalkik; kart_kapat(); kesit_uygula(); };
 
