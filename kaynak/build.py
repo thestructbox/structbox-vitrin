@@ -45,6 +45,7 @@ T = {
   hero_b1='Planları incele', hero_b2="Shopier'den al", hero_b3="Etsy'den al",
   magaza=dict(shopier=("Shopier'den satın al", 'Türkiye · Türkçe PDF, mm'), etsy=("Etsy'den satın al", 'Dünya geneli · İngilizce PDF, inç ve mm')),
   dim_m='Metrik (mm)', dim_i='İnç', g3b='3B', m3b='Evi 3 Boyutlu İncele', m3b_n='Programsız açılır; metrik ve inç evini ayrı ayrı inceleyebilir, çatıyı kaldırıp içini görebilir, uzunluk ölçebilirsin. Planı satın alanlar, verilen kodla temelden anahtar teslime bütün montaj aşamalarını adım adım görür.',
+  m3b_n2='Programsız ve kodsuz açılır; temelden anahtar teslime bütün montaj aşamalarını adım adım herkes görebilir. Metrik ve inç evini ayrı ayrı inceleyebilir, çatıyı kaldırıp içini görebilir, uzunluk ölçebilirsin.',
   stats=[(str(len(SATILAN)), 'yapım planı'), ('3', 'sürüm: TR mm, EN inç, EN mm'), ('PDF', 'ödemeden hemen sonra indir')],
   feat_t='Öne çıkan planlar', feat_all='Bütün planlar', kat_t='Kategoriler',
   in_t="Her PDF'in içinde", in_items=[('Malzeme ve alışveriş listesi', 'Bölgenizde kolayca bulunan kereste, levha, vida ve boya, adet adet.'), ('Kesim listesi ve yerleşimi', 'Hangi tahtadan hangi parçanın kesileceği, çizimiyle.'), ('Ölçülü parça çizimleri', 'Her parçanın ölçüsü, açısı ve evdeki yeri.'), ('Adım adım montaj', 'Her adımda çizim, vida bilgisi, kontrol ve ipucu.')],
@@ -80,6 +81,7 @@ T = {
   hero_b1='Browse plans', hero_b2='Buy on Etsy', hero_b3='Buy on Shopier',
   magaza=dict(shopier=('Buy on Shopier', 'Turkey · Turkish PDF, metric'), etsy=('Buy on Etsy', 'Worldwide · English PDF, inch and metric')),
   dim_m='Metric (mm)', dim_i='Inch', g3b='3D', m3b='Explore the House in 3D', m3b_n='Opens in your browser; view the imperial or the metric house, remove the roof to see inside and measure lengths. Buyers get a code that unlocks every assembly stage, step by step from foundation to handover.',
+  m3b_n2='Opens in your browser, no code needed: anyone can step through every assembly stage from foundation to handover. View the imperial or the metric house, remove the roof to see inside and measure lengths.',
   stats=[(str(len(SATILAN)), 'woodworking plans'), ('2', 'versions: inch and metric'), ('PDF', 'instant download')],
   feat_t='Featured plans', feat_all='All plans', kat_t='Categories',
   in_t='Inside every PDF', in_items=[('Shopping list', 'Lumber, sheets, screws and paint you can find locally, piece by piece.'), ('Cut list and layout', 'Which part comes from which board, with a drawing.'), ('Dimensioned part drawings', 'Every part with its sizes, angles and where it goes.'), ('Step-by-step assembly', 'A drawing for every step, with fixings, checks and tips.')],
@@ -228,7 +230,9 @@ if(location.hash)sec(location.hash.slice(1));}})();
 MODEL3B = {'house': '/3b/ev1/', 'house2': '/3b/ev2/'}   # tarayıcıda açılan 3B montaj modeli (kaynak/3b/)
 def model3b(k, L):
     if k not in MODEL3B: return ''
-    t = T[L]
+    t = dict(T[L])
+    if k == 'house2':   # Ev-2: bütün aşamalar herkese açık
+        t['m3b_n'] = t['m3b_n2']
     if L == 'tr':   # Türkiye: metrik ev
         return f'<p class="model3b"><a class="btn ikinci" href="{MODEL3B[k]}?lang={L}&amp;birim=mm" target="_blank" rel="noopener">{e(t["m3b"])} {t["ok"]}</a><br><small>{e(t["m3b_n"])}</small></p>'
     # İngilizce: inç evi (ABD) ve metrik ev (Avrupa) ayrı ayrı
