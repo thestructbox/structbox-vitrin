@@ -115,7 +115,7 @@ h1{font-size:1.05rem;margin:2px 16px 2px;line-height:1.3}
  <p class="alt" id="aciklama">Aşamalar montaj paftalarındaki sırayla numaralı. Kaydırıcıyla evi adım adım kur ya da her aşamayı kutucuğundan aç, kapat.</p>
  <div class="birim-kutu"><div class="birim-sec" role="group"><button id="b-mm" type="button">Metrik (mm)</button><button id="b-inc" type="button">İnç (in)</button></div><p class="birim-not" id="birim-not"></p></div>
  <div class="cati-kutu"><button id="cati" type="button">Çatıyı kaldır</button><button id="olc" type="button" class="acik">Uzunluk ölç</button></div>
- <div class="cati-kutu"><button id="tef" type="button">Tefrişi kaldır</button><button id="elk" type="button">Elektrik tesisatını gizle</button></div>
+ <div class="cati-kutu"><button id="tef" type="button">Tefrişi kaldır</button><button id="elk" type="button" class="acik">Elektrik tesisatını göster</button></div>
  <div class="kilit" id="kilit">
   <p id="kilit-yazi"></p>
   <form id="kod-form"><input id="kod" autocomplete="off" spellcheck="false" placeholder="EV2-XXXX-XXXX" aria-label="Kod"><button id="kod-ac" type="submit"></button></form>
@@ -307,7 +307,7 @@ function ciz_iste() { kirli = true; }
 // 2 çatı katı da gizli (u ≥ 1), zemin kat yukarıdan görünür. Parçalar bütünüyle gizlenir; kesilmez.
 let cati_kalkik = 0;
 let tef_kalkik = false;   // tefriş (mobilya, perde) gizli mi
-let el_kalkik = false;    // elektrik tesisatı (kablolar, buatlar) gizli mi
+let el_kalkik = true;     // elektrik tesisatı (kablolar, buatlar) açılışta gizli; "Elektrik tesisatını göster" ile açılır
 let olcum = false;      // uzunluk ölçme kipi
 function kesit_uygula() {
   ciz_iste();
