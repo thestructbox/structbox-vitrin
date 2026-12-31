@@ -560,7 +560,8 @@ cizici.domElement.addEventListener('pointermove', (e) => {
 cizici.domElement.addEventListener('pointerleave', () => { isaret_goster(null); });
 let olc_onizle = null;
 cizici.domElement.addEventListener('pointerup', (e) => {
-  if (!olcum && bas_xy && e.button === 0 && Math.hypot(e.clientX - bas_xy[0], e.clientY - bas_xy[1]) <= 6) { if (uzun_oldu) { uzun_oldu = false; return; } parca_sec(e); return; }
+  if (uzun_oldu) { uzun_oldu = false; return; }   // basılı tutup gizledikten sonra bırakmak kart açmaz
+  if (!olcum && bas_xy && e.button === 0 && Math.hypot(e.clientX - bas_xy[0], e.clientY - bas_xy[1]) <= 6) { parca_sec(e); return; }
   if (!olcum || !bas_xy || Math.hypot(e.clientX - bas_xy[0], e.clientY - bas_xy[1]) > 6) return;
   const b = nokta_bul(e);
   if (!b) return;
@@ -707,7 +708,7 @@ cizici.domElement.addEventListener('pointerdown', (e) => {
     if (n) { uzun_oldu = true; gizle(n.dilimler); ciz_iste(); }
   }, GIZLE_SURE);
 });
-cizici.domElement.addEventListener('pointermove', (e) => { if (uzun_zaman && bas_xy && Math.hypot(e.clientX - bas_xy[0], e.clientY - bas_xy[1]) > 6) uzun_iptal(); });
+cizici.domElement.addEventListener('pointermove', (e) => { if (uzun_zaman && bas_xy && Math.hypot(e.clientX - bas_xy[0], e.clientY - bas_xy[1]) > 15) uzun_iptal(); });   // elin titremesi (15 px'e kadar) iptal etmez
 ['pointerup', 'pointerleave', 'pointercancel'].forEach((t) => cizici.domElement.addEventListener(t, uzun_iptal));
 // H tuşu: seçili parçayı gizler
 window.addEventListener('keydown', (e) => { if ((e.key === 'h' || e.key === 'H') && secim && !e.target.closest('input,textarea')) gizle(secim.dilimler); });
