@@ -91,7 +91,11 @@ h1{font-size:1.05rem;margin:2px 16px 2px;line-height:1.3}
 #kart li{margin:2px 0}
 #kart .kart-not{margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--krem);color:var(--ard);font-size:.76rem}
 #kart .kart-mal{margin:0 0 4px}
-#kart .kart-gorsel{display:block;width:100%;height:190px;margin:2px 0 8px;border-radius:10px;background:linear-gradient(#f7f4ee,#ebe6dc);border:1px solid var(--cizgi);cursor:grab;touch-action:none}
+#kart .kart-gorsel{display:block;position:relative;width:100%;height:260px;margin:2px 0 8px;border-radius:10px;background:linear-gradient(#f7f4ee,#ebe6dc);border:1px solid var(--cizgi);cursor:grab;touch-action:none;overflow:hidden}
+#kart .kart-gorsel.buyuk{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,980px);height:min(80vh,720px);z-index:60;box-shadow:0 20px 60px rgba(0,0,0,.35);margin:0}
+#kart .kg-dugmeler{position:absolute;right:8px;bottom:8px;display:flex;gap:6px;z-index:2}
+#kart .kg-dugmeler button{width:32px;height:32px;border-radius:999px;border:1px solid var(--cizgi);background:#fff;color:var(--lac);font:700 1rem Poppins,sans-serif;cursor:pointer;line-height:1}
+#kart .kg-dugmeler button:hover{background:var(--tur);color:#fff;border-color:var(--tur)}
 @media (max-width:760px){
  #kart{top:8px;left:8px;right:8px;width:auto;max-height:44vh}
  .panel{top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:46vh}
@@ -191,14 +195,14 @@ function dokulu(mat, d) {
 
 const METIN = {
   tr: {baslik: 'Verandalı Ahşap Ev 3+1 · 3B montaj modeli', aciklama: 'Aşamalar montaj paftalarındaki sırayla numaralı. Kaydırıcıyla evi adım adım kur ya da her aşamayı kutucuğundan aç, kapat.',
-       asama: 'Montaj aşaması', bitmis: 'Bitmiş ev', hepsi: 'Hepsini aç', cati_kaldir: 'Çatıyı kaldır', kat_kaldir: 'Çatı katını kaldır', cati_goster: 'Çatıyı göster', tef_kaldir: 'Tefrişi kaldır', tef_goster: 'Tefrişi göster', el_gizle: 'Elektrik tesisatını gizle', el_goster: 'Elektrik tesisatını göster', b_mm: 'Metrik (mm)', b_inc: 'İnç (in)', not_mm: 'Metrik ev: 12,50 × 10,00 m · Türkiye ve Avrupa paftaları', not_inc: 'İnç evi: 40 × 32 ft · ABD paftaları', olc: 'Uzunluk ölç', olc_kapat: 'Ölçmeyi kapat', olc_ipucu: 'İki noktaya tıkla · yeşil kare: köşe yakalandı · Esc: temizle', ipucu: 'Tıkla: özellikler ve Gizle düğmesi · Çift tık: gizle · Sağ tık: gizle / tümünü göster · Sol sürükle: döndür · Sağ sürükle: kaydır · Tekerlek: yakınlaştır', tumunu_goster: 'Tümünü göster', gizle_ipucu: 'Parçayı gizlemek için üstüne çift tıkla ya da tıklayıp kartta Gizle düğmesine bas.', bu_gizle: 'Bu parçayı gizle', k_gizle: 'Gizle', k_mal: 'Malzeme', k_kes: 'Kesim', k_bag: 'Bağlantı ve vidalar', k_not: 'Not', k_olcu: 'Ölçülen boyut', k_kapat: 'Kapat', k_gorsel: 'Sürükle: çevir · Tekerlek: yakınlaştır', k_kilit: 'Kesim ve bağlantı ayrıntıları (vida, çivi, aralık) planı aldıktan sonra kodla açılır.',
+       asama: 'Montaj aşaması', bitmis: 'Bitmiş ev', hepsi: 'Hepsini aç', cati_kaldir: 'Çatıyı kaldır', kat_kaldir: 'Çatı katını kaldır', cati_goster: 'Çatıyı göster', tef_kaldir: 'Tefrişi kaldır', tef_goster: 'Tefrişi göster', el_gizle: 'Elektrik tesisatını gizle', el_goster: 'Elektrik tesisatını göster', b_mm: 'Metrik (mm)', b_inc: 'İnç (in)', not_mm: 'Metrik ev: 12,50 × 10,00 m · Türkiye ve Avrupa paftaları', not_inc: 'İnç evi: 40 × 32 ft · ABD paftaları', olc: 'Uzunluk ölç', olc_kapat: 'Ölçmeyi kapat', olc_ipucu: 'İki noktaya tıkla · yeşil kare: köşe yakalandı · Esc: temizle', ipucu: 'Tıkla: özellikler ve Gizle düğmesi · Çift tık: gizle · Sağ tık: gizle / tümünü göster · Sol sürükle: döndür · Sağ sürükle: kaydır · Tekerlek: yakınlaştır', tumunu_goster: 'Tümünü göster', gizle_ipucu: 'Parçayı gizlemek için üstüne çift tıkla ya da tıklayıp kartta Gizle düğmesine bas.', bu_gizle: 'Bu parçayı gizle', k_gizle: 'Gizle', k_mal: 'Malzeme', k_kes: 'Kesim', k_bag: 'Bağlantı ve vidalar', k_not: 'Not', k_olcu: 'Ölçülen boyut', k_kapat: 'Kapat', k_gorsel: 'Sürükle: yukarı-aşağı / sağa-sola çevir · Tekerlek veya + −: yakınlaştır · ⤢: büyüt', k_buyut: 'Büyüt', k_yakin: 'Yakınlaştır', k_uzak: 'Uzaklaştır', k_kilit: 'Kesim ve bağlantı ayrıntıları (vida, çivi, aralık) planı aldıktan sonra kodla açılır.',
        yukle: 'Model yükleniyor…', ana: '/', urun: '/', dil: 'EN',
        kilit: 'Burada bitmiş evi döndürerek inceleyebilirsin. Temelden anahtar teslime bütün montaj aşamalarını adım adım görmek için planı satın aldıktan sonra sana verilen kodu gir.',
        ac: 'Aşamaları aç', al1: "Shopier'den al", al2: "Etsy'den al",
        yanlis: 'Kod doğru değil. Büyük-küçük harf ve tire fark etmez; harfleri kontrol et.', bekle: 'Açılıyor…', kilitli_aciklama: 'Bitmiş evi fareyle döndür, yakınlaştır.',
        alt: 'Plan, ölçüler ve adım adım anlatım PDF montaj paftalarında. <a href="/">structbox.com.tr</a>'},
   en: {baslik: 'Timber Frame House, 3 Bed with Veranda (Porch) · 3D assembly model', aciklama: 'Stages are numbered in the order of the assembly sheets. Build the house step by step with the slider, or switch each stage on and off with its checkbox.',
-       asama: 'Assembly stage', bitmis: 'Finished house', hepsi: 'Show all', cati_kaldir: 'Remove roof', kat_kaldir: 'Remove attic', cati_goster: 'Show roof', tef_kaldir: 'Hide furniture', tef_goster: 'Show furniture', el_gizle: 'Hide wiring', el_goster: 'Show wiring', b_mm: 'Metric (mm)', b_inc: 'Imperial (in)', not_mm: 'Metric house: 12.50 × 10.00 m · Europe and Türkiye sheets', not_inc: 'Imperial house: 40 × 32 ft · US sheets', olc: 'Measure', olc_kapat: 'Stop measuring', olc_ipucu: 'Click two points · green square: corner snapped · Esc: clear', ipucu: 'Click: details and Hide button · Double-click: hide · Right-click: hide / show all · Left drag: rotate · Right drag: pan · Wheel: zoom', tumunu_goster: 'Show all', gizle_ipucu: 'To hide a part, double-click it, or click it and press Hide on its card.', bu_gizle: 'Hide this part', k_gizle: 'Hide', k_mal: 'Material', k_kes: 'Cutting', k_bag: 'Fixing and fasteners', k_not: 'Note', k_olcu: 'Measured size', k_kapat: 'Close', k_gorsel: 'Drag: rotate · Wheel: zoom', k_kilit: 'Cutting and fixing details (screws, nails, spacing) unlock with the code you get with the plan.',
+       asama: 'Assembly stage', bitmis: 'Finished house', hepsi: 'Show all', cati_kaldir: 'Remove roof', kat_kaldir: 'Remove attic', cati_goster: 'Show roof', tef_kaldir: 'Hide furniture', tef_goster: 'Show furniture', el_gizle: 'Hide wiring', el_goster: 'Show wiring', b_mm: 'Metric (mm)', b_inc: 'Imperial (in)', not_mm: 'Metric house: 12.50 × 10.00 m · Europe and Türkiye sheets', not_inc: 'Imperial house: 40 × 32 ft · US sheets', olc: 'Measure', olc_kapat: 'Stop measuring', olc_ipucu: 'Click two points · green square: corner snapped · Esc: clear', ipucu: 'Click: details and Hide button · Double-click: hide · Right-click: hide / show all · Left drag: rotate · Right drag: pan · Wheel: zoom', tumunu_goster: 'Show all', gizle_ipucu: 'To hide a part, double-click it, or click it and press Hide on its card.', bu_gizle: 'Hide this part', k_gizle: 'Hide', k_mal: 'Material', k_kes: 'Cutting', k_bag: 'Fixing and fasteners', k_not: 'Note', k_olcu: 'Measured size', k_kapat: 'Close', k_gorsel: 'Drag: tilt up-down / turn · Wheel or + −: zoom · ⤢: enlarge', k_buyut: 'Enlarge', k_yakin: 'Zoom in', k_uzak: 'Zoom out', k_kilit: 'Cutting and fixing details (screws, nails, spacing) unlock with the code you get with the plan.',
        yukle: 'Loading model…', ana: '/en/', urun: '/en/', dil: 'TR',
        kilit: 'Here you can rotate and explore the finished house. To see every assembly stage from foundation to handover, enter the code you received after buying the plan.',
        ac: 'Unlock stages', al1: 'Buy on Etsy', al2: 'Buy on Shopier',
@@ -742,7 +746,7 @@ function kart_yaz() {
   const et = V.etiketler[p.e][dil].replace(/^\d\d · /, '');
   const k = secim.kutu, d = [k.max.x - k.min.x, k.max.y - k.min.y, k.max.z - k.min.z].sort((a, c) => c - a);
   const tef = ['tefris', 'arazi', 'dolgu', 'peyzaj'].includes(V.etiketler[p.e].k);
-  let h = `<button class="kapat" id="kart-kapat" aria-label="${m.k_kapat}">×</button><button class="kart-gizle" id="kart-gizle" type="button">${m.k_gizle}</button><h3>${esc(sab.b)}</h3><span class="kart-asama">${esc(et)}</span><div class="kart-gorsel" id="kart-gorsel" title="${m.k_gorsel || ''}"></div>`;
+  let h = `<button class="kapat" id="kart-kapat" aria-label="${m.k_kapat}">×</button><button class="kart-gizle" id="kart-gizle" type="button">${m.k_gizle}</button><h3>${esc(sab.b)}</h3><span class="kart-asama">${esc(et)}</span><div class="kart-gorsel" id="kart-gorsel" title="${m.k_gorsel || ''}"><div class="kg-dugmeler"><button type="button" id="kg-yakin" aria-label="${m.k_yakin}">+</button><button type="button" id="kg-uzak" aria-label="${m.k_uzak}">−</button><button type="button" id="kg-buyut" aria-label="${m.k_buyut}">⤢</button></div></div>`;
   if (!tef) {
     const rows = (sab.r || []).concat(satir).map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
     const olc = d[2] > 1 ? `${uz(d[0])} × ${uz(d[1])} × ${uz(d[2])}` : `${uz(d[0])} × ${uz(d[1])}`;
@@ -759,7 +763,7 @@ function kart_yaz() {
   document.getElementById('kart-gizle').onclick = () => { if (secim) gizle(secim.dilimler); };
   onizle(secim.dilimler);
 }
-// ---- Kartta seçilen parçanın kendi görseli: yalnız o parça, gerçek rengi ve dokusuyla, yakından; yavaşça döner, sürükleyerek çevrilir
+// ---- Kartta seçilen parçanın kendi görseli: yalnız o parça, gerçek rengi ve dokusuyla, yakından; kendiliğinden dönmez, sürükleyerek eğilip çevrilir, büyütülebilir
 let onz = null;
 function onizle(dilimler) {
   const yer = document.getElementById('kart-gorsel');
@@ -771,11 +775,12 @@ function onizle(dilimler) {
     sh.add(new THREE.HemisphereLight(0xffffff, 0x9a9f90, 2.4));
     const gu = new THREE.DirectionalLight(0xffffff, 1.7); gu.position.set(-0.6, -1, 1.4); sh.add(gu);
     const kam = new THREE.PerspectiveCamera(30, 2, 1, 1e6); kam.up.set(0, 0, 1);
-    onz = {r, sh, kam, grup: null, aci: 0.6, surukle: null, calisiyor: false, merkez: new THREE.Vector3(), uzak: 1};
-    r.domElement.addEventListener('pointerdown', (e) => { onz.surukle = e.clientX; r.domElement.setPointerCapture(e.pointerId); });
-    r.domElement.addEventListener('pointermove', (e) => { if (onz.surukle !== null) { onz.aci -= (e.clientX - onz.surukle) * 0.012; onz.surukle = e.clientX; } });
+    onz = {r, sh, kam, grup: null, aci: 0.6, egim: 0.6, surukle: null, calisiyor: false, merkez: new THREE.Vector3(), uzak: 1, kirli: true};
+    // kendiliğinden dönmez: sürükleyince yukarı-aşağı eğilir ve sağa-sola çevrilir; tekerlek ve + − ile yakınlaşır
+    r.domElement.addEventListener('pointerdown', (e) => { onz.surukle = [e.clientX, e.clientY]; r.domElement.setPointerCapture(e.pointerId); });
+    r.domElement.addEventListener('pointermove', (e) => { if (onz.surukle !== null) { onz.aci -= (e.clientX - onz.surukle[0]) * 0.010; onz.egim = Math.min(1.45, Math.max(-1.2, onz.egim + (e.clientY - onz.surukle[1]) * 0.010)); onz.surukle = [e.clientX, e.clientY]; onz.kirli = true; } });
     r.domElement.addEventListener('pointerup', () => { onz.surukle = null; });
-    r.domElement.addEventListener('wheel', (e) => { e.preventDefault(); e.stopPropagation(); onz.uzak *= e.deltaY > 0 ? 1.15 : 1 / 1.15; onz.uzak = Math.min(Math.max(onz.uzak, onz.taban * 0.08), onz.taban * 3); }, {passive: false});
+    r.domElement.addEventListener('wheel', (e) => { e.preventDefault(); e.stopPropagation(); onz.uzak *= e.deltaY > 0 ? 1.15 : 1 / 1.15; onz.uzak = Math.min(Math.max(onz.uzak, onz.taban * 0.05), onz.taban * 3); onz.kirli = true; }, {passive: false});
   }
   if (onz.grup) { onz.grup.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.isLineSegments) o.material.dispose(); }); onz.sh.remove(onz.grup); }
   const grup = new THREE.Group();
@@ -791,22 +796,31 @@ function onizle(dilimler) {
   }
   kutu_.getCenter(onz.merkez);
   const boy = kutu_.getSize(new THREE.Vector3());
-  onz.uzak = Math.max(boy.x, boy.y, boy.z * 1.2, 30) * 1.9; onz.taban = onz.uzak;
+  onz.uzak = Math.max(boy.x, boy.y, boy.z * 1.2, 30) * 1.55; onz.taban = onz.uzak; onz.aci = 0.6; onz.egim = 0.6; onz.kirli = true;
   onz.sh.add(grup); onz.grup = grup;
   const w = yer.clientWidth || 340, hh = yer.clientHeight || 190;
   onz.r.setSize(w, hh); onz.kam.aspect = w / hh; onz.kam.updateProjectionMatrix();
   yer.appendChild(onz.r.domElement);
+  const boyut = () => { const w2 = yer.clientWidth || 340, h2 = yer.clientHeight || 260; onz.r.setSize(w2, h2); onz.kam.aspect = w2 / h2; onz.kam.updateProjectionMatrix(); onz.kirli = true; };
+  const yak = (f) => { onz.uzak = Math.min(Math.max(onz.uzak * f, onz.taban * 0.05), onz.taban * 3); onz.kirli = true; };
+  document.getElementById('kg-yakin').onclick = (e) => { e.stopPropagation(); yak(1 / 1.3); };
+  document.getElementById('kg-uzak').onclick = (e) => { e.stopPropagation(); yak(1.3); };
+  document.getElementById('kg-buyut').onclick = (e) => { e.stopPropagation(); yer.classList.toggle('buyuk'); onz.r.setPixelRatio(Math.min(devicePixelRatio, yer.classList.contains('buyuk') ? 2.5 : 2)); boyut(); };
+  ['kg-yakin', 'kg-uzak', 'kg-buyut'].forEach((i) => document.getElementById(i).addEventListener('pointerdown', (e) => e.stopPropagation()));
+  if (!onz.esc) { onz.esc = true; addEventListener('keydown', (e) => { const y_ = document.getElementById('kart-gorsel'); if (e.key === 'Escape' && y_ && y_.classList.contains('buyuk')) { y_.classList.remove('buyuk'); const w2 = y_.clientWidth, h2 = y_.clientHeight; onz.r.setSize(w2, h2); onz.kam.aspect = w2 / h2; onz.kam.updateProjectionMatrix(); onz.kirli = true; } }); }
   if (!onz.calisiyor) {
     onz.calisiyor = true;
     let son = performance.now();
     const don = (t) => {
       if (!secim || !document.getElementById('kart-gorsel')) { onz.calisiyor = false; return; }
-      if (onz.surukle === null) onz.aci += (t - son) * 0.00035;
       son = t;
-      const k = onz.kam, d = onz.uzak;
-      k.position.set(onz.merkez.x + Math.cos(onz.aci) * d * 0.78, onz.merkez.y + Math.sin(onz.aci) * d * 0.78, onz.merkez.z + d * 0.55);
-      k.lookAt(onz.merkez);
-      onz.r.render(onz.sh, k);
+      if (onz.kirli) {
+        onz.kirli = false;
+        const k = onz.kam, d = onz.uzak, ce = Math.cos(onz.egim);
+        k.position.set(onz.merkez.x + Math.cos(onz.aci) * d * ce, onz.merkez.y + Math.sin(onz.aci) * d * ce, onz.merkez.z + d * Math.sin(onz.egim));
+        k.lookAt(onz.merkez);
+        onz.r.render(onz.sh, k);
+      }
       requestAnimationFrame(don);
     };
     requestAnimationFrame(don);
