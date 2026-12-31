@@ -25,6 +25,11 @@ def slug(t):
 
 SATILAN = [k for c in S['kategoriler'] for k in c['urunler']]
 KAT = {k: c for c in S['kategoriler'] for k in c['urunler']}
+def kyol(c, L):   # başlığın kendi sayfası
+    return ('/' if L == 'tr' else '/en/') + c['yol_' + L] + '.html'
+def surum(f):     # stil ve betik değişince adresleri de değişsin (önbellek)
+    import hashlib
+    return hashlib.sha1(open(os.path.join(KOK, f), 'rb').read()).hexdigest()[:8]
 def P(k, L):
     return U[k][L]
 def ad(k, L): return U[k]['tr' if L == 'tr' else 'en']['title']
@@ -36,26 +41,35 @@ def link(k, magaza):
 T = {
  'tr': dict(
   lang='tr', home='/', cat='/katalog.html', faq='/sss.html', about='/hakkimizda.html', prod=lambda k: f'/urun/{sl(k,"tr")}.html',
-  ok='→', nav=['Planlar', 'Nasıl çalışır', 'Ev Rehberi', 'SSS', 'Hakkımızda'],
+  ok='→', nav=['Bütün planlar', 'Nasıl çalışır', 'Ücretsiz rehber', 'SSS', 'Hakkımızda'],
   guide='/rehber.html', g_t='Ahşap Ev Yapımı Rehberi', g_s='Tek ve iki katlı ahşap karkas evi temelden çatıya adım adım anlatan, ücretsiz PDF rehber. Deprem yönetmeliği, detay çizimleri ve her parçanın neden orada olduğunu anlatan tablolarla.',
   g_note='Ücretsiz. Rehber bir yapım kılavuzudur; statik proje ve yapı ruhsatı yerine geçmez.', g_in='Rehberde neler var',
   g_list=['Deprem yönetmeliği (TBDY 2018 Bölüm 12) ve dünya standartlarıyla karşılaştırma', 'Örnek tek katlı ev (Ev-1) ve iki katlı ev (Ev-2): plan, kesit ve ölçüler', 'Temel, taban kirişi ve ankraj, duvarlar, tavan ve çatı, dış kabuk', '3 bağlantı detayı çizimi ve her parçanın nedenini anlatan tablolar', 'Aşama aşama kontrol listeleri, bağlantı özeti ve malzeme listesi'],
   g_band_t='Ücretsiz: Ahşap Ev Yapımı Rehberi', g_band_s='Platform tipi ahşap karkas ev; temel, duvar, çatı, kabuk ve iki katlı sürüm. TBDY 2018 ve dünya standartlarına göre, detay çizimleriyle.', g_band_b='PDF olarak indir',
-  hero_t='Kendi ellerinle yap.', hero_s='Hiç bilmeyen birinin bile adım adım yapabileceği ahşap yapım planları: oyun evleri, bahçe yapıları, hayvan evleri ve ahşap oyunlar.',
-  hero_b1='Planları incele', hero_b2="Shopier'den al", hero_b3="Etsy'den al",
+  hero_t='Evini önce ekranda kur, sonra arsanda.', hero_s='İki ahşap evin bütün yapımı 3B modelde: kazıdan bahçeye her aşamayı aç, çatıyı kaldırıp içine bak, istediğin yeri ölç. Ücretsiz, program kurmadan.',
+  hero_b1='Ev planlarını gör', ac3b="Bu evi 3B'de gez", ac3b_k="3B'de gez", oynat='Yapımı oynat', durdur='Durdur', asama='Yapım aşaması',
+  kisa=dict(house2='3+1 verandalı, 125 m²', house='2+1 tek katlı, 84 m²'), ne_t='Ne yapmak istiyorsun?', ne_n=lambda n: f'{n} plan',
+  ev_t='Yaşanacak iki ev, bütün aşamalarıyla', ev_s='Önce modelde gez, beğenirsen planını al.', ev_plan='Planı incele', ev_as=lambda n: f'{n} aşama 3B',
+  oz_t='3B modelde neler yapabilirsin', oz_s='Tarayıcıda açılır, telefonda da çalışır. Kod ya da üyelik istemez.',
+  oz=[('Evi aşama aşama kur', 'Kaydırıcıyı çek: temel, iskelet, çatı, cephe, iç mekân. Sıra, montaj paftalarındaki sırayla aynı.'), ('Çatıyı kaldır, içine bak', 'Odaların yerini, mobilyaların sığıp sığmadığını yukarıdan gör.'), ('Parçaya tıkla, öğren', 'Her parçanın ölçüsü, malzemesi, kesimi ve nasıl bağlandığı bilgi kartında yazar.'), ('İstediğin yeri ölç', 'İki noktaya tıkla, aradaki uzunluğu oku. Metrik evde mm, inç evinde inç.')],
+  cocuk_t='Çocuklar için oyun evleri', ilk_t='İlk projen için kolay planlar', ilk_s='Başlangıç seviyesinde, 3–5 saatte biten işler.', hepsi='Hepsini gör',
+  zor_t='Zorluk', kat_diger='Öteki başlıklar', kat_git='Bu başlığı aç',
+  evs_t='Ahşap ev planları ve ücretsiz 3B montaj modelleri', evs_kars='İki evi karşılaştır', evs_al='Plan paketinde neler var',
+  ruhsat_t='Yapıya başlamadan önce', ruhsat='Paftalar evin nasıl yapıldığını anlatır; statik proje ve yapı ruhsatı yerine geçmez. Arsanın imar durumu, zemin etüdü, statik proje ve ruhsat için belediyene ve yetkili mimar ile mühendise danış.',
+  kutu3b_t='Almadan önce evi 3B gez', ic1='Çatısız görünüm', ic2='Zemin kat', ic1b='Çatı katı', plan_g='Kat planı ve ölçüler',
   magaza=dict(shopier=("Shopier'den satın al", 'Türkiye · Türkçe PDF, mm'), etsy=("Etsy'den satın al", 'Dünya geneli · İngilizce PDF, inç ve mm')),
-  dim_m='Metrik (mm)', dim_i='İnç', g3b='3B', m3b='Evi 3 Boyutlu İncele', m3b_n='Programsız açılır; metrik ve inç evini ayrı ayrı inceleyebilir, çatıyı kaldırıp içini görebilir, uzunluk ölçebilirsin. Planı satın alanlar, verilen kodla temelden anahtar teslime bütün montaj aşamalarını adım adım görür.',
-  m3b_n2='Programsız ve kodsuz açılır; temelden anahtar teslime bütün montaj aşamalarını adım adım herkes görebilir. Metrik ve inç evini ayrı ayrı inceleyebilir, çatıyı kaldırıp içini görebilir, uzunluk ölçebilirsin.',
-  stats=[(str(len(SATILAN)), 'yapım planı'), ('3', 'sürüm: TR mm, EN inç, EN mm'), ('PDF', 'ödemeden hemen sonra indir')],
+  dim_m='Metrik (mm)', dim_i='İnç', g3b='3B',
   feat_t='Öne çıkan planlar', feat_all='Bütün planlar', kat_t='Kategoriler',
   in_t="Her PDF'in içinde", in_items=[('Malzeme ve alışveriş listesi', 'Bölgenizde kolayca bulunan kereste, levha, vida ve boya, adet adet.'), ('Kesim listesi ve yerleşimi', 'Hangi tahtadan hangi parçanın kesileceği, çizimiyle.'), ('Ölçülü parça çizimleri', 'Her parçanın ölçüsü, açısı ve evdeki yeri.'), ('Adım adım montaj', 'Her adımda çizim, vida bilgisi, kontrol ve ipucu.')],
   how_t='Nasıl çalışır', how=[('Planı seç', 'Katalogdan yapmak istediğin projeyi bul; ölçülerine ve zorluğuna bak.'), ('Satın al, indir', "Türkiye'den Shopier'le, yurt dışından Etsy'yle öde; PDF'i hemen indir."), ('Atölyeye geç', 'Listeyle malzemeleri al, adımları sırayla izle.')],
-  cat_t='Bütün planlar', cat_s='Kategoriye göre süz ya da hepsine göz at.', all='Hepsi',
+  cat_t='Bütün planlar', cat_s='Yedi başlık altında, evden bulmacaya.', all='Hepsi',
   card_more='İncele', skill='Zorluk', time='Süre', parts='Parça', steps='Montaj adımı', specs_t='Ölçüler', feats_t='Öne çıkanlar',
   buy_note='Dijital ürün: PDF plan. Ahşap ya da malzeme gönderilmez.',
   pdf_t="PDF'in içinde", pdf_items=['Kapak ve genel ölçüler', 'Malzeme, alet ve alışveriş listesi', 'Kesim listesi ve kesim yerleşimi', 'Her parçanın ölçülü çizimi', 'Adım adım montaj çizimleri', 'Boya ve bakım rehberi'],
   img_alt='3B çizim', dim_alt='Ölçü görseli', related='Benzer planlar',
   faq_t='Sık sorulan sorular', faqs=[
+   ('3B modeller ücretli mi?', 'Hayır. İki ahşap evin 3B montaj modeli herkese açık; bütün aşamaları ücretsiz gezebilirsin. Ücretli olan, kesim listeleri ve adım adım anlatımın olduğu PDF paftalar.'),
+   ('Ev planıyla ruhsat alabilir miyim?', 'Plan tek başına yetmez. Paftalar evin nasıl yapıldığını anlatır; ruhsat için arsana göre hazırlanmış mimari ve statik proje gerekir. Belediyene ve yetkili mimar ile mühendise danış.'),
    ('Fiziksel bir ürün mü gönderiyorsunuz?', 'Hayır. Sattığımız şey dijital bir PDF yapım planı. Ahşap, kit ya da malzeme gönderilmez; planı izleyerek projeyi kendin yaparsın.'),
    ("PDF'i nasıl alırım?", "Shopier'de ya da Etsy'de ödemeyi tamamladıktan sonra indirme bağlantısı hemen e-postana ve hesabına gelir."),
    ('Shopier mi, Etsy mi?', "Türkiye'den alıyorsan Shopier: Türkçe PDF, ölçüler mm. Yurt dışından alıyorsan Etsy: İngilizce PDF, inç ve mm olmak üzere iki sürüm. Plan ikisinde de aynıdır."),
@@ -65,33 +79,42 @@ T = {
    ('Hangi aletler gerekir?', 'Her planın başında alet listesi var. Çoğu proje için bir testere, bir matkap/vidalama, şerit metre ve su terazisi yeterli.'),
    ('Planı paylaşabilir ya da satabilir miyim?', 'Plan kişisel kullanım içindir. Projeyi kendin için yapabilirsin; PDF\'i kopyalamak, paylaşmak veya satmak yasaktır.'),
    ('Dosyada bir sorun olursa?', 'Bize yaz, hemen yardımcı olalım. İletişim bilgileri Hakkımızda sayfasında.')],
-  about_t='Hakkımızda', abouts=['Structbox, ahşapla bir şey yapmak isteyen herkes için yapım planları hazırlar. Amacımız basit: daha önce hiç testere tutmamış birinin bile, elindeki planı izleyerek bir hafta sonunda gerçek bir şey yapabilmesi.',
+  about_t='Hakkımızda', abouts=['Structbox, ahşapla bir şey yapmak isteyen herkes için yapım planları hazırlar. Amacımız basit: daha önce hiç testere tutmamış birinin bile, elindeki planı izleyerek gerçek bir şey yapabilmesi. Kimi planlar bir öğleden sonrada biter, ahşap evler ise bir ekiple aylar sürer.',
    'Her planda malzeme listesinden kesim yerleşimine, parçaların ölçülü çizimlerinden adım adım montaja kadar her şey bulunur. Çocuklar için hazırlanan planlarda güvenlik kurallarına ayrıca dikkat edilir: yuvarlatılmış kenarlar, gömülü vidalar, cam yerine pleksi ve kilitsiz kapılar.'],
   contact_t='İletişim', mail='E-posta', ig='Instagram',
   foot='Ahşap yapım planları', rights='Tüm hakları saklıdır.',
-  meta_home='Structbox · Ahşap yapım planları', meta_desc='Hiç bilmeyen birinin bile yapabileceği adım adım ahşap yapım planları: oyun evleri, pergola, kümes, kedi kulübesi ve ahşap oyunlar. PDF olarak hemen indir.'),
+  meta_home='Structbox · Ahşap ev ve ahşap yapım planları, ücretsiz 3B modelle', meta_desc='Ahşap ev planlarını ücretsiz 3B modelde temelden çatıya gez. Çocuk oyun evi, pergola, kümes, mobilya ve ahşap oyunlar için adım adım PDF yapım planları.'),
  'en': dict(
   lang='en', home='/en/', cat='/en/catalog.html', faq='/en/faq.html', about='/en/about.html', prod=lambda k: f'/en/plan/{sl(k,"en")}.html',
-  ok='→', nav=['Plans', 'How it works', 'House Guide', 'FAQ', 'About'],
+  ok='→', nav=['All plans', 'How it works', 'Free guide', 'FAQ', 'About'],
   guide='/en/guide.html', g_t='Timber House Building Guide', g_s='A free PDF guide to building a one- or two-storey timber-frame house, step by step from foundation to roof. With the earthquake code, detail drawings and tables explaining why every part is where it is.',
   g_note='Free. The guide is a construction manual; it does not replace a structural design or a building permit.', g_in="What's inside",
   g_list=['Earthquake code (TBDY 2018 Chapter 12) and comparison with world standards', 'Example one-storey house (House-1) and two-storey house (House-2): plan, sections and sizes', 'Foundation, sill plate and anchors, walls, ceiling and roof, envelope', '3 connection detail drawings and tables explaining why each part is there', 'Stage-by-stage checklists, connection summary and material list'],
   g_band_t='Free: Timber House Building Guide', g_band_s='A platform-framed timber house: foundation, walls, roof, envelope and a two-storey version. To the Turkish earthquake code and world standards, with detail drawings.', g_band_b='Download the PDF',
-  hero_t='Build it with your own hands.', hero_s='Step-by-step woodworking plans that anyone can follow: playhouses, garden builds, pet houses and wooden games.',
-  hero_b1='Browse plans', hero_b2='Buy on Etsy', hero_b3='Buy on Shopier',
+  hero_t='Build your house on screen first, then on your land.', hero_s='The complete build of two timber houses in 3D: open every stage from excavation to garden, lift off the roof to look inside and measure anything. Free, nothing to install.',
+  hero_b1='See the house plans', ac3b='Explore this house in 3D', ac3b_k='Explore in 3D', oynat='Play the build', durdur='Pause', asama='Build stage',
+  kisa=dict(house2='3-bed with porch', house='2-bed, one storey'), ne_t='What do you want to build?', ne_n=lambda n: f'{n} plans',
+  ev_t='Two houses to live in, every stage included', ev_s='Explore the model first. If you like it, get the plan.', ev_plan='See the plan', ev_as=lambda n: f'{n} stages in 3D',
+  oz_t='What you can do in the 3D model', oz_s='It opens in your browser and works on a phone. No code, no sign-up.',
+  oz=[('Build the house stage by stage', 'Move the slider: foundation, framing, roof, cladding, interior. The order matches the assembly sheets.'), ('Lift off the roof', 'See the rooms from above and check that the furniture fits.'), ('Click a part to learn about it', 'A card shows the size, material, cuts and fixings of each part.'), ('Measure anything', 'Click two points and read the distance: inches in the imperial house, mm in the metric one.')],
+  cocuk_t='Playhouses for children', ilk_t='Easy plans for a first project', ilk_s='Beginner level, finished in 3 to 5 hours.', hepsi='See all',
+  zor_t='Skill level', kat_diger='Other categories', kat_git='Open this category',
+  evs_t='Timber house plans with free 3D assembly models', evs_kars='Compare the two houses', evs_al='What the plan package includes',
+  ruhsat_t='Before you start building', ruhsat='The sheets explain how the house is built; they do not replace a structural design or a building permit. Check zoning, soil, structural design and permits with your local building department and a licensed architect or engineer.',
+  kutu3b_t='Explore the house in 3D before you buy', ic1='With the roof off', ic2='Ground floor', ic1b='Attic', plan_g='Floor plan and dimensions',
   magaza=dict(shopier=('Buy on Shopier', 'Turkey · Turkish PDF, metric'), etsy=('Buy on Etsy', 'Worldwide · English PDF, inch and metric')),
-  dim_m='Metric (mm)', dim_i='Inch', g3b='3D', m3b='Explore the House in 3D', m3b_n='Opens in your browser; view the imperial or the metric house, remove the roof to see inside and measure lengths. Buyers get a code that unlocks every assembly stage, step by step from foundation to handover.',
-  m3b_n2='Opens in your browser, no code needed: anyone can step through every assembly stage from foundation to handover. View the imperial or the metric house, remove the roof to see inside and measure lengths.',
-  stats=[(str(len(SATILAN)), 'woodworking plans'), ('2', 'versions: inch and metric'), ('PDF', 'instant download')],
+  dim_m='Metric (mm)', dim_i='Inch', g3b='3D',
   feat_t='Featured plans', feat_all='All plans', kat_t='Categories',
   in_t='Inside every PDF', in_items=[('Shopping list', 'Lumber, sheets, screws and paint you can find locally, piece by piece.'), ('Cut list and layout', 'Which part comes from which board, with a drawing.'), ('Dimensioned part drawings', 'Every part with its sizes, angles and where it goes.'), ('Step-by-step assembly', 'A drawing for every step, with fixings, checks and tips.')],
   how_t='How it works', how=[('Pick a plan', 'Find your project in the catalog and check its size and skill level.'), ('Buy and download', 'Check out on Etsy (worldwide) or Shopier (Turkey) and download the PDF right away.'), ('Head to the workshop', 'Buy the materials from the list and follow the steps in order.')],
-  cat_t='All plans', cat_s='Filter by category or browse them all.', all='All',
+  cat_t='All plans', cat_s='Seven categories, from houses to puzzles.', all='All',
   card_more='View', skill='Skill', time='Time', parts='Parts', steps='Assembly steps', specs_t='Dimensions', feats_t='Highlights',
   buy_note='Digital product: a PDF plan. No wood or materials are shipped.',
   pdf_t='Inside the PDF', pdf_items=['Cover and overall dimensions', 'Materials, tools and shopping list', 'Cut list and cutting layout', 'Dimensioned drawing of every part', 'Step-by-step assembly drawings', 'Finishing and care guide'],
   img_alt='3D drawing', dim_alt='Dimensions image', related='Similar plans',
   faq_t='Frequently asked questions', faqs=[
+   ('Do the 3D models cost anything?', 'No. The 3D assembly models of both timber houses are open to everyone, with every stage. What you pay for is the PDF sheets with the cut lists and step-by-step instructions.'),
+   ('Can I get a building permit with the house plan?', 'Not with the plan alone. The sheets explain how the house is built; a permit needs drawings and a structural design made for your site. Ask your local building department and a licensed architect or engineer.'),
    ('Do you ship a physical product?', 'No. You buy a digital PDF woodworking plan. No wood, kit or materials are shipped; you build the project yourself by following the plan.'),
    ('How do I get the PDF?', 'Right after checkout on Etsy or Shopier, the download is available in your account and in your confirmation email.'),
    ('Etsy or Shopier?', 'Outside Turkey, use Etsy: an English PDF in two versions, inch and metric. In Turkey, use Shopier: a Turkish PDF in millimetres. The plan is the same in both.'),
@@ -100,26 +123,28 @@ T = {
    ('Which tools do I need?', 'Every plan starts with a tool list. Most projects need a saw, a drill/driver, a tape measure and a level.'),
    ('Can I share or sell the plan?', 'Plans are for personal use. You may build the project for yourself; copying, sharing or reselling the PDF is not allowed.'),
    ('What if something is wrong with my file?', 'Message us and we will help right away. Contact details are on the About page.')],
-  about_t='About', abouts=['Structbox makes woodworking plans for anyone who wants to build something with wood. Our goal is simple: even someone who has never held a saw should be able to follow the plan and build something real over a weekend.',
+  about_t='About', abouts=['Structbox makes woodworking plans for anyone who wants to build something with wood. Our goal is simple: even someone who has never held a saw should be able to follow the plan and build something real. Some plans take an afternoon; the timber houses take months with a crew.',
    'Every plan includes everything from the shopping list and cutting layout to dimensioned part drawings and step-by-step assembly. Plans for children follow extra safety rules: rounded edges, sunk screws, acrylic instead of glass and no locks.'],
   contact_t='Contact', mail='Email', ig='Instagram',
   foot='Woodworking plans', rights='All rights reserved.',
-  meta_home='Structbox · Woodworking plans', meta_desc='Step-by-step woodworking plans anyone can follow: playhouses, pergola, chicken coop, cat shelter and wooden games. Instant PDF download in inch and metric.'),
+  meta_home='Structbox · Timber house and woodworking plans with free 3D models', meta_desc='Explore timber house plans in a free 3D model, foundation to roof. Step-by-step PDF plans for playhouses, pergolas, coops, furniture and wooden games.'),
 }
 
 # ---------------------------------------------------------------- yardımcılar
-def sayfa(L, yol, baslik, aciklama, govde, alts, gorsel='genel'):
+def sayfa(L, yol, baslik, aciklama, govde, alts, gorsel='genel', veri=None, eski=''):
     # alts: {dil: o dildeki aynı sayfanın adresi}
     t = T[L]
-    nav = [(t['cat'], t['nav'][0]), (t['home'] + '#nasil', t['nav'][1]), (t['guide'], t['nav'][2]), (t['faq'], t['nav'][3]), (t['about'], t['nav'][4])]
-    navh = ''.join(f'<a href="{h}">{e(x)}</a>' for h, x in nav)
+    evler = S['kategoriler'][0]
+    nav = [(kyol(evler, L), evler[L] + ' 3B' if L == 'tr' else '3D ' + evler[L].lower()), (t['cat'], t['nav'][0]), (t['guide'], t['nav'][2]), (t['faq'], t['nav'][3]), (t['about'], t['nav'][4])]
+    navh = ''.join(f'<a href="{h}"{" aria-current=page" if h == yol else ""}>{e(x)}</a>' for h, x in nav)
+    kath = ''.join(f'<a href="{kyol(c, L)}">{e(c[L])}</a>' for c in S['kategoriler'])
+    ld = ''.join(f'<script type="application/ld+json">{json.dumps(v, ensure_ascii=False)}</script>' for v in (veri or []))
     return f'''<!DOCTYPE html>
 <html lang="{t['lang']}" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(baslik)}</title>
-<meta name="claude:search" content="Structbox vitrin sitesi: ahşap yapım planlarının kataloğu. Oyun evleri, bahçe yapıları, hayvan evleri ve ahşap oyunlar için ürün sayfaları, Shopier ve Etsy satın alma düğmeleri. Krem zeminli, lacivert ve ahşap turuncusu renklerde mağaza sitesi.">
 <meta name="description" content="{e(aciklama)}">
 <link rel="icon" href="/img/favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
@@ -130,20 +155,22 @@ def sayfa(L, yol, baslik, aciklama, govde, alts, gorsel='genel'):
 <meta property="og:type" content="website"><meta property="og:site_name" content="Structbox">
 <meta property="og:url" content="{S['alan_adi']}{temiz(yol)}"><meta property="og:image" content="{S['alan_adi']}/img/paylas/{gorsel}.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/stil.css">
+<link rel="stylesheet" href="/stil.css?v={surum('stil.css')}">
+<script src="/site.js?v={surum('site.js')}" defer></script>{ld}
 </head>
-<body id="top">
+<body id="top"{eski}>
 <header class="ust"><div class="kap">
 <a class="logo" href="{t['home']}"><img src="/img/logo.svg" alt="Structbox" width="176" height="50"></a>
 <nav class="menu" id="menu">{navh}</nav>
 <div class="diller">{''.join(f'<a class="dil" href="{alts[x]}" hreflang="{x}" lang="{x}">{ETIKET[x]}</a>' for x in DILLER if x != L)}</div>
-<button class="ac" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('acik')">☰</button>
+<button class="ac" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button>
 </div></header>
 <main>
 {govde}
 </main>
 <footer class="alt"><div class="kap">
 <div><img src="/img/logo-koyu.svg" alt="Structbox" width="150" height="43"><p>{e(t['foot'])}</p></div>
+<div class="altlink">{kath}</div>
 <div class="altlink">{navh}</div>
 <div class="altlink"><a href="{S['magaza']['shopier']}" rel="noopener">Shopier</a><a href="{S['magaza']['etsy']}" rel="noopener">Etsy</a><a href="{S['iletisim']['instagram']}" rel="noopener">Instagram</a></div>
 </div><div class="kap telif">© 2026 Structbox. {e(t['rights'])}</div></footer>
@@ -151,12 +178,45 @@ def sayfa(L, yol, baslik, aciklama, govde, alts, gorsel='genel'):
 </html>
 '''
 
-def kart(k, L):
+def kart(k, L, etiket=True):
     t, u = T[L], P(k, L)
-    return f'''<a class="kart" href="{t['prod'](k)}" data-kat="{KAT[k]['id']}">
+    et = f'<span class="ketiket">{e(KAT[k][L])}</span>' if etiket else ''
+    return f'''<a class="kart" href="{t['prod'](k)}" data-zor="{e(u['skill'] or '')}">
 <div class="kres"><img src="/img/urun/{k}.webp" alt="{e(u['title'])}" loading="lazy" width="900" height="900"></div>
-<div class="kbil"><span class="ketiket">{e(KAT[k][L])}</span><h3>{e(u['title'])}</h3>
+<div class="kbil">{et}<h3>{e(u['title'])}</h3>
 <p class="kmeta">{e(u['skill'] or '')}{' · ' + e(u['hours']) if u['hours'] else ''}</p></div></a>'''
+
+# ---------------------------------------------------------------- 3B evler
+MODEL3B = {'house': '/3b/ev1/', 'house2': '/3b/ev2/'}   # tarayıcıda açılan 3B montaj modeli (kaynak/3b/)
+EVLER = [k for k in S['kategoriler'][0]['urunler'] if k in MODEL3B]
+def asama_say(k):   # modeldeki aşama sayısı, doğrudan model verisinden
+    b = open(os.path.join(KOK, MODEL3B[k].strip('/'), 'model-tam.bin'), 'rb').read()
+    n = int.from_bytes(b[:4], 'little')
+    return len(json.loads(b[4:4 + n])['etiketler'])
+ASAMA_SAY = {k: asama_say(k) for k in EVLER}
+ASAMA = {k: json.load(open(os.path.join(KOK, 'img', 'ev', k, 'asama.json'), encoding='utf-8')) for k in EVLER}
+def adres3b(k, L, birim=None):
+    return f'{MODEL3B[k]}?lang={L}&amp;birim={birim or ("mm" if L == "tr" else "inc")}'
+def kurucu(k, L, oto=False, gizli=False, dugme=True):
+    # evi aşama aşama kuran kaydırıcı: gerçek 3B modelden alınmış kareler (img/ev/<ev>/); son kare betiksiz de görünür
+    t = T[L]; a = ASAMA[k]; son = a[-1]
+    v = e(json.dumps([dict(no=x['no'], ad=x[L]) for x in a], ensure_ascii=False, separators=(',', ':')))
+    return f'''<div class="kurucu" data-ev="{k}" data-asama="{v}"{' data-oto="1"' if oto else ''}{' hidden' if gizli else ''}>
+<div class="ekran"><img class="gorunur" src="/img/ev/{k}/{son['no']:02d}.webp" alt="{e(P(k, L)['title'])} · {e(t['img_alt'])}" width="1080" height="720"{' loading="lazy"' if gizli or not oto else ' fetchpriority="high"'}></div>
+<div class="kumanda"><button class="oynat" type="button" aria-label="{e(t['oynat'])}" data-oynat="{e(t['oynat'])}" data-dur="{e(t['durdur'])}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="o" d="M8 5v14l11-7z"/><path class="d" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+<div class="kay"><input type="range" min="0" max="{len(a) - 1}" value="{len(a) - 1}" aria-label="{e(t['asama'])}"><span class="asama-ad">{e(son[L])}</span></div>
+<a class="btn {'ana' if dugme else 'ikinci'} ac3b" href="{adres3b(k, L)}">{e(t['ac3b'])}</a></div></div>'''
+def ev_kart(k, L):
+    t, u = T[L], P(k, L); sp = u['specs']
+    return f'''<article class="evk"><a class="evk-g" href="{t['prod'](k)}" tabindex="-1" aria-hidden="true"><img src="/img/ev/{k}/dis.webp" alt="" loading="lazy" width="1500" height="1000"></a>
+<div class="evk-b"><h3><a href="{t['prod'](k)}">{e(u['title'])}</a></h3><p>{e(sp[1][1])}</p><p>{e(sp[2][1])}</p>
+<p class="kmeta">{e(t['ev_as'](ASAMA_SAY[k]))} · {e(sp[-1][1])}</p>
+<div class="btns"><a class="btn ana" href="{adres3b(k, L)}">{e(t['ac3b_k'])}</a><a class="btn ikinci" href="{t['prod'](k)}">{e(t['ev_plan'])}</a></div></div></article>'''
+def ozellikler(L):
+    t = T[L]; g = ['asama', 'cati', 'kart', 'olc']
+    return ''.join(f'<div class="oz"><img src="/img/ev/oz-{x}-{L}.webp" alt="" loading="lazy" width="900" height="600"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for x, (a, b) in zip(g, t['oz']))
+def iz_ld(L, adimlar):
+    return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': a, 'item': S['alan_adi'] + temiz(y)} for i, (a, y) in enumerate(adimlar)]}
 
 def satin(k, L, buyuk=True):
     # her dilde iki mağaza: Türkçede önce Shopier, diğerlerinde önce Etsy
@@ -193,50 +253,64 @@ def yaz(yol, icerik):
 
 # ---------------------------------------------------------------- sayfalar
 def ana(L):
-    t = T[L]
-    m1, m2 = ('shopier', 'etsy') if L == 'tr' else ('etsy', 'shopier')
-    stats = ''.join(f'<div><b>{e(a)}</b><span>{e(b)}</span></div>' for a, b in t['stats'])
-    hero_img = ''.join(f'<img src="/img/urun/{k}.webp" alt="" class="h{i}" width="900" height="900">' for i, k in enumerate(['dormer', 'playhouse', 'cottage']))
-    one = ''.join(kart(k, L) for k in S['one_cikan'])
-    kats = ''.join(f'<a class="katk" href="{t["cat"]}#{c["id"]}"><img src="/img/urun/{c["urunler"][0]}.webp" alt="" loading="lazy" width="900" height="900"><span>{e(c[L])}</span><small>{len(c["urunler"])}</small></a>' for c in S['kategoriler'])
-    ins = ''.join(f'<div class="ici"><span class="no">{i+1}</span><h3>{e(a)}</h3><p>{e(b)}</p></div>' for i, (a, b) in enumerate(t['in_items']))
+    t = T[L]; ev = S['kategoriler'][0]; oy = S['kategoriler'][1]
+    sec = ''.join(f'<button type="button" data-ev="{k}" aria-pressed="{"true" if i == 0 else "false"}">{e(t["kisa"].get(k) or P(k, L)["title"])}</button>' for i, k in enumerate(EVLER))
+    kats = ''.join(f'<a class="katk" href="{kyol(c, L)}"><img src="/img/urun/{c["kapak"]}.webp" alt="" loading="lazy" width="900" height="900"><b>{e(c[L])}</b><small>{e(t["ne_n"](len(c["urunler"])))}</small></a>' for c in S['kategoriler'])
+    ins = ''.join(f'<div class="ici"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in t['in_items'])
     how = ''.join(f'<div class="adim"><span class="no">{i+1}</span><h3>{e(a)}</h3><p>{e(b)}</p></div>' for i, (a, b) in enumerate(t['how']))
     g = f'''<section class="hero"><div class="kap hero-ic">
-<div class="hero-yazi"><h1>{e(t['hero_t'])}</h1><p>{e(t['hero_s'])}</p>
-<div class="btns"><a class="btn ana" href="{t['cat']}">{e(t['hero_b1'])}</a><a class="btn ikinci" href="{S['magaza'][m1]}" rel="noopener">{e(t['hero_b2'])}</a><a class="btn ikinci" href="{S['magaza'][m2]}" rel="noopener">{e(t['hero_b3'])}</a></div></div>
-<div class="hero-gorsel">{hero_img}</div></div>
-<div class="kap istat">{stats}</div></section>
-<section class="kap blok"><div class="bas"><h2>{e(t['feat_t'])}</h2><a href="{t['cat']}">{e(t['feat_all'])} {t['ok']}</a></div><div class="izgara">{one}</div></section>
-<section class="kap blok"><h2>{e(t['kat_t'])}</h2><div class="katlar">{kats}</div></section>
-<section class="bant"><div class="kap blok"><h2>{e(t['in_t'])}</h2><div class="dortlu">{ins}</div></div></section>
+<div class="hero-yazi"><h1>{e(t['hero_t'])}</h1><p>{e(t['hero_s'])}</p><a class="hero-link" href="{kyol(ev, L)}">{e(t['hero_b1'])} {t['ok']}</a></div>
+<div class="hero-ev"><div class="ev-sec" role="group" aria-label="{e(ev[L])}">{sec}</div>{''.join(kurucu(k, L, oto=i == 0, gizli=i > 0) for i, k in enumerate(EVLER))}</div></div></section>
+<section class="kap blok"><h2>{e(t['ne_t'])}</h2><div class="katlar">{kats}</div></section>
+<section class="kap blok"><h2>{e(t['ev_t'])}</h2><p class="alt-baslik">{e(t['ev_s'])}</p><div class="evler">{''.join(ev_kart(k, L) for k in EVLER)}</div></section>
+<section class="bant"><div class="kap blok"><h2>{e(t['oz_t'])}</h2><p class="alt-baslik">{e(t['oz_s'])}</p><div class="ozler">{ozellikler(L)}</div></div></section>
+<section class="kap blok"><div class="bas"><h2>{e(t['cocuk_t'])}</h2><a href="{kyol(oy, L)}">{e(t['hepsi'])} {t['ok']}</a></div><div class="izgara">{''.join(kart(k, L, False) for k in oy['urunler'])}</div></section>
+<section class="kap blok"><div class="bas"><h2>{e(t['ilk_t'])}</h2><a href="{t['cat']}">{e(t['feat_all'])} {t['ok']}</a></div><p class="alt-baslik">{e(t['ilk_s'])}</p><div class="izgara dort">{''.join(kart(k, L) for k in S['ilk_proje'])}</div></section>
+<section class="kap blok"><h2>{e(t['in_t'])}</h2><div class="dortlu">{ins}</div></section>
 <section class="kap blok" id="nasil"><h2>{e(t['how_t'])}</h2><div class="uclu">{how}</div></section>
-<section class="kap blok"><a class="rehber-bant" href="{t['guide']}"><div><span class="ketiket">{e(t['nav'][2])}</span><h2>{e(t['g_band_t'])}</h2><p>{e(t['g_band_s'])}</p><span class="btn ana">{e(t['g_band_b'])} {t['ok']}</span></div><img src="/img/rehber-kesit.svg" alt="" width="380" height="290" loading="lazy"></a></section>'''
-    yaz(t['home'], sayfa(L, t['home'], t['meta_home'], t['meta_desc'], g, {x: T[x]['home'] for x in DILLER}))
+<section class="kap blok"><a class="rehber-bant" href="{t['guide']}"><div><h2>{e(t['g_band_t'])}</h2><p>{e(t['g_band_s'])}</p><span class="btn ana">{e(t['g_band_b'])}</span></div><img src="/img/rehber-kesit.svg" alt="" width="380" height="290" loading="lazy"></a></section>'''
+    ld = [{'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Structbox', 'url': S['alan_adi'], 'logo': S['alan_adi'] + '/img/apple-touch-icon.png', 'email': S['iletisim']['eposta'], 'sameAs': [S['iletisim']['instagram'], S['magaza']['shopier'], S['magaza']['etsy']]}]
+    yaz(t['home'], sayfa(L, t['home'], t['meta_home'], t['meta_desc'], g, {x: T[x]['home'] for x in DILLER}, veri=ld))
 
 def katalog(L):
     t = T[L]
-    filt = f'<button class="aktif" data-f="*">{e(t["all"])}</button>' + ''.join(f'<button data-f="{c["id"]}">{e(c[L])}</button>' for c in S['kategoriler'])
-    kartlar = ''.join(kart(k, L) for k in SATILAN)
+    git = ''.join(f'<a href="#{c["id"]}">{e(c[L])}</a>' for c in S['kategoriler'])
+    zor = list(dict.fromkeys(P(k, L)['skill'] for z in ('Beginner', 'Intermediate', 'Advanced') for k in SATILAN if U[k]['en']['skill'] == z))
+    filt = f'<span>{e(t["zor_t"])}</span><button type="button" aria-pressed="true" data-f="*">{e(t["all"])}</button>' + ''.join(f'<button type="button" aria-pressed="false" data-f="{e(z)}">{e(z)}</button>' for z in zor)
+    bol = ''.join(f'''<section class="kat-bolum" id="{c['id']}"><div class="bas"><h2><a href="{kyol(c, L)}">{e(c[L])}</a></h2><a href="{kyol(c, L)}" aria-label="{e(c[L])}: {e(t['kat_git'])}">{e(t['kat_git'])} {t['ok']}</a></div><p class="alt-baslik">{e(c['acik_' + L])}</p>
+<div class="izgara dort">{''.join(kart(k, L, False) for k in c['urunler'])}</div></section>''' for c in S['kategoriler'])
     g = f'''<section class="kap blok"><h1>{e(t['cat_t'])}</h1><p class="alt-baslik">{e(t['cat_s'])}</p>
-<div class="filtre" id="filtre">{filt}</div><div class="izgara" id="izgara">{kartlar}</div></section>
-<script>
-(function(){{var f=document.getElementById('filtre'),k=document.querySelectorAll('#izgara .kart');
-function sec(id){{f.querySelectorAll('button').forEach(function(b){{b.classList.toggle('aktif',b.dataset.f===id)}});k.forEach(function(c){{c.style.display=(id==='*'||c.dataset.kat===id)?'':'none'}})}}
-f.addEventListener('click',function(ev){{if(ev.target.dataset.f){{sec(ev.target.dataset.f);history.replaceState(null,'',ev.target.dataset.f==='*'?location.pathname:'#'+ev.target.dataset.f)}}}});
-if(location.hash)sec(location.hash.slice(1));}})();
-</script>'''
-    yaz(t['cat'], sayfa(L, t['cat'], f"{t['cat_t']} · Structbox", t['meta_desc'], g, {x: T[x]['cat'] for x in DILLER}))
+<nav class="cipler" aria-label="{e(t['kat_t'])}">{git}</nav><div class="filtre" id="filtre" role="group" aria-label="{e(t['zor_t'])}">{filt}</div>{bol}</section>'''
+    yaz(t['cat'], sayfa(L, t['cat'], f"{t['cat_t']} · Structbox", t['meta_desc'], g, {x: T[x]['cat'] for x in DILLER}, eski=f" data-eski='{json.dumps(S['eski_kategori'])}'"))
 
-MODEL3B = {'house': '/3b/ev1/', 'house2': '/3b/ev2/'}   # tarayıcıda açılan 3B montaj modeli (kaynak/3b/)
+def baslik_sayfasi(c, L):
+    # her başlığın kendi sayfası; ahşap evler sayfasında ayrıca 3B kurucular, karşılaştırma ve paket bilgisi var
+    t = T[L]; yol = kyol(c, L); ev = c is S['kategoriler'][0]
+    iz = f'<nav class="iz"><a href="{t["home"]}">Structbox</a> / <a href="{t["cat"]}">{e(t["cat_t"])}</a> / {e(c[L])}</nav>'
+    diger = ''.join(f'<a href="{kyol(d, L)}">{e(d[L])}</a>' for d in S['kategoriler'] if d is not c)
+    if ev:
+        us = [P(k, L) for k in EVLER]
+        sat = [(a, [dict(map(tuple, u['specs'])).get(a, '') for u in us]) for a, _ in us[0]['specs']]
+        sat += [(t['time'], [u['hours'] for u in us]), (t['asama'], [t['ev_as'](ASAMA_SAY[k]) for k in EVLER])]
+        tab = '<tr><td></td>' + ''.join(f'<th scope="col"><a href="{t["prod"](k)}">{e(P(k, L)["title"])}</a></th>' for k in EVLER) + '</tr>' + ''.join(f'<tr><th scope="row">{e(a)}</th>' + ''.join(f'<td>{e(x)}</td>' for x in v) + '</tr>' for a, v in sat)
+        bol = ''.join(f'''<section class="ev-bolum"><div class="bas"><h2><a href="{t['prod'](k)}">{e(P(k, L)['title'])}</a></h2><a href="{t['prod'](k)}">{e(t['ev_plan'])} {t['ok']}</a></div><p class="alt-baslik">{e(P(k, L)['specs'][1][1])}. {e(P(k, L)['specs'][2][1])}.</p>{kurucu(k, L)}</section>''' for k in EVLER)
+        paket = ''.join(f'<li>{e(x)}</li>' for x in us[-1]['icerik'][1:])
+        g = f'''<section class="kap blok">{iz}<h1>{e(t['evs_t'])}</h1><p class="alt-baslik">{e(c['acik_' + L])}</p>{bol}</section>
+<section class="bant"><div class="kap blok"><h2>{e(t['oz_t'])}</h2><p class="alt-baslik">{e(t['oz_s'])}</p><div class="ozler">{ozellikler(L)}</div></div></section>
+<section class="kap blok"><h2>{e(t['evs_kars'])}</h2><div class="tablo"><table class="kars">{tab}</table></div></section>
+<section class="kap blok iki"><div><h2>{e(t['evs_al'])}</h2><ul class="tik">{paket}</ul></div><div class="uyari"><h2>{e(t['ruhsat_t'])}</h2><p>{e(t['ruhsat'])}</p><p><a href="{t['guide']}">{e(t['g_band_t'])} {t['ok']}</a></p></div></section>'''
+    else:
+        g = f'''<section class="kap blok">{iz}<h1>{e(c[L])}</h1><p class="alt-baslik">{e(c['acik_' + L])}</p><div class="izgara">{''.join(kart(k, L, False) for k in c['urunler'])}</div></section>'''
+    g += f'<section class="kap blok"><h2>{e(t["kat_diger"])}</h2><nav class="cipler">{diger}</nav></section>'
+    ld = [iz_ld(L, [('Structbox', t['home']), (t['cat_t'], t['cat']), (c[L], yol)])]
+    yaz(yol, sayfa(L, yol, f"{t['evs_t'] if ev else c[L] + (' için yapım planları' if L == 'tr' else ' plans')} · Structbox", c['acik_' + L], g, {x: kyol(c, x) for x in DILLER}, gorsel='genel' if ev else c['kapak'], veri=ld))
+
 def model3b(k, L):
+    # satın alma düğmelerinin altında 3B kutusu; İngilizcede inç ve metrik ev ayrı ayrı
     if k not in MODEL3B: return ''
-    t = dict(T[L])
-    t['m3b_n'] = t['m3b_n2']   # bütün 3B modeller herkese açık: kod yok
-    if L == 'tr':   # Türkiye: metrik ev
-        return f'<p class="model3b"><a class="btn ikinci" href="{MODEL3B[k]}?lang={L}&amp;birim=mm" target="_blank" rel="noopener">{e(t["m3b"])} {t["ok"]}</a><br><small>{e(t["m3b_n"])}</small></p>'
-    # İngilizce: inç evi (ABD) ve metrik ev (Avrupa) ayrı ayrı
-    return (f'<p class="model3b"><a class="btn ikinci" href="{MODEL3B[k]}?lang={L}&amp;birim=inc" target="_blank" rel="noopener">{e(t["m3b"])}: Imperial (in) {t["ok"]}</a> '
-            f'<a class="btn ikinci" href="{MODEL3B[k]}?lang={L}&amp;birim=mm" target="_blank" rel="noopener">Metric (mm) {t["ok"]}</a><br><small>{e(t["m3b_n"])}</small></p>')
+    t = T[L]
+    d = f'<a class="btn ikinci" href="{adres3b(k, L)}">{e(t["ac3b_k"])}</a>' if L == 'tr' else f'<a class="btn ikinci" href="{adres3b(k, L, "inc")}">Imperial house (in)</a><a class="btn ikinci" href="{adres3b(k, L, "mm")}">Metric house (mm)</a>'
+    return f'<div class="kutu3b"><h2>{e(t["kutu3b_t"])}</h2><p>{e(t["ev_as"](ASAMA_SAY[k]))}. {e(t["oz_s"])}</p><div class="btns">{d}</div></div>'
 
 def urun(k, L):
     t = T[L]; u = P(k, L); um = U[k]['enM']
@@ -252,28 +326,36 @@ def urun(k, L):
     fact = lambda a, b: f'<div><span>{e(a)}</span><b>{e(str(b))}</b></div>' if b else ''
     rel = [x for x in KAT[k]['urunler'] if x != k][:3]
     if len(rel) < 3: rel += [x for x in S['one_cikan'] if x != k and x not in rel][:3 - len(rel)]
+    c = KAT[k]
+    if k in MODEL3B:   # evler: durağan görsel yerine evi kuran kaydırıcı ve modelden iç görünüşler
+        ic = [('ic1', t['ic1b']), ('ic2', t['ic2'])] if os.path.exists(os.path.join(KOK, 'img', 'ev', k, 'ic2.webp')) else [('ic1', t['ic1'])]
+        fig = ''.join(f'<figure><img src="/img/ev/{k}/{d}.webp" alt="" loading="lazy" width="1300" height="1050"><figcaption>{e(a)}</figcaption></figure>' for d, a in reversed(ic))
+        if olcu: fig += f'<figure><img src="{olcu[-1 if L == "en" else 0][0]}" alt="{e(t["dim_alt"])}" loading="lazy" width="1350" height="1050"><figcaption>{e(t["plan_g"])}</figcaption></figure>'
+        galeri = f'<div class="galeri ev-galeri">{kurucu(k, L, dugme=False)}{fig}</div>'
+        ruhsat = f'<div class="uyari"><h2>{e(t["ruhsat_t"])}</h2><p>{e(t["ruhsat"])}</p></div>'
+    else:
+        galeri = f'''<div class="galeri"><div class="buyuk"><img id="gbuyuk" src="/img/urun/{k}.webp" alt="{e(u['title'])} · {e(t['img_alt'])}" width="900" height="900"></div>
+<div class="kucuk" id="gkucuk">{thumbs}</div></div>'''
+        ruhsat = ''
     g = f'''<section class="kap blok urun">
-<nav class="iz"><a href="{t['home']}">Structbox</a> / <a href="{t['cat']}#{KAT[k]['id']}">{e(KAT[k][L])}</a></nav>
-<div class="urun-ic">
-<div class="galeri"><div class="buyuk"><img id="gbuyuk" src="/img/urun/{k}.webp" alt="{e(u['title'])} · {e(t['img_alt'])}" width="900" height="900"></div>
-<div class="kucuk" id="gkucuk">{thumbs}</div></div>
-<div class="bilgi"><span class="ketiket">{e(KAT[k][L])}</span><h1>{e(u['title'])}</h1><p class="ozet">{e(u['summary'] or '')}</p>
+<nav class="iz"><a href="{t['home']}">Structbox</a> / <a href="{kyol(c, L)}">{e(c[L])}</a></nav>
+<div class="urun-ic">{galeri}
+<div class="bilgi"><h1>{e(u['title'])}</h1><p class="ozet">{e(u['summary'] or '')}</p>
 <div class="olgu">{fact(t['skill'], u['skill'])}{fact(t['time'], u['hours'])}{fact(t['parts'], u['parts'])}{fact(t['steps'], u['steps'])}</div>
 <div class="btns">{satin(k, L)}</div><p class="not">{e(u.get('buy_note') or t['buy_note'])}</p>{model3b(k, L)}
 <h2>{e(t['specs_t'])}</h2><table class="olcu">{specs}</table>
 {f"<h2>{e(t['feats_t'])}</h2><ul class='tik'>{feats}</ul>" if feats else ''}
-<h2>{e(u.get('icerik_t') or t['pdf_t'])}</h2><ul class="tik">{pdf}</ul></div></div></section>
-<section class="kap blok"><h2>{e(t['related'])}</h2><div class="izgara">{''.join(kart(x, L) for x in rel)}</div></section>
-<script>
-(function(){{var b=document.getElementById('gbuyuk'),k=document.getElementById('gkucuk');k.addEventListener('click',function(ev){{var x=ev.target.closest('button');if(!x)return;b.src=x.dataset.src;k.querySelectorAll('button').forEach(function(y){{y.classList.toggle('aktif',y===x)}})}})}})();
-</script>'''
-    yaz(t['prod'](k), sayfa(L, t['prod'](k), f"{u['title']} · Structbox", (u['summary'] or '')[:155], g, {x: T[x]['prod'](k) for x in DILLER}, k))
+<h2>{e(u.get('icerik_t') or t['pdf_t'])}</h2><ul class="tik">{pdf}</ul>{ruhsat}</div></div></section>
+<section class="kap blok"><h2>{e(t['related'])}</h2><div class="izgara">{''.join(kart(x, L) for x in rel)}</div></section>'''
+    ld = [iz_ld(L, [('Structbox', t['home']), (c[L], kyol(c, L)), (u['title'], t['prod'](k))])]
+    yaz(t['prod'](k), sayfa(L, t['prod'](k), f"{u['title']} · Structbox", (u['summary'] or '')[:155], g, {x: T[x]['prod'](k) for x in DILLER}, k, veri=ld))
 
 def sss(L):
     t = T[L]
     q = ''.join(f'<details><summary>{e(a)}</summary><p>{e(b)}</p></details>' for a, b in t['faqs'])
     g = f'<section class="kap blok dar"><h1>{e(t["faq_t"])}</h1><div class="sss">{q}</div></section>'
-    yaz(t['faq'], sayfa(L, t['faq'], f"{t['faq_t']} · Structbox", t['meta_desc'], g, {x: T[x]['faq'] for x in DILLER}))
+    ld = [{'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': a, 'acceptedAnswer': {'@type': 'Answer', 'text': b}} for a, b in t['faqs']]}]
+    yaz(t['faq'], sayfa(L, t['faq'], f"{t['faq_t']} · Structbox", t['meta_desc'], g, {x: T[x]['faq'] for x in DILLER}, veri=ld))
 
 def hakkinda(L):
     t = T[L]; i = S['iletisim']
@@ -289,7 +371,7 @@ def hakkinda(L):
 def bulunamadi():
     # GitHub Pages bulunamayan her adreste bu sayfayı gösterir (Türkçe + İngilizce)
     t = T['tr']; te = T['en']
-    g = f'''<section class="kap blok dar"><span class="ketiket">404</span><h1>Sayfa bulunamadı</h1>
+    g = f'''<section class="kap blok dar"><h1>Sayfa bulunamadı</h1>
 <p class="alt-baslik">Aradığın sayfa taşınmış ya da hiç olmamış olabilir. <span lang="en">Page not found.</span></p>
 <div class="btns"><a class="btn ana" href="/">Ana sayfa</a><a class="btn ikinci" href="{t['cat']}">Bütün planlar</a><a class="btn ikinci" href="{te['home']}" lang="en">English</a></div></section>'''
     yaz('/404.html', sayfa('tr', '/404.html', 'Sayfa bulunamadı · Structbox', t['meta_desc'], g, {x: T[x]['home'] for x in DILLER}))
@@ -317,7 +399,7 @@ def rehber(L):
         return f"{os.path.getsize(os.path.join(REH, 'pdf', PDF_AD[x])) / 1e6:.1f} MB"
     btn = ''.join(f'<a class="btn magaza {"ana" if i == 0 else "ikinci"}" href="/indir/{PDF_AD[x]}" download lang="{x}"><b>{e(PDF_ETIKET[x][1])}</b><small>PDF · {boyut(x)}</small></a>' for i, x in enumerate(sira))
     maddeler = ''.join(f'<li>{e(m)}</li>' for m in t['g_list'])
-    g = f'''<section class="kap blok dar"><span class="ketiket">Structbox · {e(t['nav'][2])}</span><h1>{e(t['g_t'])}</h1>
+    g = f'''<section class="kap blok dar"><h1>{e(t['g_t'])}</h1>
 <p class="alt-baslik">{e(t['g_s'])}</p>
 <div class="btns">{btn}</div><p class="not">{e(t['g_note'])}</p>
 <h2>{e(t['g_in'])}</h2><ul class="tik">{maddeler}</ul></section>'''
@@ -338,6 +420,8 @@ shutil.rmtree(os.path.join(DIST, '3b', 'ortak'))
 for _d in os.listdir(os.path.join(DIST, '3b')):
     _ej = os.path.join(DIST, '3b', _d, 'ev.json')
     _ev = _json.load(open(_ej, encoding='utf-8'))
+    _k = next(k for k, v in MODEL3B.items() if v == f'/3b/{_d}/')   # panelden ürün sayfasına giden düğme
+    _ev.update({'urun_' + L: temiz(T[L]['prod'](_k)) for L in DILLER})
     _m = _sablon.replace('{{ev_json}}', _json.dumps(_ev, ensure_ascii=False))
     for _k in ('baslik_tr', 'aciklama_meta'):
         _m = _m.replace('{{%s}}' % _k, e(_ev[_k]))
@@ -352,7 +436,8 @@ for _d in os.listdir(os.path.join(DIST, '3b')):
     _i = os.path.join(_k, 'index.html')
     _m = open(_i, encoding='utf-8').read().replace('__SURUM__', _h)
     open(_i, 'w', encoding='utf-8').write(_m)
-shutil.copy(os.path.join(KOK, 'stil.css'), os.path.join(DIST, 'stil.css'))
+for _f in ('stil.css', 'site.js'): shutil.copy(os.path.join(KOK, _f), os.path.join(DIST, _f))
+for _k in EVLER: os.remove(os.path.join(DIST, 'img', 'ev', _k, 'asama.json'))
 os.makedirs(os.path.join(DIST, 'indir'))
 for _f in (PDF_AD[x] for x in DILLER): shutil.copy(os.path.join(KOK, 'rehber', 'pdf', _f), os.path.join(DIST, 'indir', _f))
 # ana sayfa rehber bandı için yazısız kesit görseli (renkler sabit)
@@ -362,6 +447,7 @@ _svg = re.sub(r'<text[^>]*>.*?</text>', '', _svg).replace('viewBox="0 0 760 630"
 _svg = re.sub(r'var\((--[a-z0-9-]+)\)', lambda m: RENK[m.group(1)], _svg)
 open(os.path.join(DIST, 'img', 'rehber-kesit.svg'), 'w', encoding='utf-8').write(_svg)
 for L in DILLER:
+    for c in S['kategoriler']: baslik_sayfasi(c, L)
     ana(L); katalog(L); sss(L); hakkinda(L); rehber(L)
 bulunamadi()
 for L in DILLER:
@@ -384,10 +470,15 @@ def paylas_gorseli(ad, urunler):
         zemin.paste(im, (x, y), im)
     os.makedirs(os.path.join(DIST, 'img', 'paylas'), exist_ok=True)
     zemin.save(os.path.join(DIST, 'img', 'paylas', f'{ad}.jpg'), quality=85)
-paylas_gorseli('genel', ['dormer', 'playhouse', 'cottage'])
-for k in SATILAN: paylas_gorseli(k, [k])
+def paylas_ev(ad, k):
+    zemin = Image.new('RGB', (1200, 630), (247, 240, 232)); im = Image.open(os.path.join(KOK, 'img', 'ev', k, 'dis.webp')).convert('RGBA')
+    im = im.crop(im.getbbox()); o = min(1130 / im.width, 590 / im.height); im = im.resize((int(im.width * o), int(im.height * o)), Image.LANCZOS)
+    zemin.paste(im, ((1200 - im.width) // 2, (630 - im.height) // 2), im); os.makedirs(os.path.join(DIST, 'img', 'paylas'), exist_ok=True)
+    zemin.save(os.path.join(DIST, 'img', 'paylas', f'{ad}.jpg'), quality=86)
+paylas_ev('genel', 'house2')
+for k in SATILAN: paylas_ev(k, k) if k in EVLER else paylas_gorseli(k, [k])
 # site haritası
-adresler = [T[L][p] for L in DILLER for p in ('home', 'cat', 'guide', 'faq', 'about')] + [T[L]['prod'](k) for L in DILLER for k in SATILAN]
+adresler = [T[L][p] for L in DILLER for p in ('home', 'cat', 'guide', 'faq', 'about')] + [kyol(c, L) for L in DILLER for c in S['kategoriler']] + [T[L]['prod'](k) for L in DILLER for k in SATILAN]
 open(os.path.join(DIST, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{S["alan_adi"]}{temiz(a)}</loc></url>' for a in adresler) + '</urlset>\n')
 open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {S["alan_adi"]}/sitemap.xml\n')
 open(os.path.join(DIST, '.nojekyll'), 'w').write('')

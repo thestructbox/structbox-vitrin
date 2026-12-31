@@ -33,12 +33,12 @@ h1{font-size:1.05rem;margin:2px 16px 2px;line-height:1.3}
 .asama .ad{font-size:.85rem;min-height:2.6em;color:var(--lac);line-height:1.3}
 .dugmeler{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .dugmeler button{flex:1;min-width:0;border:0;border-radius:999px;padding:7px 8px;font:500 .78rem Poppins,sans-serif;cursor:pointer;background:var(--lac);color:#fff}
-.birim-kutu{margin:10px 0 2px}
+.birim-kutu{margin:10px 16px 2px}
 .birim-sec{display:flex;border:1.5px solid var(--lac);border-radius:999px;overflow:hidden}
 .birim-sec button{flex:1;border:0;background:#fff;padding:8px 6px;font:600 .82rem Poppins,sans-serif;cursor:pointer;color:var(--lac)}
 .birim-sec button.secili{background:var(--lac);color:#fff}
 .birim-not{font-size:.72rem;color:#5b6470;margin:5px 2px 0}
-.cati-kutu{margin:10px 0 4px;display:flex;gap:8px}
+.cati-kutu{margin:10px 16px 4px;display:flex;gap:8px}
 .cati-kutu button{flex:1}
 #olcu-etiket{position:fixed;z-index:6;pointer-events:none;transform:translate(-50%,-130%);background:#1F2937;color:#fff;font:600 .8rem Poppins,sans-serif;padding:5px 10px;border-radius:8px;white-space:nowrap;display:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 #olcu-etiket small{display:block;font-weight:400;opacity:.8;font-size:.7rem}
@@ -55,16 +55,8 @@ h1{font-size:1.05rem;margin:2px 16px 2px;line-height:1.3}
 .liste .no{font-weight:700;color:var(--tur);flex:none;width:1.6em}
 .alt-bilgi{padding:8px 16px 12px;border-top:1px solid var(--cizgi);font-size:.75rem;color:var(--ard)}
 .alt-bilgi a{color:var(--tur);font-weight:700;text-decoration:none}
-.kilit{padding:12px 16px 14px;border-top:1px solid var(--cizgi);background:var(--krem2)}
-.kilit p{margin:0 0 8px;font-size:.82rem;line-height:1.45;color:var(--ard)}
-.kilit form{display:flex;gap:6px}
-.kilit input{flex:1;min-width:0;border:1.5px solid var(--lac);border-radius:999px;padding:7px 12px;font:500 .85rem Poppins,sans-serif;text-transform:uppercase;letter-spacing:.04em}
-.kilit button{border:0;border-radius:999px;padding:7px 14px;font:700 .8rem Poppins,sans-serif;background:var(--tur);color:#fff;cursor:pointer}
-.kilit button:hover{background:var(--tur2)}
-.kilit .hata{color:#B42318;font-size:.8rem;margin-top:6px;min-height:1.2em}
-.kilit .al{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.kilit .al a{flex:1;text-align:center;border:1.5px solid var(--lac);border-radius:999px;padding:6px 8px;font:500 .78rem Poppins,sans-serif;color:var(--lac);text-decoration:none}
-.kilit .al a:hover{background:var(--lac);color:#fff}
+.alt-bilgi .plan-al{display:block;text-align:center;background:var(--tur);color:#fff;border-radius:999px;padding:10px 14px;font-size:.88rem;margin-bottom:8px}
+.alt-bilgi .plan-al:hover{background:var(--tur2)}
 .gizli{display:none!important}
 .ipucu{position:fixed;right:14px;bottom:14px;background:rgba(31,41,55,.82);color:#fff;font-size:.75rem;padding:6px 12px;border-radius:999px;z-index:2}
 #yukleniyor{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--ard);z-index:3;pointer-events:none}
@@ -99,7 +91,12 @@ h1{font-size:1.05rem;margin:2px 16px 2px;line-height:1.3}
 @media (max-width:760px){
  #kart{top:8px;left:8px;right:8px;width:auto;max-height:44vh}
  .panel{top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:46vh}
- .panel.kapali .liste,.panel.kapali .alt,.panel.kapali .alt-bilgi{display:none}
+ /* telefon: panel kapalıyken yalnız aşama kaydırıcısı, çatı/ölçme ve plan düğmesi; ☰ ile hepsi açılır ve panel kendi içinde kayar */
+ .panel{overflow-y:auto;overscroll-behavior:contain;max-height:56vh}
+ .panel>*{flex:none}.panel .liste{overflow:visible}
+ .panel.kapali h1,.panel.kapali .liste,.panel.kapali .alt,.panel.kapali .birim-kutu,.panel.kapali .cati-ek,.panel.kapali .alt-bilgi span{display:none}
+ .panel .ust{order:0;padding:10px 14px 6px}.panel h1{order:1}.panel .asama{order:2;padding:8px 14px 10px}.panel .cati-kutu{order:3;margin:8px 14px 0}.panel .birim-kutu{order:4}.panel .alt{order:5;margin-top:8px}.panel .alt-bilgi{order:6;border:0;padding:8px 14px 12px}.panel .liste{order:7}
+ .asama .ad{min-height:1.3em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.alt-bilgi .plan-al{margin-bottom:0}.panel:not(.kapali) .plan-al{margin-bottom:8px}
  .ac{display:inline-block}
  .ipucu{display:none}
 }
@@ -109,19 +106,13 @@ h1{font-size:1.05rem;margin:2px 16px 2px;line-height:1.3}
 <body>
 <div id="sahne"></div>
 <div id="yukleniyor">Model yükleniyor…</div>
-<aside class="panel" id="panel">
+<aside class="panel kapali" id="panel">
  <div class="ust"><a href="/" id="ana-link"><img src="/img/logo.svg" alt="Structbox"></a><span class="bosluk"></span><button class="dil ac" id="ac">☰</button><span class="dil-sec" role="group" aria-label="Dil / Language"><button id="dil-tr" lang="tr">TR</button><button id="dil-en" lang="en">EN</button></span></div>
  <h1 id="baslik">{{baslik_tr}}</h1>
  <p class="alt" id="aciklama">Aşamalar montaj paftalarındaki sırayla numaralı. Kaydırıcıyla evi adım adım kur ya da her aşamayı kutucuğundan aç, kapat.</p>
  <div class="birim-kutu"><div class="birim-sec" role="group"><button id="b-mm" type="button">Metrik (mm)</button><button id="b-inc" type="button">İnç (in)</button></div><p class="birim-not" id="birim-not"></p></div>
  <div class="cati-kutu"><button id="cati" type="button">Çatıyı kaldır</button><button id="olc" type="button" class="acik">Uzunluk ölç</button></div>
- <div class="cati-kutu"><button id="tef" type="button">Tefrişi kaldır</button><button id="elk" type="button" class="acik">Elektrik tesisatını göster</button></div>
- <div class="kilit gizli" id="kilit">
-  <p id="kilit-yazi"></p>
-  <form id="kod-form"><input id="kod" autocomplete="off" spellcheck="false" placeholder="EV2-XXXX-XXXX" aria-label="Kod"><button id="kod-ac" type="submit"></button></form>
-  <div class="hata" id="hata"></div>
-  <div class="al"><a href="https://www.shopier.com/structbox" target="_blank" rel="noopener" id="al1"></a><a href="https://www.etsy.com/shop/Structbox" target="_blank" rel="noopener" id="al2"></a></div>
- </div>
+ <div class="cati-kutu cati-ek"><button id="tef" type="button">Tefrişi kaldır</button><button id="elk" type="button" class="acik">Elektrik tesisatını göster</button></div>
  <div class="asama gizli" id="asama-kutu">
   <label for="kaydir" id="asama-baslik">Montaj aşaması</label>
   <input type="range" id="kaydir" min="0" max="33" value="33">
@@ -198,17 +189,11 @@ const METIN = {
   tr: {baslik: EV.baslik_tr, aciklama: 'Aşamalar montaj paftalarındaki sırayla numaralı. Kaydırıcıyla evi adım adım kur ya da her aşamayı kutucuğundan aç, kapat.',
        asama: 'Montaj aşaması', bitmis: 'Bitmiş ev', hepsi: 'Hepsini aç', cati_kaldir: 'Çatıyı kaldır', kat_kaldir: 'Çatı katını kaldır', cati_goster: 'Çatıyı göster', tef_kaldir: 'Tefrişi kaldır', tef_goster: 'Tefrişi göster', el_gizle: 'Elektrik tesisatını gizle', el_goster: 'Elektrik tesisatını göster', b_mm: 'Metrik (mm)', b_inc: 'İnç (in)', not_mm: EV.not_mm_tr, not_inc: EV.not_inc_tr, olc: 'Uzunluk ölç', olc_kapat: 'Ölçmeyi kapat', olc_ipucu: 'İki noktaya tıkla · yeşil kare: köşe yakalandı · Esc: temizle', ipucu: 'Tıkla: özellikler ve Gizle düğmesi · Çift tık: gizle · Sağ tık: gizle / tümünü göster · Sol sürükle: döndür · Sağ sürükle: kaydır · Tekerlek: yakınlaştır', tumunu_goster: 'Tümünü göster', gizle_ipucu: 'Parçayı gizlemek için üstüne çift tıkla ya da tıklayıp kartta Gizle düğmesine bas.', bu_gizle: 'Bu parçayı gizle', k_gizle: 'Gizle', k_mal: 'Malzeme', k_kes: 'Kesim', k_bag: 'Bağlantı ve vidalar', k_not: 'Not', k_olcu: 'Ölçülen boyut', k_kapat: 'Kapat', k_gorsel: 'Sürükle: yukarı-aşağı / sağa-sola çevir · Tekerlek veya + −: yakınlaştır · ⤢: büyüt', k_buyut: 'Büyüt', k_yakin: 'Yakınlaştır', k_uzak: 'Uzaklaştır',
        yukle: 'Model yükleniyor…', ana: '/', urun: '/', dil: 'EN',
-       kilit: 'Burada bitmiş evi döndürerek inceleyebilirsin. Temelden anahtar teslime bütün montaj aşamalarını adım adım görmek için planı satın aldıktan sonra sana verilen kodu gir.',
-       ac: 'Aşamaları aç', al1: "Shopier'den al", al2: "Etsy'den al",
-       yanlis: 'Kod doğru değil. Büyük-küçük harf ve tire fark etmez; harfleri kontrol et.', bekle: 'Açılıyor…', kilitli_aciklama: 'Bitmiş evi fareyle döndür, yakınlaştır.',
-       alt: 'Plan, ölçüler ve adım adım anlatım PDF montaj paftalarında. <a href="/">structbox.com.tr</a>'},
+       alt: 'Bütün ölçüler, kesim listeleri ve adım adım anlatım PDF montaj paftalarında.', plan: 'Planı incele ve satın al'},
   en: {baslik: EV.baslik_en, aciklama: 'Stages are numbered in the order of the assembly sheets. Build the house step by step with the slider, or switch each stage on and off with its checkbox.',
        asama: 'Assembly stage', bitmis: 'Finished house', hepsi: 'Show all', cati_kaldir: 'Remove roof', kat_kaldir: 'Remove attic', cati_goster: 'Show roof', tef_kaldir: 'Hide furniture', tef_goster: 'Show furniture', el_gizle: 'Hide wiring', el_goster: 'Show wiring', b_mm: 'Metric (mm)', b_inc: 'Imperial (in)', not_mm: EV.not_mm_en, not_inc: EV.not_inc_en, olc: 'Measure', olc_kapat: 'Stop measuring', olc_ipucu: 'Click two points · green square: corner snapped · Esc: clear', ipucu: 'Click: details and Hide button · Double-click: hide · Right-click: hide / show all · Left drag: rotate · Right drag: pan · Wheel: zoom', tumunu_goster: 'Show all', gizle_ipucu: 'To hide a part, double-click it, or click it and press Hide on its card.', bu_gizle: 'Hide this part', k_gizle: 'Hide', k_mal: 'Material', k_kes: 'Cutting', k_bag: 'Fixing and fasteners', k_not: 'Note', k_olcu: 'Measured size', k_kapat: 'Close', k_gorsel: 'Drag: tilt up-down / turn · Wheel or + −: zoom · ⤢: enlarge', k_buyut: 'Enlarge', k_yakin: 'Zoom in', k_uzak: 'Zoom out',
        yukle: 'Loading model…', ana: '/en/', urun: '/en/', dil: 'TR',
-       kilit: 'Here you can rotate and explore the finished house. To see every assembly stage from foundation to handover, enter the code you received after buying the plan.',
-       ac: 'Unlock stages', al1: 'Buy on Etsy', al2: 'Buy on Shopier',
-       yanlis: 'That code is not right. Case and dashes do not matter; check the letters.', bekle: 'Unlocking…', kilitli_aciklama: 'Rotate and zoom the finished house with your mouse or fingers.',
-       alt: 'Plans, sizes and step-by-step instructions are in the PDF assembly sheets. <a href="/en/">structbox.com.tr</a>'}
+       alt: 'All sizes, cut lists and step-by-step instructions are in the PDF assembly sheets.', plan: 'See the plan and buy'}
 };
 const qs = new URLSearchParams(location.search);
 let kayitli_dil = null;
@@ -219,6 +204,7 @@ let dil = qs.get('lang') === 'en' || qs.get('lang') === 'tr' ? qs.get('lang')
 let kayitli_birim = null;
 try { kayitli_birim = localStorage.getItem('structbox-birim'); } catch (e) {}
 let birim = qs.get('birim') === 'inc' || qs.get('birim') === 'mm' ? qs.get('birim') : (kayitli_birim === 'inc' ? 'inc' : 'mm');
+const ilk_asama = parseInt(qs.get('asama'), 10);   // ?asama=18: siteden seçilen aşamayla açılır
 const ek = () => (birim === 'inc' ? '-inc' : '');
 function adres_yaz() { history.replaceState(null, '', '?lang=' + dil + '&birim=' + birim); }
 const $ = (id) => document.getElementById(id);
@@ -230,7 +216,6 @@ try {
 } catch (hata) {
   // WebGL yoksa aşama görselini göster
   $('yukleniyor').style.pointerEvents = 'auto';
-  $('kilit').classList.add('gizli');
   $('aciklama').textContent = '';
   $('yukleniyor').innerHTML = `<div style="margin-left:${innerWidth > 760 ? 390 : 0}px;max-width:calc(100vw - ${innerWidth > 760 ? 410 : 20}px);text-align:center;padding:20px">
     <p>${dil === 'tr' ? 'Tarayıcınız 3B görüntülemeyi (WebGL) desteklemiyor.' : 'Your browser does not support 3D viewing (WebGL).'}</p>
@@ -345,9 +330,8 @@ function metinleri_yaz() {
   document.documentElement.lang = dil;
   $('baslik').textContent = m.baslik; $('aciklama').textContent = m.aciklama;
   $('asama-baslik').textContent = m.asama; $('bitmis').textContent = m.bitmis; $('hepsi').textContent = m.hepsi;
-  $('ipucu').textContent = m.ipucu; $('dil-tr').classList.toggle('secili', dil === 'tr'); $('dil-en').classList.toggle('secili', dil === 'en'); $('alt-bilgi').innerHTML = m.alt;
+  $('ipucu').textContent = m.ipucu; $('dil-tr').classList.toggle('secili', dil === 'tr'); $('dil-en').classList.toggle('secili', dil === 'en'); $('alt-bilgi').innerHTML = '<a class="plan-al" href="' + EV['urun_' + dil] + '">' + m.plan + ' →</a><span>' + m.alt + '</span>';
   $('ana-link').href = m.ana; $('yukleniyor').textContent = m.yukle;
-  $('kilit-yazi').textContent = m.kilit; $('kod-ac').textContent = m.ac;
   cati_yaz();
   $('tef').textContent = tef_kalkik ? m.tef_goster : m.tef_kaldir;
   $('elk').textContent = el_kalkik ? m.el_goster : m.el_gizle;
@@ -356,10 +340,6 @@ function metinleri_yaz() {
   $('birim-not').textContent = birim === 'inc' ? m.not_inc : m.not_mm;
   $('olc').textContent = olcum ? m.olc_kapat : m.olc;
   if (olcum) $('ipucu').textContent = m.olc_ipucu;
-  const shop = ['https://www.shopier.com/structbox', 'https://www.etsy.com/shop/Structbox'];
-  $('al1').textContent = m.al1; $('al2').textContent = m.al2;
-  $('al1').href = dil === 'tr' ? shop[0] : shop[1]; $('al2').href = dil === 'tr' ? shop[1] : shop[0];
-  if (!tam) $('aciklama').textContent = m.kilitli_aciklama;
   document.title = m.baslik + ' · Structbox';
   if (V && tam) {
     const secili = V.etiketler.map((e, j) => $('k' + j).checked);
@@ -854,7 +834,6 @@ async function tam_yukle() {
 function tam_ac(json, bin) {
   tam = true;
   kur(json, bin);
-  $('kilit').classList.add('gizli');
   $('asama-kutu').classList.remove('gizli');
   $('liste').classList.remove('gizli');
   listeyi_yaz();
@@ -890,6 +869,7 @@ $('b-mm').onclick = () => birim_sec('mm');
 $('b-inc').onclick = () => birim_sec('inc');
 adres_yaz();
 tam_ac(...await tam_yukle());
+if (ilk_asama >= 0 && ilk_asama < V.etiketler.length) asamaya(ilk_asama);
 yerlestir();
 $('yukleniyor').style.display = 'none';
 window.__hazir = true;

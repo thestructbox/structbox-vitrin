@@ -31,7 +31,7 @@
     ],
     [
      "Paftalar",
-     "85 A3 montaj paftası · DXF + PDF"
+     "85 A3 montaj paftası · PDF"
     ]
    ],
    "features": [
@@ -50,13 +50,13 @@
    "steps": 41,
    "materials": 40,
    "magaza_alt": {
-    "shopier": "Türkiye · Türkçe DXF + PDF paftalar, mm",
-    "etsy": "Dünya geneli · İngilizce DXF + PDF, inç ve mm"
+    "shopier": "Türkiye · Türkçe PDF paftalar, mm",
+    "etsy": "Dünya geneli · İngilizce PDF, inç ve mm"
    },
-   "buy_note": "Dijital ürün: A3 montaj paftaları (DXF + PDF). Ahşap ya da malzeme gönderilmez.",
+   "buy_note": "Dijital ürün: A3 montaj paftaları (PDF). Ahşap ya da malzeme gönderilmez.",
    "icerik_t": "Pakette",
    "icerik": [
-    "85 A3 montaj paftası, DXF (AutoCAD ve benzeri programlar) ve PDF",
+    "85 A3 montaj paftası, PDF; A3 basılır ya da ekranda okunur",
     "Kapak, pafta listesi, iş sırası ve süreler",
     "Mimari planlar, kesit, cepheler ve detaylar",
     "Malzeme, alet, bağlantı ve kesim listeleri",
@@ -95,7 +95,7 @@
     ],
     [
      "Sheets",
-     "85 A3 assembly sheets · DXF + PDF"
+     "85 A3 assembly sheets · PDF"
     ]
    ],
    "features": [
@@ -114,13 +114,13 @@
    "steps": 41,
    "materials": 40,
    "magaza_alt": {
-    "shopier": "Turkey · Turkish DXF + PDF sheets, metric",
-    "etsy": "Worldwide · English DXF + PDF, inch and metric"
+    "shopier": "Turkey · Turkish PDF sheets, metric",
+    "etsy": "Worldwide · English PDF, inch and metric"
    },
-   "buy_note": "Digital product: A3 assembly sheets (DXF + PDF). No wood or materials are shipped.",
+   "buy_note": "Digital product: A3 assembly sheets (PDF). No wood or materials are shipped.",
    "icerik_t": "In the package",
    "icerik": [
-    "85 A3 assembly sheets as DXF (AutoCAD and similar) and PDF",
+    "85 A3 assembly sheets as PDF, to print on A3 or read on screen",
     "Cover, sheet list, work sequence and durations",
     "Architectural plans, section, elevations and details",
     "Material, tool, fastening and cut lists",
@@ -159,7 +159,7 @@
     ],
     [
      "Sheets",
-     "85 A3 assembly sheets · DXF + PDF"
+     "85 A3 assembly sheets · PDF"
     ]
    ],
    "features": [
@@ -178,13 +178,13 @@
    "steps": 41,
    "materials": 40,
    "magaza_alt": {
-    "shopier": "Turkey · Turkish DXF + PDF sheets, metric",
-    "etsy": "Worldwide · English DXF + PDF, inch and metric"
+    "shopier": "Turkey · Turkish PDF sheets, metric",
+    "etsy": "Worldwide · English PDF, inch and metric"
    },
-   "buy_note": "Digital product: A3 assembly sheets (DXF + PDF). No wood or materials are shipped.",
+   "buy_note": "Digital product: A3 assembly sheets (PDF). No wood or materials are shipped.",
    "icerik_t": "In the package",
    "icerik": [
-    "85 A3 assembly sheets as DXF (AutoCAD and similar) and PDF",
+    "85 A3 assembly sheets as PDF, to print on A3 or read on screen",
     "Cover, sheet list, work sequence and durations",
     "Architectural plans, section, elevations and details",
     "Material, tool, fastening and cut lists",
@@ -225,7 +225,7 @@
     ],
     [
      "Paftalar",
-     "101 A3 montaj paftası · DXF + PDF"
+     "101 A3 montaj paftası · PDF"
     ]
    ],
    "features": [
@@ -239,7 +239,7 @@
     "Malzeme, kesim ve kontrol listeleri; iş sırası en başta"
    ],
    "icerik": [
-    "101 A3 montaj paftası, DXF (AutoCAD ve benzeri programlar) ve PDF",
+    "101 A3 montaj paftası, PDF; A3 basılır ya da ekranda okunur",
     "Kapak, pafta listesi, iş sırası ve süreler",
     "Mimari planlar, kesitler, cepheler ve detaylar",
     "Malzeme, alet, bağlantı ve kesim listeleri",
@@ -252,10 +252,10 @@
    "parts": 839,
    "steps": 36,
    "magaza_alt": {
-    "shopier": "Türkiye · Türkçe DXF + PDF paftalar, mm",
-    "etsy": "Dünya geneli · İngilizce DXF + PDF, inç ve mm"
+    "shopier": "Türkiye · Türkçe PDF paftalar, mm",
+    "etsy": "Dünya geneli · İngilizce PDF, inç ve mm"
    },
-   "buy_note": "Dijital ürün: A3 montaj paftaları (DXF + PDF). Ahşap ya da malzeme gönderilmez.",
+   "buy_note": "Dijital ürün: A3 montaj paftaları (PDF). Ahşap ya da malzeme gönderilmez.",
    "icerik_t": "Pakette"
   },
   "en": {
@@ -288,7 +288,7 @@
     ],
     [
      "Sheets",
-     "101 A3 assembly sheets · DXF + PDF"
+     "100 A3 assembly sheets · PDF"
     ]
    ],
    "features": [
@@ -306,13 +306,13 @@
    "parts": 857,
    "steps": 36,
    "magaza_alt": {
-    "shopier": "Turkey · Turkish DXF + PDF, metric",
-    "etsy": "Worldwide · English DXF + PDF, inch and metric"
+    "shopier": "Turkey · Turkish PDF sheets, metric",
+    "etsy": "Worldwide · English PDF, inch and metric"
    },
-   "buy_note": "Digital product: A3 assembly sheets (DXF + PDF). No wood or materials are shipped.",
+   "buy_note": "Digital product: A3 assembly sheets (PDF). No wood or materials are shipped.",
    "icerik_t": "In the package",
    "icerik": [
-    "101 A3 assembly sheets as DXF (AutoCAD and similar) and PDF",
+    "A3 assembly sheets as PDF: 100 in the inch set, 101 in the metric set; you get both",
     "Cover, sheet list, work sequence and durations",
     "Architectural plans, sections, elevations and details",
     "Material, tool, fastening and cut lists",
@@ -351,7 +351,7 @@
     ],
     [
      "Sheets",
-     "101 A3 assembly sheets · DXF + PDF"
+     "101 A3 assembly sheets · PDF"
     ]
    ],
    "features": [
@@ -369,13 +369,13 @@
    "parts": 839,
    "steps": 36,
    "magaza_alt": {
-    "shopier": "Turkey · Turkish DXF + PDF, metric",
-    "etsy": "Worldwide · English DXF + PDF, inch and metric"
+    "shopier": "Turkey · Turkish PDF sheets, metric",
+    "etsy": "Worldwide · English PDF, inch and metric"
    },
-   "buy_note": "Digital product: A3 assembly sheets (DXF + PDF). No wood or materials are shipped.",
+   "buy_note": "Digital product: A3 assembly sheets (PDF). No wood or materials are shipped.",
    "icerik_t": "In the package",
    "icerik": [
-    "101 A3 assembly sheets as DXF (AutoCAD and similar) and PDF",
+    "A3 assembly sheets as PDF: 100 in the inch set, 101 in the metric set; you get both",
     "Cover, sheet list, work sequence and durations",
     "Architectural plans, sections, elevations and details",
     "Material, tool, fastening and cut lists",

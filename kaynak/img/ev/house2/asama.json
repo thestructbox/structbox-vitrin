@@ -1,0 +1,102 @@
+[
+ {
+  "no": 0,
+  "tr": "Arazi: kazı ve temel çukuru",
+  "en": "Site: excavation and foundation pit"
+ },
+ {
+  "no": 1,
+  "tr": "Temel altı tesisat: borular, kılıflar, rögar ve şebeke",
+  "en": "Under-slab plumbing: pipes, sleeves, manhole and mains"
+ },
+ {
+  "no": 2,
+  "tr": "Kırmataş ve grobeton",
+  "en": "Crushed stone and blinding"
+ },
+ {
+  "no": 4,
+  "tr": "Donatı",
+  "en": "Rebar"
+ },
+ {
+  "no": 5,
+  "tr": "Temel betonu",
+  "en": "Foundation concrete"
+ },
+ {
+  "no": 8,
+  "tr": "Dış duvar iskeleti, veranda dikmeleri ve kirişi",
+  "en": "Exterior wall framing, veranda posts and beam"
+ },
+ {
+  "no": 10,
+  "tr": "Bölme duvarlar",
+  "en": "Partition walls"
+ },
+ {
+  "no": 11,
+  "tr": "Dış duvar OSB kaplaması",
+  "en": "Exterior wall OSB sheathing"
+ },
+ {
+  "no": 13,
+  "tr": "Çatı katı döşemesi",
+  "en": "Attic subfloor"
+ },
+ {
+  "no": 14,
+  "tr": "Diz duvarı iskeleti ve çelik şeritler",
+  "en": "Knee-wall framing and steel straps"
+ },
+ {
+  "no": 18,
+  "tr": "Mertekler ve mertek kancaları",
+  "en": "Rafters and rafter ties"
+ },
+ {
+  "no": 21,
+  "tr": "Kapandırma iskeleti",
+  "en": "Dormer framing"
+ },
+ {
+  "no": 23,
+  "tr": "Çatı OSB",
+  "en": "Roof OSB"
+ },
+ {
+  "no": 25,
+  "tr": "Çatı çıtaları ve aşıklar",
+  "en": "Roof battens"
+ },
+ {
+  "no": 26,
+  "tr": "Trapez sac ve mahya profili",
+  "en": "Metal roofing, ridge and gable trims, drip edge"
+ },
+ {
+  "no": 28,
+  "tr": "Dış duvar su yalıtım membranı",
+  "en": "Exterior wall membrane"
+ },
+ {
+  "no": 29,
+  "tr": "Pencere ve dış kapılar",
+  "en": "Windows and exterior doors"
+ },
+ {
+  "no": 30,
+  "tr": "Ahşap cephe, söveler, subasman damlalığı",
+  "en": "Timber cladding, trims, base flashing"
+ },
+ {
+  "no": 32,
+  "tr": "Veranda döşemesi, tavanı ve basamağı",
+  "en": "Veranda deck, ceiling and step"
+ },
+ {
+  "no": 46,
+  "tr": "Bahçe: ev bitti",
+  "en": "Garden: the house is finished"
+ }
+]

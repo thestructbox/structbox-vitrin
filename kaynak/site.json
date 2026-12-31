@@ -12,6 +12,14 @@
  },
  "urun_linkleri": {
   "_aciklama": "Her ürünün kendi Shopier / Etsy ilan linki. Boş kalırsa mağazanın ana sayfasına gider.",
+  "house": {
+   "shopier": "https://www.shopier.com/structbox/54750123",
+   "etsy": "https://www.etsy.com/listing/4648749642"
+  },
+  "house2": {
+   "shopier": "https://www.shopier.com/structbox/54879811",
+   "etsy": "https://www.etsy.com/listing/4652473316"
+  },
   "dormer": {
    "shopier": "https://www.shopier.com/structbox/54382741",
    "etsy": "https://www.etsy.com/listing/4643148160"
@@ -100,27 +108,42 @@
  "kategoriler": [
   {
    "id": "ahsap-evler",
+   "yol_tr": "ahsap-evler",
+   "yol_en": "timber-houses",
    "tr": "Ahşap evler",
    "en": "Timber houses",
+   "acik_tr": "İçinde yaşanacak iki ahşap karkas ev. Temelden mobilyaya kadar bütün yapımı 3B modelde ücretsiz gez.",
+   "acik_en": "Two timber frame houses to live in. Walk through the whole build in 3D for free, from foundation to furniture.",
+   "kapak": "house2",
    "urunler": [
-    "house",
-    "house2"
+    "house2",
+    "house"
    ]
   },
   {
    "id": "oyun-evleri",
-   "tr": "Oyun evleri",
+   "yol_tr": "cocuk-oyun-evleri",
+   "yol_en": "playhouses",
+   "tr": "Çocuk oyun evleri",
    "en": "Playhouses",
+   "acik_tr": "Bahçeye kurulan gerçek küçük evler: verandalı, A çatılı ve kemerli kapılı. Kenarlar yuvarlak, vidalar gömülü, camlar pleksi, kapılar kilitsiz.",
+   "acik_en": "Real little houses for the garden: with a porch, an A-frame roof or an arched door. Rounded edges, sunk screws, acrylic windows and no locks.",
+   "kapak": "cottage",
    "urunler": [
+    "cottage",
     "dormer",
-    "playhouse",
-    "cottage"
+    "playhouse"
    ]
   },
   {
    "id": "bahce",
-   "tr": "Bahçe",
-   "en": "Garden",
+   "yol_tr": "bahce-yapilari",
+   "yol_en": "garden-builds",
+   "tr": "Bahçe yapıları",
+   "en": "Garden builds",
+   "acik_tr": "Gölgede oturmak ve sebze yetiştirmek için: betona ankrajlı pergola ve yükseltilmiş bahçe yatağı.",
+   "acik_en": "For sitting in the shade and growing vegetables: a pergola on concrete footings and a raised garden bed.",
+   "kapak": "pergola",
    "urunler": [
     "pergola",
     "raisedbed"
@@ -128,33 +151,60 @@
   },
   {
    "id": "hayvan-evleri",
-   "tr": "Hayvan evleri",
+   "yol_tr": "hayvan-barinaklari",
+   "yol_en": "pet-and-animal-houses",
+   "tr": "Hayvan barınakları",
    "en": "Pet & animal houses",
+   "acik_tr": "Tavuk, köpek, kedi ve kuşlar için kuru, havalanan ve kolay temizlenen barınaklar.",
+   "acik_en": "Dry, ventilated and easy-to-clean shelters for hens, dogs, cats and birds.",
+   "kapak": "coop",
    "urunler": [
-    "catshelter",
-    "doghouse",
     "coop",
+    "doghouse",
+    "catshelter",
     "birdhouse"
    ]
   },
   {
-   "id": "oyunlar",
-   "tr": "Oyunlar ve bulmacalar",
-   "en": "Games & puzzles",
+   "id": "bahce-oyunlari",
+   "yol_tr": "bahce-oyunlari",
+   "yol_en": "yard-games",
+   "tr": "Bahçe oyunları",
+   "en": "Yard games",
+   "acik_tr": "Kalabalık sofralar, düğünler ve piknikler için standart ölçülerde büyük oyunlar.",
+   "acik_en": "Big games in standard sizes for parties, weddings and picnics.",
+   "kapak": "jenga",
    "urunler": [
     "jenga",
-    "kubb",
     "cornhole",
-    "burr",
+    "kubb"
+   ]
+  },
+  {
+   "id": "bulmacalar",
+   "yol_tr": "ahsap-bulmacalar",
+   "yol_en": "wooden-puzzles",
+   "tr": "Ahşap bulmacalar",
+   "en": "Wooden puzzles",
+   "acik_tr": "Az malzemeyle, masa başında yapılan klasik zekâ oyunları. Hediye için de güzel.",
+   "acik_en": "Classic brain teasers made at the bench from very little wood. They make good gifts too.",
+   "kapak": "soma",
+   "urunler": [
     "soma",
+    "burr",
     "pentomino",
     "tangram"
    ]
   },
   {
    "id": "ev",
-   "tr": "Ev ve mutfak",
-   "en": "Home & kitchen",
+   "yol_tr": "mobilya-ve-mutfak",
+   "yol_en": "furniture-and-kitchen",
+   "tr": "Mobilya ve mutfak",
+   "en": "Furniture & kitchen",
+   "acik_tr": "Her gün kullanılan sade parçalar: raf, masa, ayakkabılık, tepsi ve sunum tahtası.",
+   "acik_en": "Simple pieces for every day: shelves, a desk, a shoe rack, a tray and a serving board.",
+   "kapak": "bookshelf",
    "urunler": [
     "bookshelf",
     "desk",
@@ -165,14 +215,23 @@
   }
  ],
  "one_cikan": [
-  "house",
   "house2",
+  "house",
+  "cottage",
   "dormer",
   "playhouse",
-  "cottage",
   "pergola",
   "coop",
   "catshelter"
  ],
- "alan_adi_bagli": true
+ "alan_adi_bagli": true,
+ "eski_kategori": {
+  "oyunlar": "bahce-oyunlari"
+ },
+ "ilk_proje": [
+  "raisedbed",
+  "catshelter",
+  "kubb",
+  "tangram"
+ ]
 }

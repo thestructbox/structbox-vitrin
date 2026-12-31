@@ -13,7 +13,10 @@ structbox-vitrin/
 │   ├── site.json       Mağaza linkleri, iletişim, kategoriler, öne çıkan ürünler, ürün ilan linkleri
 │   ├── urunler.json    Ürün bilgileri (PDF motorundan üretilir)
 │   ├── stil.css        Görünüm
-│   ├── img/            Logo, ürün görselleri (urun/), ölçü görselleri (olcu/)
+│   ├── site.js         Ev kurucu (aşama kaydırıcısı), katalog süzgeci, ürün galerisi, mobil menü
+│   ├── 3b/             3B montaj modelleri: ortak görüntüleyici + her evin verisi
+│   ├── arac/           kare_cek.py: 3B modelden aşama karelerini ve ev görsellerini alır
+│   ├── img/            Logo, ürün görselleri (urun/), ölçü görselleri (olcu/), evlerin 3B kareleri (ev/)
 │   └── fonts/          Poppins yazı tipi
 └── docs/               Üretilmiş site (GitHub Pages bunu yayınlar; elle düzenlenmez)
 ```
@@ -24,6 +27,12 @@ structbox-vitrin/
 2. Metinler: `kaynak/build.py` içindeki `T` sözlüğü (tr ve en)
 3. Siteyi yeniden üret: `cd kaynak && python3 build.py`
 4. Değişiklikleri GitHub'a gönder; site birkaç dakika içinde güncellenir.
+
+## Başlıklar ve ev sayfaları
+
+- Yedi başlık `kaynak/site.json` içindeki `kategoriler` listesindedir; her başlığın kendi sayfası var (`yol_tr`, `yol_en`). İlk başlık (Ahşap evler) 3B kurucuyla açılır.
+- Ana sayfadaki ev kurucu, `img/ev/<ev>/` içindeki karelerden oluşur. Ev modeli değişince `arac/kare_cek.py` ile yenilenir.
+- 3B model belirli bir aşamayla açılabilir: `/3b/ev2/?lang=tr&birim=mm&asama=18`.
 
 ## Yeni ürün eklemek
 

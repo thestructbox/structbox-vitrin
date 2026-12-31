@@ -1,0 +1,97 @@
+[
+ {
+  "no": 0,
+  "tr": "Arazi: kazı ve temel çukuru",
+  "en": "Site: excavation and foundation pit"
+ },
+ {
+  "no": 1,
+  "tr": "Temel altı tesisat: borular, kılıflar, rögar ve şebeke",
+  "en": "Under-slab plumbing: pipes, sleeves, manhole and mains"
+ },
+ {
+  "no": 2,
+  "tr": "Kırmataş ve grobeton",
+  "en": "Crushed stone and blinding"
+ },
+ {
+  "no": 4,
+  "tr": "Donatı",
+  "en": "Rebar"
+ },
+ {
+  "no": 5,
+  "tr": "Temel betonu",
+  "en": "Foundation concrete"
+ },
+ {
+  "no": 8,
+  "tr": "Dış duvar iskeleti",
+  "en": "Exterior wall framing"
+ },
+ {
+  "no": 10,
+  "tr": "Bölme duvarlar",
+  "en": "Partition walls"
+ },
+ {
+  "no": 11,
+  "tr": "Dış duvar OSB kaplaması",
+  "en": "Exterior wall OSB sheathing"
+ },
+ {
+  "no": 12,
+  "tr": "Tavan kirişleri",
+  "en": "Ceiling joists"
+ },
+ {
+  "no": 13,
+  "tr": "Mahya ve mertekler",
+  "en": "Ridge and rafters"
+ },
+ {
+  "no": 15,
+  "tr": "Alın üçgeni OSB kaplaması",
+  "en": "Gable OSB sheathing"
+ },
+ {
+  "no": 17,
+  "tr": "Çatı OSB",
+  "en": "Roof OSB"
+ },
+ {
+  "no": 19,
+  "tr": "Çatı çıtaları ve aşıklar",
+  "en": "Roof battens"
+ },
+ {
+  "no": 21,
+  "tr": "Trapez sac, mahya ve alın profilleri, damlalık",
+  "en": "Metal roofing, ridge and gable trims, drip edge"
+ },
+ {
+  "no": 22,
+  "tr": "Dış duvar su yalıtım membranı",
+  "en": "Exterior wall membrane"
+ },
+ {
+  "no": 23,
+  "tr": "Pencere ve dış kapılar",
+  "en": "Windows and exterior doors"
+ },
+ {
+  "no": 24,
+  "tr": "Ahşap cephe, söveler, subasman damlalığı",
+  "en": "Timber cladding, trims, base flashing"
+ },
+ {
+  "no": 26,
+  "tr": "Oluk, iniş borusu ve temel çevresi",
+  "en": "Gutters, downpipes and perimeter"
+ },
+ {
+  "no": 40,
+  "tr": "Bahçe: ev bitti",
+  "en": "Garden: the house is finished"
+ }
+]
