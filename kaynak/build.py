@@ -231,8 +231,7 @@ MODEL3B = {'house': '/3b/ev1/', 'house2': '/3b/ev2/'}   # tarayıcıda açılan 
 def model3b(k, L):
     if k not in MODEL3B: return ''
     t = dict(T[L])
-    if k == 'house2':   # Ev-2: bütün aşamalar herkese açık
-        t['m3b_n'] = t['m3b_n2']
+    t['m3b_n'] = t['m3b_n2']   # bütün 3B modeller herkese açık: kod yok
     if L == 'tr':   # Türkiye: metrik ev
         return f'<p class="model3b"><a class="btn ikinci" href="{MODEL3B[k]}?lang={L}&amp;birim=mm" target="_blank" rel="noopener">{e(t["m3b"])} {t["ok"]}</a><br><small>{e(t["m3b_n"])}</small></p>'
     # İngilizce: inç evi (ABD) ve metrik ev (Avrupa) ayrı ayrı

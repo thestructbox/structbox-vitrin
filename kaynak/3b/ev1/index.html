@@ -87,7 +87,7 @@ h1{font-size:1.05rem;margin:2px 16px 2px;line-height:1.3}
  <p class="alt" id="aciklama">Aşamalar montaj paftalarındaki sırayla numaralı. Kaydırıcıyla evi adım adım kur ya da her aşamayı kutucuğundan aç, kapat.</p>
  <div class="birim-kutu"><div class="birim-sec" role="group"><button id="b-mm" type="button">Metrik (mm)</button><button id="b-inc" type="button">İnç (in)</button></div><p class="birim-not" id="birim-not"></p></div>
  <div class="cati-kutu"><button id="cati" type="button">Çatıyı kaldır</button><button id="olc" type="button" class="acik">Uzunluk ölç</button></div>
- <div class="kilit" id="kilit">
+ <div class="kilit gizli" id="kilit">
   <p id="kilit-yazi"></p>
   <form id="kod-form"><input id="kod" autocomplete="off" spellcheck="false" placeholder="EV1-XXXX-XXXX" aria-label="Kod"><button id="kod-ac" type="submit"></button></form>
   <div class="hata" id="hata"></div>
@@ -474,24 +474,12 @@ if (innerWidth <= 760) $('panel').classList.add('kapali');
 
 addEventListener('resize', () => { cizici.setSize(innerWidth, innerHeight); yerlestir(); });
 
-// ---- kilit: kod PBKDF2 ile anahtara çevrilir, şifreli bütün model çözülür (kod sitede yoktur)
-const b64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
-const norm = (k) => (k || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-async function coz(kod) {
-  const [kilit, enc] = await Promise.all([fetch('kilit' + ek() + '.json?v=__SURUM__').then((r) => r.json()), fetch('model-tam' + ek() + '.enc?v=__SURUM__').then((r) => r.arrayBuffer())]);
-  const ham = await crypto.subtle.importKey('raw', new TextEncoder().encode(norm(kod)), 'PBKDF2', false, ['deriveKey']);
-  for (const a of kilit.anahtarlar) {
-    try {
-      const kek = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: b64(a.t), iterations: kilit.tur, hash: 'SHA-256'}, ham, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
-      const icerik = await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64(a.i)}, kek, b64(a.k));
-      const anahtar = await crypto.subtle.importKey('raw', icerik, 'AES-GCM', false, ['decrypt']);
-      const paket = await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64(kilit.iv)}, anahtar, enc);
-      const n = new DataView(paket).getUint32(0, true);
-      const json = JSON.parse(new TextDecoder().decode(new Uint8Array(paket, 4, n)));
-      return [json, paket.slice(4 + n)];
-    } catch (e) { /* bu anahtar değil, sıradakini dene */ }
-  }
-  return null;
+// ---- bütün aşamalar herkese açık: model tek dosyada (json uzunluğu + json + ikili veri), kod gerekmez
+async function tam_yukle() {
+  const paket = await fetch('model-tam' + ek() + '.bin?v=__SURUM__').then((r) => r.arrayBuffer());
+  const n = new DataView(paket).getUint32(0, true);
+  const json = JSON.parse(new TextDecoder().decode(new Uint8Array(paket, 4, n)));
+  return [json, paket.slice(4 + n)];
 }
 function tam_ac(json, bin) {
   tam = true;
@@ -505,26 +493,6 @@ function tam_ac(json, bin) {
   metinleri_yaz();
   yerlestir();
 }
-$('kod-form').addEventListener('submit', async (ev) => {
-  ev.preventDefault();
-  const kod = $('kod').value;
-  if (!norm(kod)) return;
-  $('hata').textContent = METIN[dil].bekle;
-  const sonuc = await coz(kod).catch(() => null);
-  if (!sonuc) { $('hata').textContent = METIN[dil].yanlis; return; }
-  $('hata').textContent = '';
-  try { localStorage.setItem('structbox-ev1-kod', kod); } catch (e) {}
-  acik_kod = kod;
-  tam_ac(...sonuc);
-});
-
-// açılış: herkese açık bitmiş ev; kayıtlı kod varsa doğrudan bütün aşamalar
-let acik_kod = null;
-async function dis_ac() {
-  const [dj, db] = await Promise.all([fetch('model-dis' + ek() + '.json?v=__SURUM__').then((r) => r.json()), fetch('model-dis' + ek() + '.bin?v=__SURUM__').then((r) => r.arrayBuffer())]);
-  kur(dj, db);
-  gruplar.forEach((g) => { g.visible = true; });
-}
 // birim değişince o evin modelini yükle; aşama, kutucuklar ve çatı durumu korunur
 async function birim_sec(b) {
   if (b === birim) return;
@@ -533,10 +501,10 @@ async function birim_sec(b) {
   adres_yaz();
   olc_temizle();
   $('yukleniyor').style.display = 'flex';
-  if (tam && acik_kod) {
+  {
     const asama = +$('kaydir').value;
     const secili = V.etiketler.map((e, j) => $('k' + j).checked);
-    const sonuc = await coz(acik_kod).catch(() => null);
+    const sonuc = await tam_yukle().catch(() => null);
     if (sonuc) {
       kur(...sonuc);
       $('kaydir').value = asama;
@@ -544,9 +512,6 @@ async function birim_sec(b) {
       $('asama-ad').textContent = V.etiketler[asama][dil];
       uygula(); kesit_uygula();
     }
-  } else {
-    await dis_ac();
-    kesit_uygula();
   }
   $('yukleniyor').style.display = 'none';
   metinleri_yaz();
@@ -554,16 +519,10 @@ async function birim_sec(b) {
 $('b-mm').onclick = () => birim_sec('mm');
 $('b-inc').onclick = () => birim_sec('inc');
 adres_yaz();
-await dis_ac();
+tam_ac(...await tam_yukle());
 yerlestir();
 $('yukleniyor').style.display = 'none';
 window.__hazir = true;
-let kayitli = null;
-try { kayitli = localStorage.getItem('structbox-ev1-kod'); } catch (e) {}
-if (kayitli) {
-  const sonuc = await coz(kayitli).catch(() => null);
-  if (sonuc) { acik_kod = kayitli; tam_ac(...sonuc); }
-}
 
 cizici.setAnimationLoop(() => { kontrol.update(); cizici.render(sahne, kamera); if (olc_p.length) olc_ciz(); if (son_hover && olcum) isaret_goster(son_hover); });
 </script>
