@@ -628,8 +628,36 @@ function kenar_yenile(mesh) {
   k.geometry.dispose();
   k.geometry = new THREE.EdgesGeometry(mesh.geometry, 25);
 }
+function oluk_ekle(dilimler) {
+  // gizlenen trapez levhasının üstündeki oluk şeritleri (ayrı ince yüzeyler) levhayla birlikte gizlenir
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+  for (const [m, t0, t1] of dilimler) {
+    const a = m.geometry.attributes.position.array;
+    for (let i = t0 * 9; i < t1 * 9; i += 3) {
+      x0 = Math.min(x0, a[i]); x1 = Math.max(x1, a[i]); y0 = Math.min(y0, a[i + 1]); y1 = Math.max(y1, a[i + 1]); z0 = Math.min(z0, a[i + 2]); z1 = Math.max(z1, a[i + 2]);
+    }
+  }
+  if (!isFinite(x0)) return dilimler;
+  const ek = [];
+  V.parcalar.forEach((q) => {
+    if (!q.sx || !q.mesh) return;
+    const a = q.mesh.geometry.attributes.position.array;
+    const son = q.off + q.n / 9;
+    for (let t = q.off; t < son; t++) {
+      const i = t * 9;
+      let ic = true;
+      for (let k = 0; k < 9; k += 3) {
+        const X = a[i + k], Y = a[i + k + 1], Z = a[i + k + 2];
+        if (X < x0 - 5 || X > x1 + 5 || Y < y0 - 5 || Y > y1 + 5 || Z < z0 - 5 || Z > z1 + 40) { ic = false; break; }
+      }
+      if (ic) ek.push([q.mesh, t, t + 1]);
+    }
+  });
+  return ek.length ? dilimler.concat(ek) : dilimler;
+}
 function gizle(dilimler) {
   const degisen = new Set();
+  dilimler = oluk_ekle(dilimler);
   for (const [m, t0, t1] of dilimler) {
     const pos = m.geometry.attributes.position;
     if (!m.userData.orj) m.userData.orj = pos.array.slice();
