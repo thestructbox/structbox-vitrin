@@ -86,9 +86,13 @@ vec3 gok(vec3 d){
   return mix(r, ze, smoothstep(.002, -.02, d.z));
 }`;
 
+// dokular modelle aynı anda inmeye başlar (onYukle); gercekKur aynı indirmeyi kullanır
+const telMi = () => Math.min(innerWidth, innerHeight) < 600 || /Android|iPhone|iPad/i.test(navigator.userAgent), inen = {};
+const dokuAl = (ad) => inen[ad] || (inen[ad] = fetch(new URL(ad + new URL(import.meta.url).search, new URL('doku/', import.meta.url))).then((r) => { if (!r.ok) throw new Error('doku ' + ad); return r.blob(); }).catch((h) => { delete inen[ad]; throw h; }));
+export function onYukle() { const t = telMi(); [t ? 'renk-kucuk.webp' : 'renk.webp', t ? 'yuzey-kucuk.webp' : 'yuzey.webp', 'yaprak.webp'].forEach((ad) => dokuAl(ad).catch(() => {})); }
 export function gercekKur(ortam) {
   const {cizici, sahne, kamera, kutu} = ortam;         // ortam.gruplar(), ortam.V(): görüntüleyicinin güncel modeli
-  const gl = cizici.getContext(), tel = Math.min(innerWidth, innerHeight) < 600 || /Android|iPhone|iPad/i.test(navigator.userAgent);
+  const gl = cizici.getContext(), tel = telMi();
   const KARE = tel ? 48 : 96, GOLGE = tel ? 2048 : 4096, GOLGE2 = tel ? 1024 : 2048;
   let acik = false, aksam = 0, hazir = false, imza = '', n = 0, hizli = 1, bitkiler = null, zemin = null, orman = null, isiklar = [];
   const U = {tRenk: {value: null}, tYuzey: {value: null}, uGunes: {value: new THREE.Vector3()}, uAksam: {value: 0}, uYansima: {value: 0}, uGok: {value: 1}, uYer: {value: new THREE.Color()},
@@ -384,7 +388,7 @@ void main(){ vec3 s = vec3(0.); float w = 0.; for (int i = -9; i <= 9; i++) { fl
   // ---- aç / kapat
   async function dokuYukle() {
     if (U.tRenk.value) return;
-    const taban = new URL('doku/', import.meta.url), al = (ad) => fetch(new URL(ad + new URL(import.meta.url).search, taban)).then((r) => { if (!r.ok) throw new Error('doku ' + ad); return r.blob(); }).then((b) => createImageBitmap(b, {colorSpaceConversion: 'none'}).catch(() => createImageBitmap(b)));
+    const al = (ad) => dokuAl(ad).then((b) => createImageBitmap(b, {colorSpaceConversion: 'none'}).catch(() => createImageBitmap(b)));
     const [r, y, yp] = await Promise.all([al(tel ? 'renk-kucuk.webp' : 'renk.webp'), al(tel ? 'yuzey-kucuk.webp' : 'yuzey.webp'), al('yaprak.webp')]);
     const dizi = (im, B) => { const c = document.createElement('canvas'); c.width = c.height = B; const x = c.getContext('2d', {willReadFrequently: true}), d = new Uint8Array(B * B * 4 * 13), k = im.width / 4;
       for (let i = 0; i < 13; i++) { x.drawImage(im, i % 4 * k, Math.floor(i / 4) * k, k, k, 0, 0, B, B); d.set(x.getImageData(0, 0, B, B).data, i * B * B * 4); }

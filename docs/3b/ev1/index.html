@@ -61,6 +61,12 @@ h1{font-size:1.05rem;margin:2px 16px 2px;line-height:1.3}
 .gizli{display:none!important}
 .ipucu{position:fixed;right:14px;bottom:14px;background:rgba(31,41,55,.82);color:#fff;font-size:.75rem;padding:6px 12px;border-radius:999px;z-index:2}
 #yukleniyor{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--ard);z-index:3;pointer-events:none}
+/* ilk açılış perdesi: gerçekçi görünümün ilk karesi hazır olana kadar yarım sahneyi örter; panel üstte kalır */
+#yukleniyor.perde{z-index:auto;pointer-events:auto;flex-direction:column;gap:16px;padding-left:384px;background:var(--krem);transition:opacity .4s}
+#yukleniyor.perde::before{content:"";width:38px;height:38px;border-radius:50%;border:4px solid rgba(31,41,55,.18);border-top-color:var(--tur);animation:don 1s linear infinite}
+#yukleniyor.perde.acildi{opacity:0;pointer-events:none}
+@keyframes don{to{transform:rotate(1turn)}}
+@media (max-width:760px){#yukleniyor.perde{padding-left:0}}
 .ac{display:none}
 #sag-menu{position:fixed;z-index:9;display:none;background:#fff;border:1px solid var(--cizgi);border-radius:10px;box-shadow:0 8px 24px rgba(31,41,55,.18);padding:6px;width:220px;font-size:.8rem}
 #sag-menu button{width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:7px;font:600 .82rem Poppins,sans-serif;cursor:pointer;color:var(--tur)}
@@ -120,7 +126,7 @@ body.panelsiz .panel{display:none}body.panelsiz #mini{display:flex}body.panelsiz
 </head>
 <body>
 <div id="sahne"></div>
-<div id="yukleniyor">Model yükleniyor…</div>
+<div id="yukleniyor" class="perde">Model yükleniyor…</div>
 <aside class="panel kapali" id="panel">
  <div class="ust"><a href="/" id="ana-link"><img src="/img/logo.svg" alt="Structbox"></a><span class="bosluk"></span><button class="dil ac" id="ac" aria-label="Bütün ayarlar">☰</button><button class="dil" id="panel-gizle" type="button">Gizle</button><span class="dil-sec" role="group" aria-label="Dil / Language"><button id="dil-tr" lang="tr">TR</button><button id="dil-en" lang="en">EN</button></span></div>
  <h1 id="baslik">Tek Katlı Ahşap Ev · 3B montaj modeli</h1>
@@ -148,7 +154,7 @@ setTimeout(function () {
   if (window.__hazir) return;
   var en = /lang=en/.test(location.search) || (!/lang=/.test(location.search) && !/^tr/i.test(navigator.language || 'tr'));
   var y = document.getElementById('yukleniyor');
-  y.style.pointerEvents = 'auto';
+  y.style.pointerEvents = 'auto'; y.className = '';
   var sol = innerWidth > 760 ? 390 : 0;
   y.style.alignItems = innerWidth > 760 ? 'center' : 'flex-start';
   y.innerHTML = '<div style="margin-left:' + sol + 'px;max-width:calc(100vw - ' + (sol + 20) + 'px);text-align:center;padding:20px"><p>' +
@@ -237,7 +243,7 @@ try {
   cizici = new THREE.WebGLRenderer({antialias: true});
 } catch (hata) {
   // WebGL yoksa aşama görselini göster
-  $('yukleniyor').style.pointerEvents = 'auto';
+  $('yukleniyor').style.pointerEvents = 'auto'; $('yukleniyor').className = '';
   $('aciklama').textContent = '';
   $('yukleniyor').innerHTML = `<div style="margin-left:${innerWidth > 760 ? 390 : 0}px;max-width:calc(100vw - ${innerWidth > 760 ? 410 : 20}px);text-align:center;padding:20px">
     <p>${dil === 'tr' ? 'Tarayıcınız 3B görüntülemeyi (WebGL) desteklemiyor.' : 'Your browser does not support 3D viewing (WebGL).'}</p>
@@ -479,14 +485,14 @@ function cati_yaz() {
 // ---- Gerçekçi görünüm: malzeme, güneş, gökyüzü, bahçe. Sade görünümle aynı model; sade görünüm yalnız cihaz zorlanınca kendiliğinden devreye girer.
 function gercek_yaz() {
   const m = METIN[dil];
-  $('isik-kutu').hidden = !gercek_acik; $('aksam').textContent = gercek_acik && gercek.aksam ? m.gunduz : m.aksam;
+  $('isik-kutu').hidden = !gercek_acik && !(perde && ilk_gercek); $('aksam').disabled = !gercek_acik; $('aksam').textContent = gercek_acik && gercek.aksam ? m.gunduz : m.aksam;
 }
 async function gercek_sec(ac) {
   if (ac === gercek_acik) return;
   if (ac) {
     $('ipucu').textContent = METIN[dil].g_hazir;
     try {
-      if (!gercek) { const M = await import(new URL('../ortak/gercek.js?v=edad9c6a08', location.href).href); gercek = M.gercekKur({cizici, sahne, kamera, kutu, gruplar: () => gruplar, V: () => V}); }
+      if (!gercek) { const M = await gercekModul(); gercek = M.gercekKur({cizici, sahne, kamera, kutu, gruplar: () => gruplar, V: () => V}); }
       const ilk_bakis = !kamera_oynadi;
       await gercek.ac(); gercek_acik = true; yavas_say = 0; if (ilk_bakis) yerlestir();   // kullanıcı kamerayı oynatmadıysa göz hizasına yakın açı
     } catch (hata) { console.error(hata); }
@@ -495,6 +501,15 @@ async function gercek_sec(ac) {
   kesit_uygula(); gercek_yaz(); adres_yaz(); ciz_iste();
 }
 let yavas_say = 0, son_kare = 0, kamera_oynadi = false;
+const gercekModul = () => import(new URL('../ortak/gercek.js?v=09f324f770', location.href).href);
+if (ilk_gercek) gercekModul().then((M) => M.onYukle()).catch(() => {});   // görünüm dosyaları modelle aynı anda iner
+let perde = true;   // ev, bahçe ve ağaçlar birlikte görünsün diye ilk gerçekçi kareye kadar kapalı
+function perde_ac() {
+  if (!perde) return; perde = false;
+  const y = $('yukleniyor'); y.classList.add('acildi');
+  setTimeout(() => { y.style.display = 'none'; y.className = ''; y.style.pointerEvents = ''; y.textContent = METIN[dil].yukle; }, 420);
+  gercek_yaz(); ciz_iste();
+}
 // telefonun grafik belleği dolarsa tarayıcı çizimi durdurur: sayfa bir kez sade görünümle kendiliğinden yeniden açılır
 cizici.domElement.addEventListener('webglcontextlost', (o) => {
   o.preventDefault(); let once = null; try { once = sessionStorage.getItem('structbox-dustu'); sessionStorage.setItem('structbox-dustu', '1'); } catch (e) {}
@@ -939,9 +954,10 @@ $('b-inc').onclick = () => birim_sec('inc');
 adres_yaz();
 tam_ac(...await tam_yukle());
 yerlestir();
-$('yukleniyor').style.display = 'none';
 window.__hazir = true;
-if (ilk_gercek) gercek_sec(true).then(() => { if (ilk_aksam && gercek_acik) $('aksam').click(); window.__gercek = true; });
+if (!ilk_gercek) perde_ac();
+else gercek_sec(true).then(() => { if (!gercek_acik) perde_ac();   // gerçekçi görünüm kurulamadıysa sade görünüm
+  if (ilk_aksam && gercek_acik) $('aksam').click(); window.__gercek = true; });
 
 // Yalnız bir şey değişince çizilir (kamera, görünürlük, seçim, ölçü); boşta GPU dinlenir.
 kontrol.addEventListener('change', ciz_iste);
@@ -950,12 +966,13 @@ window.addEventListener('pointermove', (e) => { if (olcum || e.buttons) ciz_iste
 cizici.setAnimationLoop(() => {
   const oynadi = kontrol.update();
   if (!kirli && !oynadi) return;
+  if (perde && !gercek_acik) return;                               // perde kapalıyken sade sahne çizilmez
   kirli = false;
   const yakin = Math.min(3000, Math.max(30, kutu.distanceToPoint(kamera.position) * 0.35));
   if (Math.abs(yakin - kamera.near) > kamera.near * 0.08) { kamera.near = yakin; kamera.updateProjectionMatrix(); }
   if (gercek_acik) {
     const t = performance.now(), fark = t - son_kare; son_kare = t;
-    if (gercek.ciz(sahne_imza())) kirli = true;                    // görüntü incelene kadar çizmeye devam
+    if (gercek.ciz(sahne_imza())) kirli = true; if (perde && gercek.kare > 0) perde_ac();                    // görüntü incelene kadar çizmeye devam
     // hareket ederken sürekli ağır kalıyorsa önce çözünürlük düşer, yetmezse sade görünüme dönülür
     if (oynadi && fark < 1500 && document.visibilityState === 'visible' && !window.__yavasKapali) {
       yavas_say = fark > 90 ? yavas_say + 1 : Math.max(0, yavas_say - 1);
