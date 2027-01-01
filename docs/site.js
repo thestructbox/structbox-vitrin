@@ -64,6 +64,18 @@
   });
   var mb = document.querySelector('.ac');
   if (mb) mb.addEventListener('click', function () { mb.setAttribute('aria-expanded', document.getElementById('menu').classList.toggle('acik')); });
+  // tanıtım videosu: YouTube yalnız oynatınca yüklenir
+  var va = document.querySelector('.video-ac');
+  if (va) va.addEventListener('click', function (o) {
+    if (o.ctrlKey || o.metaKey || o.shiftKey) return;
+    o.preventDefault();
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + va.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
+    f.title = va.dataset.baslik; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    va.replaceWith(f); f.focus();
+    if (window.goatcounter && goatcounter.count) goatcounter.count({path: 'video-oynat/tanitim', title: 'video-oynat/tanitim', event: true});
+  });
   // sayaç olayları: satın alma ve 3B düğmeleri (sayaç kapalıysa hiçbir şey yapmaz)
   document.addEventListener('click', function (o) {
     var a = o.target.closest('a[href]'); if (!a || !window.goatcounter || !goatcounter.count) return;

@@ -62,6 +62,7 @@ T = {
   magaza=dict(etsy=("Etsy'den satın al", 'İngilizce PDF · mm ve inç')),
   dim_m='Metrik (mm)', dim_i='İnç', g3b='3B',
   feat_t='Öne çıkan planlar', feat_all='Bütün planlar', kat_t='Kategoriler',
+  vid_t='Yapmak istiyorsun ama nasıl yapacağını bilmiyor musun?', vid_s="Structbox'ı bir buçuk dakikada tanı: bir ev yükseliyor, logomuz devriliyor, kedi de yardım ediyor. Kendince.", vid_n='Video İngilizcedir.', vid_o='Tanıtım videosunu oynat', vid_k="YouTube kanalımız",
   in_t="Her PDF'in içinde", in_items=[('Malzeme ve alışveriş listesi', 'Bölgenizde kolayca bulunan kereste, levha, vida ve boya, adet adet.'), ('Kesim listesi ve yerleşimi', 'Hangi tahtadan hangi parçanın kesileceği, çizimiyle.'), ('Ölçülü parça çizimleri', 'Her parçanın ölçüsü, açısı ve evdeki yeri.'), ('Adım adım montaj', 'Her adımda çizim, vida bilgisi, kontrol ve ipucu.')],
   how_t='Nasıl çalışır', how=[('Planı seç', 'Katalogdan yapmak istediğin projeyi bul; ölçülerine ve zorluğuna bak.'), ('Satın al, indir', "Etsy'de öde, PDF'i hemen indir."), ('Atölyeye geç', 'Listeyle malzemeleri al, adımları sırayla izle.')],
   cat_t='Bütün planlar', cat_s='Yedi başlık altında, evden bulmacaya.', all='Hepsi',
@@ -107,6 +108,7 @@ T = {
   magaza=dict(etsy=('Buy on Etsy', 'English PDF · inch and metric')),
   dim_m='Metric (mm)', dim_i='Inch', g3b='3D',
   feat_t='Featured plans', feat_all='All plans', kat_t='Categories',
+  vid_t='Want to build it, but don’t know how?', vid_s='Meet Structbox in a minute and a half: a house goes up, our logo falls down, and the cat helps. Sort of.', vid_n='', vid_o='Play the intro video', vid_k='Our YouTube channel',
   in_t='Inside every PDF', in_items=[('Shopping list', 'Lumber, sheets, screws and paint you can find locally, piece by piece.'), ('Cut list and layout', 'Which part comes from which board, with a drawing.'), ('Dimensioned part drawings', 'Every part with its sizes, angles and where it goes.'), ('Step-by-step assembly', 'A drawing for every step, with fixings, checks and tips.')],
   how_t='How it works', how=[('Pick a plan', 'Find your project in the catalog and check its size and skill level.'), ('Buy and download', 'Check out on Etsy and download the PDF right away.'), ('Head to the workshop', 'Buy the materials from the list and follow the steps in order.')],
   cat_t='All plans', cat_s='Seven categories, from houses to puzzles.', all='All',
@@ -174,7 +176,7 @@ def sayfa(L, yol, baslik, aciklama, govde, alts, gorsel='genel', veri=None, eski
 <div><img src="/img/logo-koyu.svg" alt="Structbox" width="150" height="43"><p>{e(t['foot'])}</p></div>
 <div class="altlink">{kath}</div>
 <div class="altlink">{navh}</div>
-<div class="altlink"><a href="{S['magaza']['etsy']}" rel="noopener">Etsy</a><a href="{S['iletisim']['instagram']}" rel="noopener">Instagram</a></div>
+<div class="altlink"><a href="{S['magaza']['etsy']}" rel="noopener">Etsy</a><a href="{S['iletisim']['instagram']}" rel="noopener">Instagram</a><a href="{S['iletisim']['youtube']}" rel="noopener">YouTube</a></div>
 </div><div class="kap telif">© 2026 Structbox. {e(t['rights'])}</div></footer>
 </body>
 </html>
@@ -254,6 +256,18 @@ def yaz(yol, icerik):
     open(p, 'w', encoding='utf-8').write(icerik)
 
 # ---------------------------------------------------------------- sayfalar
+def video(L):      # tanıtım videosu: YouTube ancak oynat düğmesine basılınca yüklenir (site.js), o zamana kadar çerez yok
+    t = T[L]; v = S.get('video') or {}
+    if not v.get('youtube'): return ''
+    kanal = f'<a class="hero-link" href="{S["iletisim"]["youtube"]}" rel="noopener">{e(t["vid_k"])} {t["ok"]}</a>'
+    return f'''<section class="kap blok video-b"><div class="video"><a class="video-ac" href="https://www.youtube.com/watch?v={v['youtube']}" data-yt="{v['youtube']}" data-baslik="{e(v['baslik'])}" rel="noopener" aria-label="{e(t['vid_o'])}"><img src="/img/video/tanitim.webp" alt="" width="1280" height="720" loading="lazy"><span class="video-d" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="video-s">{v['sure_yazi']}</span></a></div>
+<div><h2>{e(t['vid_t'])}</h2><p>{e(t['vid_s'])}{f' <small>{e(t["vid_n"])}</small>' if t['vid_n'] else ''}</p>{kanal}</div></section>
+'''
+def video_ld():
+    v = S.get('video') or {}
+    if not v.get('youtube'): return []
+    return [{'@context': 'https://schema.org', '@type': 'VideoObject', 'name': v['baslik'], 'description': T['en']['vid_s'], 'thumbnailUrl': [S['alan_adi'] + '/img/video/tanitim.webp'], 'uploadDate': v['tarih'], 'duration': v['sure'], 'inLanguage': 'en', 'embedUrl': 'https://www.youtube-nocookie.com/embed/' + v['youtube']}]
+
 def ana(L):
     t = T[L]; ev = S['kategoriler'][0]; oy = S['kategoriler'][1]
     sec = ''.join(f'<button type="button" data-ev="{k}" aria-pressed="{"true" if i == 0 else "false"}">{e(t["kisa"].get(k) or P(k, L)["title"])}</button>' for i, k in enumerate(EVLER))
@@ -263,7 +277,7 @@ def ana(L):
     g = f'''<section class="hero"><div class="kap hero-ic">
 <div class="hero-yazi"><h1>{e(t['hero_t'])}</h1><p>{e(t['hero_s'])}</p><a class="hero-link" href="{kyol(ev, L)}">{e(t['hero_b1'])} {t['ok']}</a></div>
 <div class="hero-ev"><div class="ev-sec" role="group" aria-label="{e(ev[L])}">{sec}</div>{''.join(kurucu(k, L, oto=i == 0, gizli=i > 0) for i, k in enumerate(EVLER))}</div></div></section>
-<section class="kap blok"><h2>{e(t['ne_t'])}</h2><div class="katlar">{kats}</div></section>
+{video(L)}<section class="kap blok"><h2>{e(t['ne_t'])}</h2><div class="katlar">{kats}</div></section>
 <section class="kap blok"><h2>{e(t['ev_t'])}</h2><p class="alt-baslik">{e(t['ev_s'])}</p><div class="evler">{''.join(ev_kart(k, L) for k in EVLER)}</div></section>
 <section class="bant"><div class="kap blok"><h2>{e(t['oz_t'])}</h2><p class="alt-baslik">{e(t['oz_s'])}</p><div class="ozler">{ozellikler(L)}</div></div></section>
 <section class="kap blok"><div class="bas"><h2>{e(t['cocuk_t'])}</h2><a href="{kyol(oy, L)}">{e(t['hepsi'])} {t['ok']}</a></div><div class="izgara">{''.join(kart(k, L, False) for k in oy['urunler'])}</div></section>
@@ -271,7 +285,7 @@ def ana(L):
 <section class="kap blok"><h2>{e(t['in_t'])}</h2><div class="dortlu">{ins}</div></section>
 <section class="kap blok" id="nasil"><h2>{e(t['how_t'])}</h2><div class="uclu">{how}</div></section>
 <section class="kap blok"><a class="rehber-bant" href="{t['guide']}"><div><h2>{e(t['g_band_t'])}</h2><p>{e(t['g_band_s'])}</p><span class="btn ana">{e(t['g_band_b'])}</span></div><img src="/img/rehber-kesit.svg" alt="" width="380" height="290" loading="lazy"></a></section>'''
-    ld = [{'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Structbox', 'url': S['alan_adi'], 'logo': S['alan_adi'] + '/img/apple-touch-icon.png', 'email': S['iletisim']['eposta'], 'sameAs': [S['iletisim']['instagram'], S['magaza']['etsy']]}]
+    ld = [{'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Structbox', 'url': S['alan_adi'], 'logo': S['alan_adi'] + '/img/apple-touch-icon.png', 'email': S['iletisim']['eposta'], 'sameAs': [S['iletisim']['instagram'], S['iletisim']['youtube'], S['magaza']['etsy']]}] + video_ld()
     yaz(t['home'], sayfa(L, t['home'], t['meta_home'], t['meta_desc'], g, {x: T[x]['home'] for x in DILLER}, veri=ld))
 
 def katalog(L):
@@ -367,6 +381,7 @@ def hakkinda(L):
 <h2>{e(t['contact_t'])}</h2><div class="iletisim">
 {f'<a href="mailto:{i["eposta"]}"><span>{e(t["mail"])}</span><b>{e(i["eposta"])}</b></a>' if i.get('eposta') else ''}
 <a href="{i['instagram']}" rel="noopener"><span>{e(t['ig'])}</span><b>{e(i['instagram_ad'])}</b></a>
+<a href="{i['youtube']}" rel="noopener"><span>YouTube</span><b>{e(i['youtube_ad'])}</b></a>
 <a href="{S['magaza']['etsy']}" rel="noopener"><span>Etsy</span><b>{e(S['magaza']['etsy'].replace('https://www.',''))}</b></a></div></section>'''
     yaz(t['about'], sayfa(L, t['about'], f"{t['about_t']} · Structbox", t['meta_desc'], g, {x: T[x]['about'] for x in DILLER}))
 

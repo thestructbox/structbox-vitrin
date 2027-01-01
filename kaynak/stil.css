@@ -165,6 +165,17 @@ h3{font-size:1.05rem;font-weight:500}
 .altlink a{text-decoration:none;font-size:.92rem}
 .altlink a:hover{color:#fff}
 .telif{display:block!important;border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding-top:16px;font-size:.8rem}
+/* tanıtım videosu */
+.video-b{display:grid;grid-template-columns:1.5fr 1fr;gap:44px;align-items:center}
+.video-b p{color:var(--ard);max-width:30em}.video-b small{font-size:.88rem;color:var(--gri)}
+.video{aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--lac);box-shadow:0 14px 30px rgba(31,41,55,.10)}
+.video iframe{width:100%;height:100%;border:0;display:block}
+.video-ac{position:relative;display:block;height:100%}.video-ac img{width:100%;height:100%;object-fit:cover}
+.video-d{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--tur);color:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.85);transition:.15s}
+.video-ac:hover .video-d{background:var(--tur2);transform:scale(1.06)}
+.video-s{position:absolute;left:14px;top:14px;background:rgba(31,41,55,.85);color:#fff;font-size:.82rem;font-weight:500;border-radius:8px;padding:2px 10px}
+@media (max-width:900px){.video-b{grid-template-columns:1fr;gap:22px}}
+@media (max-width:640px){.video-d{width:66px;height:66px}}
 /* ahşap ev rehberi */
 .rehber-bant{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center;background:var(--beyaz);border-radius:var(--r);padding:36px 40px;text-decoration:none;box-shadow:0 1px 0 var(--cizgi);transition:box-shadow .15s}
 .rehber-bant:hover{box-shadow:0 14px 30px rgba(31,41,55,.10)}

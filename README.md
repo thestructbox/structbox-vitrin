@@ -34,10 +34,15 @@ structbox-vitrin/
 - Ana sayfadaki ev kurucu, `img/ev/<ev>/` içindeki karelerden oluşur. Ev modeli değişince `arac/kare_cek.py` ile yenilenir.
 - 3B model her zaman bitmiş evle açılır; ana sayfadaki aşama kaydırıcısıyla bağı yoktur. İlk bakış yönü `3b/<ev>/ev.json` içindeki `bakis`.
 
+## Tanıtım videosu
+
+- Ana sayfadaki video `kaynak/site.json` içindeki `video` bölümündedir; `youtube` boş bırakılırsa bölüm kalkar. Kapak: `kaynak/img/video/tanitim.webp`.
+- YouTube yalnız oynat düğmesine basılınca yüklenir.
+
 ## Ziyaretçi sayacı
 
 - Çerezsiz sayaç: GoatCounter, hesap `structbox` (structbox.goatcounter.com). `kaynak/site.json` içindeki `sayac` hesap adıdır; boş bırakılırsa sayaç siteden kalkar.
-- Olay adları: `etsy-tikla/<sayfa>`, `3b-ac/<ev>/<sayfa>`, `3b-plan-tikla/<ev>`.
+- Olay adları: `etsy-tikla/<sayfa>`, `3b-ac/<ev>/<sayfa>`, `3b-plan-tikla/<ev>`, `video-oynat/tanitim`.
 
 ## Yeni ürün eklemek
 

@@ -8,7 +8,17 @@
  "iletisim": {
   "eposta": "thestructbox@gmail.com",
   "instagram": "https://www.instagram.com/thestructbox/",
-  "instagram_ad": "@thestructbox"
+  "instagram_ad": "@thestructbox",
+  "youtube": "https://www.youtube.com/@thestructbox",
+  "youtube_ad": "@thestructbox"
+ },
+ "video": {
+  "_aciklama": "Ana sayfadaki tanıtım videosu. youtube: videonun kimliği; boş bırakılırsa bölüm siteden kalkar. Kapak görseli: img/video/tanitim.webp",
+  "youtube": "GZchwyXXSdY",
+  "baslik": "Want to Build It but Don't Know How? | Welcome to Structbox",
+  "sure": "PT1M37S",
+  "sure_yazi": "1:37",
+  "tarih": "2027-01-01"
  },
  "urun_linkleri": {
   "_aciklama": "Her ürünün kendi Etsy ilan linki. Boş kalırsa mağazanın ana sayfasına gider.",
