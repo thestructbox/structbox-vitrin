@@ -884,6 +884,8 @@ cizici.setAnimationLoop(() => {
   kirli = false;
   cizici.render(sahne, kamera); if (olc_p.length) olc_ciz(); if (son_hover && olcum) isaret_goster(son_hover);
 });
+// sayaç olayı: modelden plan sayfasına geçiş (sayaç kapalıysa hiçbir şey yapmaz)
+document.addEventListener('click', o => { if (o.target.closest('.plan-al') && window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: '3b-plan-tikla/' + location.pathname.split('/')[2], title: '3B modelden plana', event: true}); });
 </script>
 </body>
 </html>

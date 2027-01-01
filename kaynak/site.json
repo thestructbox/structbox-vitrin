@@ -1,4 +1,5 @@
 {
+ "sayac": "structbox",
  "_aciklama": "Vitrin sitesinin ayarları. Mağaza linkleri ve iletişim bilgileri buradan değiştirilir; sonra build.py çalıştırılır. alan_adi_bagli: alan adı GitHub Pages'e bağlanınca true yapılır (CNAME dosyası o zaman yazılır).",
  "alan_adi": "https://structbox.com.tr",
  "magaza": {

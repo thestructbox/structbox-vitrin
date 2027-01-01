@@ -25,6 +25,8 @@ def slug(t):
 
 SATILAN = [k for c in S['kategoriler'] for k in c['urunler']]
 KAT = {k: c for c in S['kategoriler'] for k in c['urunler']}
+def sayac():       # çerezsiz ziyaretçi sayacı (GoatCounter); site.json "sayac" hesap adıdır, boşsa hiç eklenmez
+    return f'<script data-goatcounter="https://{S["sayac"]}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n' if S.get('sayac') else ''
 def kyol(c, L):   # başlığın kendi sayfası
     return ('/' if L == 'tr' else '/en/') + c['yol_' + L] + '.html'
 def surum(f):     # stil ve betik değişince adresleri de değişsin (önbellek)
@@ -156,7 +158,8 @@ def sayfa(L, yol, baslik, aciklama, govde, alts, gorsel='genel', veri=None, eski
 <meta property="og:url" content="{S['alan_adi']}{temiz(yol)}"><meta property="og:image" content="{S['alan_adi']}/img/paylas/{gorsel}.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/stil.css?v={surum('stil.css')}">
-<script src="/site.js?v={surum('site.js')}" defer></script>{ld}
+<script src="/site.js?v={surum('site.js')}" defer></script>
+{sayac()}{ld}
 </head>
 <body id="top"{eski}>
 <header class="ust"><div class="kap">
@@ -416,6 +419,7 @@ shutil.copytree(os.path.join(KOK, '3b'), os.path.join(DIST, '3b'))   # 3B montaj
 # Bütün evler tek görüntüleyiciyi kullanır (3b/ortak/izleyici.html); her evin klasöründe yalnız ev.json (başlık, ölçü notları, çatı adımları) ve model verisi durur.
 import json as _json
 _sablon = open(os.path.join(KOK, '3b', 'ortak', 'izleyici.html'), encoding='utf-8').read()
+if S.get('sayac'): _sablon = _sablon.replace('</head>', '<script>window.goatcounter = {path: location.pathname}</script>\n' + sayac() + '</head>', 1)
 shutil.rmtree(os.path.join(DIST, '3b', 'ortak'))
 for _d in os.listdir(os.path.join(DIST, '3b')):
     _ej = os.path.join(DIST, '3b', _d, 'ev.json')

@@ -64,4 +64,13 @@
   });
   var mb = document.querySelector('.ac');
   if (mb) mb.addEventListener('click', function () { mb.setAttribute('aria-expanded', document.getElementById('menu').classList.toggle('acik')); });
+  // sayaç olayları: satın alma ve 3B düğmeleri (sayaç kapalıysa hiçbir şey yapmaz)
+  document.addEventListener('click', function (o) {
+    var a = o.target.closest('a[href]'); if (!a || !window.goatcounter || !goatcounter.count) return;
+    var h = a.href, sayfa = location.pathname.split('/').pop() || 'ana-sayfa', ad = '', m;
+    if (/shopier\.com/.test(h)) ad = 'shopier-tikla/' + sayfa;
+    else if (/etsy\.com/.test(h)) ad = 'etsy-tikla/' + sayfa;
+    else if ((m = h.match(/\/3b\/(ev\d+)\//))) ad = '3b-ac/' + m[1] + '/' + sayfa;
+    if (ad) goatcounter.count({path: ad, title: ad, event: true});
+  });
 })();

@@ -34,6 +34,11 @@ structbox-vitrin/
 - Ana sayfadaki ev kurucu, `img/ev/<ev>/` içindeki karelerden oluşur. Ev modeli değişince `arac/kare_cek.py` ile yenilenir.
 - 3B model belirli bir aşamayla açılabilir: `/3b/ev2/?lang=tr&birim=mm&asama=18`.
 
+## Ziyaretçi sayacı
+
+- Çerezsiz sayaç: GoatCounter, hesap `structbox` (structbox.goatcounter.com). `kaynak/site.json` içindeki `sayac` hesap adıdır; boş bırakılırsa sayaç siteden kalkar.
+- Olay adları: `shopier-tikla/<sayfa>`, `etsy-tikla/<sayfa>`, `3b-ac/<ev>/<sayfa>`, `3b-plan-tikla/<ev>`.
+
 ## Yeni ürün eklemek
 
 PDF motoru deposunda (`structbox-plan-motoru`):

@@ -102,6 +102,8 @@ h1{font-size:1.05rem;margin:2px 16px 2px;line-height:1.3}
 }
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
+<script>window.goatcounter = {path: location.pathname}</script>
+<script data-goatcounter="https://structbox.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div id="sahne"></div>
@@ -884,6 +886,8 @@ cizici.setAnimationLoop(() => {
   kirli = false;
   cizici.render(sahne, kamera); if (olc_p.length) olc_ciz(); if (son_hover && olcum) isaret_goster(son_hover);
 });
+// sayaç olayı: modelden plan sayfasına geçiş (sayaç kapalıysa hiçbir şey yapmaz)
+document.addEventListener('click', o => { if (o.target.closest('.plan-al') && window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: '3b-plan-tikla/' + location.pathname.split('/')[2], title: '3B modelden plana', event: true}); });
 </script>
 </body>
 </html>
