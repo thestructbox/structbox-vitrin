@@ -31,14 +31,16 @@
     ],
     [
      "Paftalar",
-     "85 A3 montaj paftası · PDF"
+     "94 A3 montaj paftası · PDF"
     ]
    ],
    "features": [
     "Beton planı, temel kesitleri ve donatı listesi",
-    "Her duvarın ölçülü iskelet ve OSB çizimi",
+    "Her duvarın ölçülü iskelet ve OSB çizimi: dikmelerin yeri metre işaretiyle yazılı",
     "Çatı, pencere montaj kesiti ve ahşap cephe",
     "Elektrik planı, devre listesi, kablo güzergâhları ve metrajı, su ve gider planı",
+    "Yerleşim planları: çatı OSB levhaları, çatı ve duvar membranı, oda oda alçı levha kesim ölçüleri",
+    "Makas montajı ve tefriş planı önerisi",
     "Alçı levha, şap, banyo su yalıtımı ve seramik yerleşimi",
     "Laminat parke, iç kapılar, mutfak görünüşü ve vitrifiye",
     "Malzeme, kesim ve kontrol listeleri; iş sırası en başta",
@@ -56,7 +58,7 @@
    "buy_note": "Dijital ürün: A3 montaj paftaları (PDF). Ahşap ya da malzeme gönderilmez.",
    "icerik_t": "Pakette",
    "icerik": [
-    "85 A3 montaj paftası, PDF; A3 basılır ya da ekranda okunur",
+    "94 A3 montaj paftası, PDF; A3 basılır ya da ekranda okunur",
     "Kapak, pafta listesi, iş sırası ve süreler",
     "Mimari planlar, kesit, cepheler ve detaylar",
     "Malzeme, alet, bağlantı ve kesim listeleri",
@@ -95,14 +97,16 @@
     ],
     [
      "Sheets",
-     "85 A3 assembly sheets · PDF"
+     "94 A3 assembly sheets · PDF"
     ]
    ],
    "features": [
     "Foundation plan, sections and rebar schedule",
-    "Dimensioned framing and sheathing drawing for every wall",
+    "Framing and sheathing drawing for every wall, with tape marks for every stud",
     "Roof, window installation section and siding",
     "Electrical plan, circuit list, cable routes and quantities, water and drain plan",
+    "Layout plans: roof sheathing, roof and wall membrane, drywall cutting sizes room by room",
+    "Rafter pair assembly and a suggested furniture plan",
     "Drywall, floor topping, bathroom waterproofing and tile layout",
     "Laminate flooring, interior doors, kitchen elevation and fixtures",
     "Material, cut and check lists, work schedule",
@@ -120,7 +124,7 @@
    "buy_note": "Digital product: A3 assembly sheets (PDF). No wood or materials are shipped.",
    "icerik_t": "In the package",
    "icerik": [
-    "85 A3 assembly sheets as PDF, to print on A3 or read on screen",
+    "94 A3 assembly sheets as PDF, to print on A3 or read on screen",
     "Cover, sheet list, work sequence and durations",
     "Architectural plans, section, elevations and details",
     "Material, tool, fastening and cut lists",
@@ -159,14 +163,16 @@
     ],
     [
      "Sheets",
-     "85 A3 assembly sheets · PDF"
+     "94 A3 assembly sheets · PDF"
     ]
    ],
    "features": [
     "Foundation plan, sections and rebar schedule",
-    "Dimensioned framing and sheathing drawing for every wall",
+    "Framing and sheathing drawing for every wall, with tape marks for every stud",
     "Roof, window installation section and siding",
     "Electrical plan, circuit list, cable routes and quantities, water and drain plan",
+    "Layout plans: roof sheathing, roof and wall membrane, drywall cutting sizes room by room",
+    "Rafter pair assembly and a suggested furniture plan",
     "Drywall, floor topping, bathroom waterproofing and tile layout",
     "Laminate flooring, interior doors, kitchen elevation and fixtures",
     "Material, cut and check lists, work schedule",
@@ -184,7 +190,7 @@
    "buy_note": "Digital product: A3 assembly sheets (PDF). No wood or materials are shipped.",
    "icerik_t": "In the package",
    "icerik": [
-    "85 A3 assembly sheets as PDF, to print on A3 or read on screen",
+    "94 A3 assembly sheets as PDF, to print on A3 or read on screen",
     "Cover, sheet list, work sequence and durations",
     "Architectural plans, section, elevations and details",
     "Material, tool, fastening and cut lists",
@@ -225,21 +231,23 @@
     ],
     [
      "Paftalar",
-     "101 A3 montaj paftası · PDF"
+     "114 A3 montaj paftası · PDF"
     ]
    ],
    "features": [
     "Beton planı, temel kesitleri ve donatı listesi",
-    "Her duvarın ölçülü iskelet ve OSB çizimi",
+    "Her duvarın ölçülü iskelet ve OSB çizimi: dikmelerin yeri metre işaretiyle yazılı",
     "Döşeme kirişleri, merdiven boşluğu, diz duvarları ve çatı katı döşemesi",
     "Mertek şablonu, kapandırma, alın duvarları ve çatı kaplaması",
     "Elektrik planı, devre devre kablo güzergâhı ve kablo metrajı, çatı katı elektrik planı, su ve gider planı",
+    "Yerleşim planları: çatı ve döşeme OSB levhaları, çatı ve duvar membranı, oda oda alçı levha kesim ölçüleri",
+    "Makas montajı ve tefriş planı önerisi",
     "Yalıtım, alçı levha, şap, banyo su yalıtımı ve seramik yerleşimi",
     "Laminat parke, iç kapılar, mutfak, vitrifiye ve katlanır çatı merdiveni",
     "Malzeme, kesim ve kontrol listeleri; iş sırası en başta"
    ],
    "icerik": [
-    "101 A3 montaj paftası, PDF; A3 basılır ya da ekranda okunur",
+    "114 A3 montaj paftası, PDF; A3 basılır ya da ekranda okunur",
     "Kapak, pafta listesi, iş sırası ve süreler",
     "Mimari planlar, kesitler, cepheler ve detaylar",
     "Malzeme, alet, bağlantı ve kesim listeleri",
@@ -249,7 +257,7 @@
    ],
    "skill": "İleri",
    "hours": "6–8 ay (ekip ile)",
-   "parts": 839,
+   "parts": 845,
    "steps": 36,
    "magaza_alt": {
     "shopier": "Türkiye · Türkçe PDF paftalar, mm",
@@ -293,17 +301,19 @@
    ],
    "features": [
     "Foundation plan, sections and rebar schedule",
-    "Dimensioned framing and sheathing drawing for every wall",
+    "Framing and sheathing drawing for every wall, with tape marks for every stud",
     "Floor joists, attic opening, knee walls and attic subfloor",
     "Rafter template, dormer, gable walls and roofing",
     "Electrical plan, cable route and cable quantity for every circuit, attic electrical plan, water and drain plan",
+    "Layout plans: roof and floor sheathing, roof and wall membrane, drywall cutting sizes room by room",
+    "Rafter pair assembly and a suggested furniture plan",
     "Insulation, drywall, topping, shower waterproofing and tile layout",
     "Laminate flooring, interior doors, kitchen, fixtures and folding attic ladder",
     "Material, cut and check lists; work sequence up front"
    ],
    "skill": "Advanced",
    "hours": "6–8 months (with a crew)",
-   "parts": 857,
+   "parts": 863,
    "steps": 36,
    "magaza_alt": {
     "shopier": "Turkey · Turkish PDF sheets, metric",
@@ -312,7 +322,7 @@
    "buy_note": "Digital product: A3 assembly sheets (PDF). No wood or materials are shipped.",
    "icerik_t": "In the package",
    "icerik": [
-    "A3 assembly sheets as PDF: 100 in the inch set, 101 in the metric set; you get both",
+    "A3 assembly sheets as PDF: 113 in the inch set, 114 in the metric set; you get both",
     "Cover, sheet list, work sequence and durations",
     "Architectural plans, sections, elevations and details",
     "Material, tool, fastening and cut lists",
@@ -351,22 +361,24 @@
     ],
     [
      "Sheets",
-     "101 A3 assembly sheets · PDF"
+     "114 A3 assembly sheets · PDF"
     ]
    ],
    "features": [
     "Foundation plan, sections and rebar schedule",
-    "Dimensioned framing and sheathing drawing for every wall",
+    "Framing and sheathing drawing for every wall, with tape marks for every stud",
     "Floor joists, attic opening, knee walls and attic subfloor",
     "Rafter template, dormer, gable walls and roofing",
     "Electrical plan, cable route and cable quantity for every circuit, attic electrical plan, water and drain plan",
+    "Layout plans: roof and floor sheathing, roof and wall membrane, drywall cutting sizes room by room",
+    "Rafter pair assembly and a suggested furniture plan",
     "Insulation, drywall, topping, shower waterproofing and tile layout",
     "Laminate flooring, interior doors, kitchen, fixtures and folding attic ladder",
     "Material, cut and check lists; work sequence up front"
    ],
    "skill": "Advanced",
    "hours": "6–8 months (with a crew)",
-   "parts": 839,
+   "parts": 845,
    "steps": 36,
    "magaza_alt": {
     "shopier": "Turkey · Turkish PDF sheets, metric",
@@ -375,7 +387,7 @@
    "buy_note": "Digital product: A3 assembly sheets (PDF). No wood or materials are shipped.",
    "icerik_t": "In the package",
    "icerik": [
-    "A3 assembly sheets as PDF: 100 in the inch set, 101 in the metric set; you get both",
+    "A3 assembly sheets as PDF: 113 in the inch set, 114 in the metric set; you get both",
     "Cover, sheet list, work sequence and durations",
     "Architectural plans, sections, elevations and details",
     "Material, tool, fastening and cut lists",
