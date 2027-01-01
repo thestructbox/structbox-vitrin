@@ -228,6 +228,7 @@ let kayitli_birim = null;
 try { kayitli_birim = localStorage.getItem('structbox-birim'); } catch (e) {}
 let birim = qs.get('birim') === 'inc' || qs.get('birim') === 'mm' ? qs.get('birim') : (kayitli_birim === 'inc' ? 'inc' : 'mm');
 const ek = () => (birim === 'inc' ? '-inc' : '');
+let perde = true;   // ev, bahçe ve ağaçlar birlikte görünsün diye ilk gerçekçi kareye kadar kapalı
 let gercek = null, gercek_acik = false;   // gerçekçi görünüm (ortak/gercek.js); ilk açılışta yüklenir
 // model hep gerçekçi açılır; sade görünüm yalnız bu oturumda cihazın grafik belleği dolduysa (?sade=1) kullanılır
 let dustu = qs.get('sade') === '1'; try { dustu = dustu || sessionStorage.getItem('structbox-dustu') === '1'; } catch (e) {}
@@ -501,7 +502,6 @@ async function gercek_sec(ac) {
 let yavas_say = 0, son_kare = 0, kamera_oynadi = false;
 const gercekModul = () => import(new URL('../ortak/gercek.js?v=__GERCEK__', location.href).href);
 if (ilk_gercek) gercekModul().then((M) => M.onYukle()).catch(() => {});   // görünüm dosyaları modelle aynı anda iner
-let perde = true;   // ev, bahçe ve ağaçlar birlikte görünsün diye ilk gerçekçi kareye kadar kapalı
 function perde_ac() {
   if (!perde) return; perde = false;
   const y = $('yukleniyor'); y.classList.add('acildi');
