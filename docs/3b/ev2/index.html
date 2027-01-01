@@ -910,7 +910,7 @@ addEventListener('resize', () => { cizici.setSize(innerWidth, innerHeight); if (
 
 // ---- bütün aşamalar herkese açık: model tek dosyada (json uzunluğu + json + ikili veri), kod gerekmez
 async function tam_yukle() {
-  const paket = await fetch('model-tam' + ek() + '.bin?v=93017c4dd3').then((r) => r.arrayBuffer());
+  const paket = await fetch('model-tam' + ek() + '.bin?v=c1bfda1003').then((r) => r.arrayBuffer());
   const n = new DataView(paket).getUint32(0, true);
   const json = JSON.parse(new TextDecoder().decode(new Uint8Array(paket, 4, n)));
   return [json, paket.slice(4 + n)];
