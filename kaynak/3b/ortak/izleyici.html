@@ -221,7 +221,6 @@ let dil = qs.get('lang') === 'en' || qs.get('lang') === 'tr' ? qs.get('lang')
 let kayitli_birim = null;
 try { kayitli_birim = localStorage.getItem('structbox-birim'); } catch (e) {}
 let birim = qs.get('birim') === 'inc' || qs.get('birim') === 'mm' ? qs.get('birim') : (kayitli_birim === 'inc' ? 'inc' : 'mm');
-const ilk_asama = parseInt(qs.get('asama'), 10);   // ?asama=18: siteden seçilen aşamayla açılır
 const ek = () => (birim === 'inc' ? '-inc' : '');
 let gercek = null, gercek_acik = false;   // gerçekçi görünüm (ortak/gercek.js); ilk açılışta yüklenir
 // model hep gerçekçi açılır; sade görünüm yalnız bu oturumda cihazın grafik belleği dolduysa (?sade=1) kullanılır
@@ -937,7 +936,6 @@ $('b-mm').onclick = () => birim_sec('mm');
 $('b-inc').onclick = () => birim_sec('inc');
 adres_yaz();
 tam_ac(...await tam_yukle());
-if (ilk_asama >= 0 && ilk_asama < V.etiketler.length) asamaya(ilk_asama);
 yerlestir();
 $('yukleniyor').style.display = 'none';
 window.__hazir = true;

@@ -32,7 +32,7 @@ structbox-vitrin/
 
 - Yedi başlık `kaynak/site.json` içindeki `kategoriler` listesindedir; her başlığın kendi sayfası var (`yol_tr`, `yol_en`). İlk başlık (Ahşap evler) 3B kurucuyla açılır.
 - Ana sayfadaki ev kurucu, `img/ev/<ev>/` içindeki karelerden oluşur. Ev modeli değişince `arac/kare_cek.py` ile yenilenir.
-- 3B model belirli bir aşamayla açılabilir: `/3b/ev2/?lang=tr&birim=mm&asama=18`.
+- 3B model her zaman bitmiş evle açılır; ana sayfadaki aşama kaydırıcısıyla bağı yoktur. İlk bakış yönü `3b/<ev>/ev.json` içindeki `bakis`.
 
 ## Ziyaretçi sayacı
 
