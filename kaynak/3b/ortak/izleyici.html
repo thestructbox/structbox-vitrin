@@ -462,8 +462,8 @@ function yerlestir(yonu_koru) {
   const dik = THREE.MathUtils.degToRad(kamera.fov) / 2;
   const yatay = Math.atan(Math.tan(dik) * gw / innerHeight);
   const ust = Math.atan(Math.tan(dik) * gh / innerHeight);
-  const uzak = yaricap / Math.sin(Math.min(yatay, ust)) * (gercek_acik ? 0.80 : 0.95) * (innerHeight <= 500 && innerWidth > innerHeight ? 0.72 : 1);
-  const yon = yonu_koru ? kamera.position.clone().sub(kontrol.target).normalize() : (gercek_acik ? new THREE.Vector3(-0.58, -0.92, 0.17) : new THREE.Vector3(-0.55, -0.67, 0.5)).normalize();
+  const uzak = yaricap / Math.sin(Math.min(yatay, ust)) * (ilk_gercek ? 0.80 : 0.95) * (innerHeight <= 500 && innerWidth > innerHeight ? 0.72 : 1);
+  const yon = yonu_koru ? kamera.position.clone().sub(kontrol.target).normalize() : new THREE.Vector3(...(EV.bakis || [-0.58, -0.92, 0.17])).normalize()   /* ev.json bakis: ilk açılış yönü */;
   kontrol.target.copy(merkez);
   kamera.position.copy(merkez).addScaledVector(yon, uzak);
   kamera.updateProjectionMatrix();
