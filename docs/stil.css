@@ -45,13 +45,13 @@ h3{font-size:1.05rem;font-weight:500}
 .hero-link{display:inline-block;margin-top:8px;font-weight:500;color:var(--tur);text-decoration:none;padding:8px 0}
 .hero-link:hover{text-decoration:underline}
 .hero-ev{min-width:0}
-.ev-sec{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:4px}
+.ev-sec{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
 .ev-sec button,.filtre button{font:inherit;font-size:.9rem;font-weight:500;border:1.5px solid var(--cizgi);background:var(--beyaz);color:var(--lac);border-radius:999px;padding:9px 18px;cursor:pointer}
 .ev-sec button[aria-pressed=true],.filtre button[aria-pressed=true]{background:var(--lac);border-color:var(--lac);color:var(--krem)}
 /* ev kurucu */
 [hidden]{display:none!important}
-.ekran{position:relative;aspect-ratio:3/2}
-.ekran img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;visibility:hidden}
+.ekran{position:relative;aspect-ratio:3/2;border-radius:var(--r);overflow:hidden;background:#DDE4E6;margin-bottom:14px}
+.ekran img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
 .ekran img.gorunur{visibility:visible}
 .kumanda{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;background:var(--beyaz);border-radius:18px;padding:12px 14px;box-shadow:0 1px 0 var(--cizgi)}
 .oynat{width:46px;height:46px;border-radius:50%;border:0;background:var(--lac);color:#fff;display:grid;place-items:center;cursor:pointer}
@@ -83,7 +83,8 @@ h3{font-size:1.05rem;font-weight:500}
 /* evler */
 .evler{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}
 .evk{background:var(--beyaz);border-radius:var(--r);overflow:hidden;box-shadow:0 1px 0 var(--cizgi);display:flex;flex-direction:column}
-.evk-g{display:block;background:linear-gradient(180deg,#FBF7F2,#F3EADF);padding:14px 20px 0}
+.evk-g{display:block;background:#DDE4E6}.evk-g img{display:block;width:100%}
+.kres.foto{padding:0}.kres.foto img{display:block}.katk img.foto{border-radius:12px}
 .evk-b{padding:20px 26px 24px;display:flex;flex-direction:column;flex:1}
 .evk-b h3{font-size:1.35rem;font-weight:700}.evk-b h3 a{text-decoration:none}
 .evk-b p{margin:0 0 4px;color:var(--ard)}
@@ -230,7 +231,7 @@ ul.kontrol li:before{content:"";position:absolute;inset-inline-start:0;top:4px;w
  .dortlu,.iletisim,.ozler{grid-template-columns:1fr}
  .izgara,.bas+.alt-baslik{margin-top:0}
 .izgara.dort{gap:12px}
- .kres{padding:10px}.kbil{padding:12px 14px 16px}.kbil h3{font-size:.95rem}
+ .kres:not(.foto){padding:10px}.kbil{padding:12px 14px 16px}.kbil h3{font-size:.95rem}
  .katlar{grid-template-columns:repeat(2,1fr)}
  .katk{display:grid;grid-template-columns:64px 1fr;column-gap:10px;align-content:center;padding:10px}
  .katk img{grid-row:1/3;margin:0}.katk b{align-self:end;font-size:.88rem}.katk small{align-self:start}
@@ -253,8 +254,8 @@ ul.kontrol li:before{content:"";position:absolute;inset-inline-start:0;top:4px;w
 .galeri.ev-galeri{position:static}
 .ev-galeri .kumanda{grid-template-columns:auto 1fr}
 .ev-galeri .ac3b{grid-column:1/-1;text-align:center}
-.ev-galeri figure{margin:24px 0 0;background:var(--beyaz);border-radius:var(--r);padding:16px;box-shadow:0 1px 0 var(--cizgi)}
-.ev-galeri figure img{width:100%}
+.ev-galeri figure{margin:24px 0 0;background:var(--beyaz);border-radius:var(--r);padding:12px 12px 16px;box-shadow:0 1px 0 var(--cizgi)}
+.ev-galeri figure img{width:100%;display:block;border-radius:12px}
 .ev-galeri figcaption{font-size:.9rem;color:var(--ard);margin-top:10px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 /* dar ekranda ev sayfası: önce evi kuran görüntü, sonra ad ve satın alma, en sonda iç görünüşler */

@@ -3,12 +3,13 @@
   var az = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function kurucu(k) {
     var a = JSON.parse(k.dataset.asama), ekran = k.querySelector('.ekran'), r = k.querySelector('input'), ad = k.querySelector('.asama-ad'),
-        oy = k.querySelector('.oynat'), ac = k.querySelector('.ac3b'), son = a.length - 1, kare = [], saat = 0, yuk = false, dokundu = false;
+        oy = k.querySelector('.oynat'), ac = k.querySelector('.ac3b'), son = a.length - 1, kare = [], saat = 0, yuk = false, dokundu = false, istek = son;
     kare[son] = ekran.querySelector('img');
     function goster(i) {
       var j = i;
       while (j < son && !(kare[j] && kare[j].complete && kare[j].naturalWidth)) j++;   // kare henüz inmediyse sonraki hazır kare
-      kare.forEach(function (m, x) { if (m) m.classList.toggle('gorunur', x === j); });
+      istek = j; var yeni = kare[j], gec = function () { if (istek === j) kare.forEach(function (m, x) { if (m) m.classList.toggle('gorunur', x === j); }); };
+      if (yeni.decode) yeni.decode().then(gec, gec); else gec();   // yeni kare çizilmeye hazır olana kadar eskisi görünür
       r.value = i; ad.textContent = a[i].ad; r.setAttribute('aria-valuetext', a[i].ad);
       ac.href = ac.href.replace(/&asama=\d+/, '') + (i < son ? '&asama=' + a[i].no : '');
     }

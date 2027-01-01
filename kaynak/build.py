@@ -58,7 +58,7 @@ T = {
   zor_t='Zorluk', kat_diger='Öteki başlıklar', kat_git='Bu başlığı aç',
   evs_t='Ahşap ev planları ve ücretsiz 3B montaj modelleri', evs_kars='İki evi karşılaştır', evs_al='Plan paketinde neler var',
   ruhsat_t='Yapıya başlamadan önce', ruhsat='Paftalar evin nasıl yapıldığını anlatır; statik proje ve yapı ruhsatı yerine geçmez. Arsanın imar durumu, zemin etüdü, statik proje ve ruhsat için belediyene ve yetkili mimar ile mühendise danış.',
-  kutu3b_t='Almadan önce evi 3B gez', ic1='Çatısız görünüm', ic2='Zemin kat', ic1b='Çatı katı', plan_g='Kat planı ve ölçüler',
+  kutu3b_t='Almadan önce evi 3B gez', ic1='Çatısız görünüm', ic2='Zemin kat', ic1b='Çatı katı', oda_g='Salon', aksam_g='Akşam, ışıklar açıkken', plan_g='Kat planı ve ölçüler',
   magaza=dict(shopier=("Shopier'den satın al", 'Türkiye · Türkçe PDF, mm'), etsy=("Etsy'den satın al", 'Dünya geneli · İngilizce PDF, inç ve mm')),
   dim_m='Metrik (mm)', dim_i='İnç', g3b='3B',
   feat_t='Öne çıkan planlar', feat_all='Bütün planlar', kat_t='Kategoriler',
@@ -103,7 +103,7 @@ T = {
   zor_t='Skill level', kat_diger='Other categories', kat_git='Open this category',
   evs_t='Timber house plans with free 3D assembly models', evs_kars='Compare the two houses', evs_al='What the plan package includes',
   ruhsat_t='Before you start building', ruhsat='The sheets explain how the house is built; they do not replace a structural design or a building permit. Check zoning, soil, structural design and permits with your local building department and a licensed architect or engineer.',
-  kutu3b_t='Explore the house in 3D before you buy', ic1='With the roof off', ic2='Ground floor', ic1b='Attic', plan_g='Floor plan and dimensions',
+  kutu3b_t='Explore the house in 3D before you buy', ic1='With the roof off', ic2='Ground floor', ic1b='Attic', oda_g='Living room', aksam_g='In the evening with the lights on', plan_g='Floor plan and dimensions',
   magaza=dict(shopier=('Buy on Shopier', 'Turkey · Turkish PDF, metric'), etsy=('Buy on Etsy', 'Worldwide · English PDF, inch and metric')),
   dim_m='Metric (mm)', dim_i='Inch', g3b='3D',
   feat_t='Featured plans', feat_all='All plans', kat_t='Categories',
@@ -185,7 +185,7 @@ def kart(k, L, etiket=True):
     t, u = T[L], P(k, L)
     et = f'<span class="ketiket">{e(KAT[k][L])}</span>' if etiket else ''
     return f'''<a class="kart" href="{t['prod'](k)}" data-zor="{e(u['skill'] or '')}">
-<div class="kres"><img src="/img/urun/{k}.webp" alt="{e(u['title'])}" loading="lazy" width="900" height="900"></div>
+<div class="kres{" foto" if k in EVLER else ""}"><img src="/img/urun/{k}.webp" alt="{e(u['title'])}" loading="lazy" width="900" height="900"></div>
 <div class="kbil">{et}<h3>{e(u['title'])}</h3>
 <p class="kmeta">{e(u['skill'] or '')}{' · ' + e(u['hours']) if u['hours'] else ''}</p></div></a>'''
 
@@ -258,7 +258,7 @@ def yaz(yol, icerik):
 def ana(L):
     t = T[L]; ev = S['kategoriler'][0]; oy = S['kategoriler'][1]
     sec = ''.join(f'<button type="button" data-ev="{k}" aria-pressed="{"true" if i == 0 else "false"}">{e(t["kisa"].get(k) or P(k, L)["title"])}</button>' for i, k in enumerate(EVLER))
-    kats = ''.join(f'<a class="katk" href="{kyol(c, L)}"><img src="/img/urun/{c["kapak"]}.webp" alt="" loading="lazy" width="900" height="900"><b>{e(c[L])}</b><small>{e(t["ne_n"](len(c["urunler"])))}</small></a>' for c in S['kategoriler'])
+    kats = ''.join(f'<a class="katk" href="{kyol(c, L)}"><img{' class="foto"' if c["kapak"] in EVLER else ''} src="/img/urun/{c["kapak"]}.webp" alt="" loading="lazy" width="900" height="900"><b>{e(c[L])}</b><small>{e(t["ne_n"](len(c["urunler"])))}</small></a>' for c in S['kategoriler'])
     ins = ''.join(f'<div class="ici"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in t['in_items'])
     how = ''.join(f'<div class="adim"><span class="no">{i+1}</span><h3>{e(a)}</h3><p>{e(b)}</p></div>' for i, (a, b) in enumerate(t['how']))
     g = f'''<section class="hero"><div class="kap hero-ic">
@@ -332,7 +332,8 @@ def urun(k, L):
     c = KAT[k]
     if k in MODEL3B:   # evler: durağan görsel yerine evi kuran kaydırıcı ve modelden iç görünüşler
         ic = [('ic1', t['ic1b']), ('ic2', t['ic2'])] if os.path.exists(os.path.join(KOK, 'img', 'ev', k, 'ic2.webp')) else [('ic1', t['ic1'])]
-        fig = ''.join(f'<figure><img src="/img/ev/{k}/{d}.webp" alt="" loading="lazy" width="1300" height="1050"><figcaption>{e(a)}</figcaption></figure>' for d, a in reversed(ic))
+        ic = ic + [('oda', t['oda_g']), ('aksam', t['aksam_g'])]
+        fig = ''.join(f'<figure><img src="/img/ev/{k}/{d}.webp" alt="" loading="lazy" width="1500" height="1000"><figcaption>{e(a)}</figcaption></figure>' for d, a in reversed(ic))
         if olcu: fig += f'<figure><img src="{olcu[-1 if L == "en" else 0][0]}" alt="{e(t["dim_alt"])}" loading="lazy" width="1350" height="1050"><figcaption>{e(t["plan_g"])}</figcaption></figure>'
         galeri = f'<div class="galeri ev-galeri">{kurucu(k, L, dugme=False)}{fig}</div>'
         ruhsat = f'<div class="uyari"><h2>{e(t["ruhsat_t"])}</h2><p>{e(t["ruhsat"])}</p></div>'
@@ -420,8 +421,9 @@ shutil.copytree(os.path.join(KOK, '3b'), os.path.join(DIST, '3b'))   # 3B montaj
 import json as _json
 _sablon = open(os.path.join(KOK, '3b', 'ortak', 'izleyici.html'), encoding='utf-8').read()
 if S.get('sayac'): _sablon = _sablon.replace('</head>', '<script>window.goatcounter = {path: location.pathname}</script>\n' + sayac() + '</head>', 1)
-shutil.rmtree(os.path.join(DIST, '3b', 'ortak'))
+os.remove(os.path.join(DIST, '3b', 'ortak', 'izleyici.html'))   # gercek.js ve doku/ yayında kalır (gerçekçi görünüm)
 for _d in os.listdir(os.path.join(DIST, '3b')):
+    if _d == 'ortak': continue
     _ej = os.path.join(DIST, '3b', _d, 'ev.json')
     _ev = _json.load(open(_ej, encoding='utf-8'))
     _k = next(k for k, v in MODEL3B.items() if v == f'/3b/{_d}/')   # panelden ürün sayfasına giden düğme
@@ -434,11 +436,14 @@ for _d in os.listdir(os.path.join(DIST, '3b')):
     os.remove(_ej)
 # önbellek: veri değişince adres de değişsin (GitHub Pages dosyaları 10 dk önbellekte tutar)
 import hashlib
+_or = os.path.join(KOK, '3b', 'ortak')
+_gh = hashlib.sha1(b''.join(open(os.path.join(_or, *f), 'rb').read() for f in [('gercek.js',)] + [('doku', x) for x in sorted(os.listdir(os.path.join(_or, 'doku')))])).hexdigest()[:10]
 for _d in os.listdir(os.path.join(DIST, '3b')):
+    if _d == 'ortak': continue
     _k = os.path.join(DIST, '3b', _d)
     _h = hashlib.sha1(b''.join(open(os.path.join(_k, f), 'rb').read() for f in sorted(os.listdir(_k)) if f != 'index.html')).hexdigest()[:10]
     _i = os.path.join(_k, 'index.html')
-    _m = open(_i, encoding='utf-8').read().replace('__SURUM__', _h)
+    _m = open(_i, encoding='utf-8').read().replace('__SURUM__', _h).replace('__GERCEK__', _gh)
     open(_i, 'w', encoding='utf-8').write(_m)
 for _f in ('stil.css', 'site.js'): shutil.copy(os.path.join(KOK, _f), os.path.join(DIST, _f))
 for _k in EVLER: os.remove(os.path.join(DIST, 'img', 'ev', _k, 'asama.json'))
@@ -475,10 +480,9 @@ def paylas_gorseli(ad, urunler):
     os.makedirs(os.path.join(DIST, 'img', 'paylas'), exist_ok=True)
     zemin.save(os.path.join(DIST, 'img', 'paylas', f'{ad}.jpg'), quality=85)
 def paylas_ev(ad, k):
-    zemin = Image.new('RGB', (1200, 630), (247, 240, 232)); im = Image.open(os.path.join(KOK, 'img', 'ev', k, 'dis.webp')).convert('RGBA')
-    im = im.crop(im.getbbox()); o = min(1130 / im.width, 590 / im.height); im = im.resize((int(im.width * o), int(im.height * o)), Image.LANCZOS)
-    zemin.paste(im, ((1200 - im.width) // 2, (630 - im.height) // 2), im); os.makedirs(os.path.join(DIST, 'img', 'paylas'), exist_ok=True)
-    zemin.save(os.path.join(DIST, 'img', 'paylas', f'{ad}.jpg'), quality=86)
+    im = Image.open(os.path.join(KOK, 'img', 'ev', k, 'dis.webp')).convert('RGB'); y = round(im.width * 630 / 1200); u = (im.height - y) // 2
+    os.makedirs(os.path.join(DIST, 'img', 'paylas'), exist_ok=True)
+    im.crop((0, u, im.width, u + y)).resize((1200, 630), Image.LANCZOS).save(os.path.join(DIST, 'img', 'paylas', f'{ad}.jpg'), quality=86)
 paylas_ev('genel', 'house2')
 for k in SATILAN: paylas_ev(k, k) if k in EVLER else paylas_gorseli(k, [k])
 # site haritası
