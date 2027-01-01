@@ -30,7 +30,7 @@ EV = {'house': dict(ev='ev1', asama=[0, 1, 2, 4, 5, 8, 10, 11, 12, 13, 15, 17, 1
 def kisa(s): return re.sub(r'\s*\([^)]*\)', '', re.sub(r'^\d\d · (M-\d\d · [\d.\-]+ )?', '', s))
 def webp(im, yol, w, q): os.makedirs(os.path.dirname(yol), exist_ok=True); im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(yol, quality=q, method=6)
 def ac(c, ev, ek_='', L='tr'):
-    pg = c.new_page(); pg.goto(f'http://site.test/3b/{ev}/?lang={L}&birim=mm&gorunum=gercek{ek_}'); pg.wait_for_function('window.__gercek', timeout=300000)
+    pg = c.new_page(); pg.goto(f'http://site.test/3b/{ev}/?lang={L}&birim=mm{ek_}'); pg.wait_for_function('window.__gercek', timeout=300000)
     pg.add_style_tag(content='.panel,.ipucu{display:none!important}'); return pg
 def kam(pg, t, k):
     t, k = (x if isinstance(x, str) else ','.join(map(str, x)) for x in (t, k))

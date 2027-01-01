@@ -59,11 +59,11 @@ T = {
   evs_t='Ahşap ev planları ve ücretsiz 3B montaj modelleri', evs_kars='İki evi karşılaştır', evs_al='Plan paketinde neler var',
   ruhsat_t='Yapıya başlamadan önce', ruhsat='Paftalar evin nasıl yapıldığını anlatır; statik proje ve yapı ruhsatı yerine geçmez. Arsanın imar durumu, zemin etüdü, statik proje ve ruhsat için belediyene ve yetkili mimar ile mühendise danış.',
   kutu3b_t='Almadan önce evi 3B gez', ic1='Çatısız görünüm', ic2='Zemin kat', ic1b='Çatı katı', oda_g='Salon', aksam_g='Akşam, ışıklar açıkken', plan_g='Kat planı ve ölçüler',
-  magaza=dict(shopier=("Shopier'den satın al", 'Türkiye · Türkçe PDF, mm'), etsy=("Etsy'den satın al", 'Dünya geneli · İngilizce PDF, inç ve mm')),
+  magaza=dict(etsy=("Etsy'den satın al", 'İngilizce PDF · mm ve inç')),
   dim_m='Metrik (mm)', dim_i='İnç', g3b='3B',
   feat_t='Öne çıkan planlar', feat_all='Bütün planlar', kat_t='Kategoriler',
   in_t="Her PDF'in içinde", in_items=[('Malzeme ve alışveriş listesi', 'Bölgenizde kolayca bulunan kereste, levha, vida ve boya, adet adet.'), ('Kesim listesi ve yerleşimi', 'Hangi tahtadan hangi parçanın kesileceği, çizimiyle.'), ('Ölçülü parça çizimleri', 'Her parçanın ölçüsü, açısı ve evdeki yeri.'), ('Adım adım montaj', 'Her adımda çizim, vida bilgisi, kontrol ve ipucu.')],
-  how_t='Nasıl çalışır', how=[('Planı seç', 'Katalogdan yapmak istediğin projeyi bul; ölçülerine ve zorluğuna bak.'), ('Satın al, indir', "Türkiye'den Shopier'le, yurt dışından Etsy'yle öde; PDF'i hemen indir."), ('Atölyeye geç', 'Listeyle malzemeleri al, adımları sırayla izle.')],
+  how_t='Nasıl çalışır', how=[('Planı seç', 'Katalogdan yapmak istediğin projeyi bul; ölçülerine ve zorluğuna bak.'), ('Satın al, indir', "Etsy'de öde, PDF'i hemen indir."), ('Atölyeye geç', 'Listeyle malzemeleri al, adımları sırayla izle.')],
   cat_t='Bütün planlar', cat_s='Yedi başlık altında, evden bulmacaya.', all='Hepsi',
   card_more='İncele', skill='Zorluk', time='Süre', parts='Parça', steps='Montaj adımı', specs_t='Ölçüler', feats_t='Öne çıkanlar',
   buy_note='Dijital ürün: PDF plan. Ahşap ya da malzeme gönderilmez.',
@@ -73,10 +73,10 @@ T = {
    ('3B modeller ücretli mi?', 'Hayır. İki ahşap evin 3B montaj modeli herkese açık; bütün aşamaları ücretsiz gezebilirsin. Ücretli olan, kesim listeleri ve adım adım anlatımın olduğu PDF paftalar.'),
    ('Ev planıyla ruhsat alabilir miyim?', 'Plan tek başına yetmez. Paftalar evin nasıl yapıldığını anlatır; ruhsat için arsana göre hazırlanmış mimari ve statik proje gerekir. Belediyene ve yetkili mimar ile mühendise danış.'),
    ('Fiziksel bir ürün mü gönderiyorsunuz?', 'Hayır. Sattığımız şey dijital bir PDF yapım planı. Ahşap, kit ya da malzeme gönderilmez; planı izleyerek projeyi kendin yaparsın.'),
-   ("PDF'i nasıl alırım?", "Shopier'de ya da Etsy'de ödemeyi tamamladıktan sonra indirme bağlantısı hemen e-postana ve hesabına gelir."),
-   ('Shopier mi, Etsy mi?', "Türkiye'den alıyorsan Shopier: Türkçe PDF, ölçüler mm. Yurt dışından alıyorsan Etsy: İngilizce PDF, inç ve mm olmak üzere iki sürüm. Plan ikisinde de aynıdır."),
-   ('Hangi ölçü birimi kullanılıyor?', 'Türkçe planlar milimetre (mm). İngilizce planların inç ve mm olmak üzere iki ayrı sürümü var.'),
-   ('Malzemeleri nereden alırım?', 'Malzeme listesi Türkiye\'deki keresteciler ve yapı marketlerde kolayca bulunan ürünlere göre hazırlanır. Kesim listesini götürürsen çoğu kereste kesimi orada yaptırabilirsin.'),
+   ("PDF'i nasıl alırım?", "Etsy'de ödemeyi tamamladıktan sonra indirme bağlantısı hemen e-postana ve Etsy hesabına gelir."),
+   ('PDF hangi dilde?', "Etsy'de satılan planlar İngilizcedir. Çizimler ve ölçüler ağırlıkta olduğu için adımları görselden de izleyebilirsin."),
+   ('Hangi ölçü birimi kullanılıyor?', 'Her planın iki sürümü var: metrik (mm) ve inç. Türkiye için metrik sürümü kullan.'),
+   ('Malzemeleri nereden alırım?', 'Metrik sürümün malzeme listesi Avrupa ölçülerine göredir; kereste, levha ve vidaları kerestecilerde ve yapı marketlerde bulabilirsin. Kesim listesini götürürsen çoğu kereste kesimi orada yaptırabilirsin.'),
    ('Daha önce hiç yapmadım, yapabilir miyim?', 'Her planın zorluk seviyesi ve tahmini süresi ürün sayfasında yazıyor. "Başlangıç" planları ilk proje için uygundur. Rehberler kısa cümlelerle, her adımda kontrol ve ipucuyla yazılır.'),
    ('Hangi aletler gerekir?', 'Her planın başında alet listesi var. Çoğu proje için bir testere, bir matkap/vidalama, şerit metre ve su terazisi yeterli.'),
    ('Planı paylaşabilir ya da satabilir miyim?', 'Plan kişisel kullanım içindir. Projeyi kendin için yapabilirsin; PDF\'i kopyalamak, paylaşmak veya satmak yasaktır.'),
@@ -104,11 +104,11 @@ T = {
   evs_t='Timber house plans with free 3D assembly models', evs_kars='Compare the two houses', evs_al='What the plan package includes',
   ruhsat_t='Before you start building', ruhsat='The sheets explain how the house is built; they do not replace a structural design or a building permit. Check zoning, soil, structural design and permits with your local building department and a licensed architect or engineer.',
   kutu3b_t='Explore the house in 3D before you buy', ic1='With the roof off', ic2='Ground floor', ic1b='Attic', oda_g='Living room', aksam_g='In the evening with the lights on', plan_g='Floor plan and dimensions',
-  magaza=dict(shopier=('Buy on Shopier', 'Turkey · Turkish PDF, metric'), etsy=('Buy on Etsy', 'Worldwide · English PDF, inch and metric')),
+  magaza=dict(etsy=('Buy on Etsy', 'English PDF · inch and metric')),
   dim_m='Metric (mm)', dim_i='Inch', g3b='3D',
   feat_t='Featured plans', feat_all='All plans', kat_t='Categories',
   in_t='Inside every PDF', in_items=[('Shopping list', 'Lumber, sheets, screws and paint you can find locally, piece by piece.'), ('Cut list and layout', 'Which part comes from which board, with a drawing.'), ('Dimensioned part drawings', 'Every part with its sizes, angles and where it goes.'), ('Step-by-step assembly', 'A drawing for every step, with fixings, checks and tips.')],
-  how_t='How it works', how=[('Pick a plan', 'Find your project in the catalog and check its size and skill level.'), ('Buy and download', 'Check out on Etsy (worldwide) or Shopier (Turkey) and download the PDF right away.'), ('Head to the workshop', 'Buy the materials from the list and follow the steps in order.')],
+  how_t='How it works', how=[('Pick a plan', 'Find your project in the catalog and check its size and skill level.'), ('Buy and download', 'Check out on Etsy and download the PDF right away.'), ('Head to the workshop', 'Buy the materials from the list and follow the steps in order.')],
   cat_t='All plans', cat_s='Seven categories, from houses to puzzles.', all='All',
   card_more='View', skill='Skill', time='Time', parts='Parts', steps='Assembly steps', specs_t='Dimensions', feats_t='Highlights',
   buy_note='Digital product: a PDF plan. No wood or materials are shipped.',
@@ -118,8 +118,7 @@ T = {
    ('Do the 3D models cost anything?', 'No. The 3D assembly models of both timber houses are open to everyone, with every stage. What you pay for is the PDF sheets with the cut lists and step-by-step instructions.'),
    ('Can I get a building permit with the house plan?', 'Not with the plan alone. The sheets explain how the house is built; a permit needs drawings and a structural design made for your site. Ask your local building department and a licensed architect or engineer.'),
    ('Do you ship a physical product?', 'No. You buy a digital PDF woodworking plan. No wood, kit or materials are shipped; you build the project yourself by following the plan.'),
-   ('How do I get the PDF?', 'Right after checkout on Etsy or Shopier, the download is available in your account and in your confirmation email.'),
-   ('Etsy or Shopier?', 'Outside Turkey, use Etsy: an English PDF in two versions, inch and metric. In Turkey, use Shopier: a Turkish PDF in millimetres. The plan is the same in both.'),
+   ('How do I get the PDF?', 'Right after checkout on Etsy, the download is available in your account and in your confirmation email.'),
    ('Which units are used?', 'Every plan comes in two English versions: imperial (inches) and metric (mm). Materials are listed with sizes sold in the US and Europe.'),
    ('I have never built anything. Can I do this?', 'Each plan shows its skill level and estimated time. "Beginner" plans are a good first project. Instructions use short sentences with a check and a tip at every step.'),
    ('Which tools do I need?', 'Every plan starts with a tool list. Most projects need a saw, a drill/driver, a tape measure and a level.'),
@@ -175,7 +174,7 @@ def sayfa(L, yol, baslik, aciklama, govde, alts, gorsel='genel', veri=None, eski
 <div><img src="/img/logo-koyu.svg" alt="Structbox" width="150" height="43"><p>{e(t['foot'])}</p></div>
 <div class="altlink">{kath}</div>
 <div class="altlink">{navh}</div>
-<div class="altlink"><a href="{S['magaza']['shopier']}" rel="noopener">Shopier</a><a href="{S['magaza']['etsy']}" rel="noopener">Etsy</a><a href="{S['iletisim']['instagram']}" rel="noopener">Instagram</a></div>
+<div class="altlink"><a href="{S['magaza']['etsy']}" rel="noopener">Etsy</a><a href="{S['iletisim']['instagram']}" rel="noopener">Instagram</a></div>
 </div><div class="kap telif">© 2026 Structbox. {e(t['rights'])}</div></footer>
 </body>
 </html>
@@ -222,8 +221,8 @@ def iz_ld(L, adimlar):
     return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': a, 'item': S['alan_adi'] + temiz(y)} for i, (a, y) in enumerate(adimlar)]}
 
 def satin(k, L, buyuk=True):
-    # her dilde iki mağaza: Türkçede önce Shopier, diğerlerinde önce Etsy
-    t = T[L]; sira = ('shopier', 'etsy') if L == 'tr' else ('etsy', 'shopier')
+    # satış yalnız Etsy'den (1 Ocak 2027)
+    t = T[L]; sira = ('etsy',)
     alt = P(k, L).get('magaza_alt') or {}   # ürüne özel alt yazı (ör. DXF + PDF paftalar)
     return ''.join(f'<a class="btn magaza {"ana" if i == 0 else "ikinci"}" href="{link(k, m)}" rel="noopener"><b>{e(t["magaza"][m][0])}</b><small>{e(alt.get(m) or t["magaza"][m][1])}</small></a>' for i, m in enumerate(sira))
 
@@ -272,7 +271,7 @@ def ana(L):
 <section class="kap blok"><h2>{e(t['in_t'])}</h2><div class="dortlu">{ins}</div></section>
 <section class="kap blok" id="nasil"><h2>{e(t['how_t'])}</h2><div class="uclu">{how}</div></section>
 <section class="kap blok"><a class="rehber-bant" href="{t['guide']}"><div><h2>{e(t['g_band_t'])}</h2><p>{e(t['g_band_s'])}</p><span class="btn ana">{e(t['g_band_b'])}</span></div><img src="/img/rehber-kesit.svg" alt="" width="380" height="290" loading="lazy"></a></section>'''
-    ld = [{'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Structbox', 'url': S['alan_adi'], 'logo': S['alan_adi'] + '/img/apple-touch-icon.png', 'email': S['iletisim']['eposta'], 'sameAs': [S['iletisim']['instagram'], S['magaza']['shopier'], S['magaza']['etsy']]}]
+    ld = [{'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Structbox', 'url': S['alan_adi'], 'logo': S['alan_adi'] + '/img/apple-touch-icon.png', 'email': S['iletisim']['eposta'], 'sameAs': [S['iletisim']['instagram'], S['magaza']['etsy']]}]
     yaz(t['home'], sayfa(L, t['home'], t['meta_home'], t['meta_desc'], g, {x: T[x]['home'] for x in DILLER}, veri=ld))
 
 def katalog(L):
@@ -368,7 +367,6 @@ def hakkinda(L):
 <h2>{e(t['contact_t'])}</h2><div class="iletisim">
 {f'<a href="mailto:{i["eposta"]}"><span>{e(t["mail"])}</span><b>{e(i["eposta"])}</b></a>' if i.get('eposta') else ''}
 <a href="{i['instagram']}" rel="noopener"><span>{e(t['ig'])}</span><b>{e(i['instagram_ad'])}</b></a>
-<a href="{S['magaza']['shopier']}" rel="noopener"><span>Shopier</span><b>{e(S['magaza']['shopier'].replace('https://www.',''))}</b></a>
 <a href="{S['magaza']['etsy']}" rel="noopener"><span>Etsy</span><b>{e(S['magaza']['etsy'].replace('https://www.',''))}</b></a></div></section>'''
     yaz(t['about'], sayfa(L, t['about'], f"{t['about_t']} · Structbox", t['meta_desc'], g, {x: T[x]['about'] for x in DILLER}))
 

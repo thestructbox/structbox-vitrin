@@ -2,7 +2,7 @@
 
 Structbox ahşap yapım planlarının herkese açık vitrin sitesi: **https://structbox.com.tr**
 
-Türkçe sayfalar kökte, İngilizce sayfalar `/en/` altında. Fiyat ve satın alma Shopier (TR) ve Etsy (EN) üzerinden.
+Türkçe sayfalar kökte, İngilizce sayfalar `/en/` altında. Fiyat ve satın alma yalnız Etsy üzerinden.
 
 ## Klasörler
 
@@ -37,7 +37,7 @@ structbox-vitrin/
 ## Ziyaretçi sayacı
 
 - Çerezsiz sayaç: GoatCounter, hesap `structbox` (structbox.goatcounter.com). `kaynak/site.json` içindeki `sayac` hesap adıdır; boş bırakılırsa sayaç siteden kalkar.
-- Olay adları: `shopier-tikla/<sayfa>`, `etsy-tikla/<sayfa>`, `3b-ac/<ev>/<sayfa>`, `3b-plan-tikla/<ev>`.
+- Olay adları: `etsy-tikla/<sayfa>`, `3b-ac/<ev>/<sayfa>`, `3b-plan-tikla/<ev>`.
 
 ## Yeni ürün eklemek
 

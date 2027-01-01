@@ -5,7 +5,8 @@ PDF üreten makine ayrı ve özel depodadır (`structbox-plan-motoru`); onun kod
 
 - Kullanıcıya her zaman **Türkçe** yaz.
 - "yaratmak" ve "create" kelimeleri hiçbir metinde geçmez.
-- Sitede fiyat yazılmaz; fiyatlar Shopier ve Etsy ilanlarında görünür.
+- Sitede fiyat yazılmaz; fiyatlar Etsy ilanlarında görünür. Satış yalnız Etsy üzerindendir; vitrine Shopier linki konmaz (1 Ocak 2027).
+- 3B modelde yalnız gerçekçi görünüm sunulur; teknik görünüm düğmesi yoktur (sade görünüm yalnız cihaz zorlanınca kendiliğinden devreye girer).
 - Düzenleme `kaynak/` içinde yapılır, ardından `cd kaynak && python3 build.py`; `docs/` elle düzenlenmez.
 - Her değişiklikten sonra sayfalara tarayıcıda bak (masaüstü ve telefon genişliği).
 - Depoya yalnızca kullanıcı isteyince gönderim yapılır.
