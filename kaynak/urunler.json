@@ -650,7 +650,7 @@
     ],
     [
      "Malzeme",
-     "Çam, 25 mm"
+     "Masif çam, 25 ve 50 mm"
     ],
     [
      "Parça",
@@ -680,7 +680,7 @@
    "hours": "Yaklaşık 6 saat",
    "parts": 4,
    "steps": 5,
-   "materials": 6
+   "materials": 9
   },
   "en": {
    "title": "Study Desk",
@@ -692,7 +692,7 @@
     ],
     [
      "Material",
-     "Pine, 3/4\""
+     "Solid pine, 3/4\" and 3-1/2\""
     ],
     [
      "Parts",
@@ -722,7 +722,7 @@
    "hours": "About 6 hours",
    "parts": 4,
    "steps": 5,
-   "materials": 7
+   "materials": 9
   },
   "enM": {
    "title": "Study Desk",
@@ -734,7 +734,7 @@
     ],
     [
      "Material",
-     "Pine, 25 mm"
+     "Solid pine, 25 and 50 mm"
     ],
     [
      "Parts",
@@ -764,7 +764,7 @@
    "hours": "About 6 hours",
    "parts": 4,
    "steps": 5,
-   "materials": 6
+   "materials": 9
   }
  },
  "living": {
