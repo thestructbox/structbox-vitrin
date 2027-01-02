@@ -49,7 +49,7 @@ T = {
   g_band_t='Free: Timber House Building Guide', g_band_s='A platform-framed timber house: foundation, walls, roof, envelope and a two-storey version. To the Turkish earthquake code and world standards, with detail drawings.', g_band_b='Download the PDF',
   hero_t='Build your house on screen first, then on your land.', hero_s='The complete build of two timber houses in 3D: open every stage from excavation to garden, lift off the roof to look inside and measure anything. Free, nothing to install.',
   hero_b1='See the house plans', ac3b='Explore this house in 3D', ac3b_k='Explore in 3D', oynat='Play the build', durdur='Pause', asama='Build stage',
-  kisa=dict(house2='3-bed with porch', house='2-bed, one storey'), ne_t='What do you want to build?', ne_n=lambda n: f'{n} plans',
+  kisa=dict(house2='125 m² house', house='84 m² house'), ne_t='What do you want to build?', ne_n=lambda n: f'{n} plans',
   ev_t='Two houses to live in, every stage included', ev_s='Explore the model first. If you like it, get the plan.', ev_plan='See the plan', ev_as=lambda n: f'{n} stages in 3D',
   oz_t='What you can do in the 3D model', oz_s='It opens in your browser and works on a phone. No code, no sign-up.',
   oz=[('Build the house stage by stage', 'Move the slider: foundation, framing, roof, cladding, interior. The order matches the assembly sheets.'), ('Lift off the roof', 'See the rooms from above and check that the furniture fits.'), ('Click a part to learn about it', 'A card shows the size, material, cuts and fixings of each part.'), ('Measure anything', 'Click two points and read the distance: inches in the imperial house, mm in the metric one.')],
