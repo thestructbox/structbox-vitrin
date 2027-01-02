@@ -39,10 +39,15 @@ structbox-vitrin/
 - Ana sayfadaki video `kaynak/site.json` içindeki `video` bölümündedir; `youtube` boş bırakılırsa bölüm kalkar. Kapak: `kaynak/img/video/tanitim.webp`.
 - YouTube yalnız oynat düğmesine basılınca yüklenir.
 
+## Yapım videoları ve gerçekçi görseller
+
+- Ürün sayfasındaki yapım videoları `site.json` içindeki `yapim_videolari` bölümündedir (Türkçe sayfada metrik, İngilizcede inç + metrik). Kapaklar: `img/video/<ürün>-metrik.webp` ve `<ürün>-inc.webp`.
+- Gerçekçi görseli hazır olan ürünler `site.json` içindeki `gercekci` listesine yazılır. Galeri görselleri `img/galeri/<ürün>-detay|parca|adim-tr|adim-en.webp`, paylaşım görseli `<ürün>-paylas.jpg`.
+
 ## Ziyaretçi sayacı
 
 - Çerezsiz sayaç: GoatCounter, hesap `structbox` (structbox.goatcounter.com). `kaynak/site.json` içindeki `sayac` hesap adıdır; boş bırakılırsa sayaç siteden kalkar.
-- Olay adları: `etsy-tikla/<sayfa>`, `3b-ac/<ev>/<sayfa>`, `3b-plan-tikla/<ev>`, `video-oynat/tanitim`.
+- Olay adları: `etsy-tikla/<sayfa>`, `3b-ac/<ev>/<sayfa>`, `3b-plan-tikla/<ev>`, `video-oynat/tanitim`, `video-oynat/<ürün>-<inc|metrik>`.
 
 ## Yeni ürün eklemek
 

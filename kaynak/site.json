@@ -12,6 +12,27 @@
   "youtube": "https://www.youtube.com/@thestructbox",
   "youtube_ad": "@thestructbox"
  },
+ "gercekci": [
+  "bookshelf"
+ ],
+ "yapim_videolari": {
+  "bookshelf": {
+   "metrik": {
+    "youtube": "5vRG_IoU9Qc",
+    "baslik": "How to Build a Bookshelf, Step by Step | Metric Version",
+    "sure": "PT7M57S",
+    "sure_yazi": "7:57",
+    "tarih": "2027-01-02"
+   },
+   "inc": {
+    "youtube": "HJpJe_4lMzM",
+    "baslik": "How to Build a Bookshelf, Step by Step | Inch Version",
+    "sure": "PT8M1S",
+    "sure_yazi": "8:01",
+    "tarih": "2027-01-02"
+   }
+  }
+ },
  "video": {
   "_aciklama": "Ana sayfadaki tanıtım videosu. youtube: videonun kimliği; boş bırakılırsa bölüm siteden kalkar. Kapak görseli: img/video/tanitim.webp",
   "youtube": "GZchwyXXSdY",

@@ -176,6 +176,12 @@ h3{font-size:1.05rem;font-weight:500}
 .video-s{position:absolute;left:14px;top:14px;background:rgba(31,41,55,.85);color:#fff;font-size:.82rem;font-weight:500;border-radius:8px;padding:2px 10px}
 @media (max-width:900px){.video-b{grid-template-columns:1fr;gap:22px}}
 @media (max-width:640px){.video-d{width:66px;height:66px}}
+/* ürün sayfası: yapım videoları ve gerçekçi görseller */
+.yapim-v{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px}.yapim-v.tek{grid-template-columns:minmax(0,900px)}
+.yapim-v figure{margin:0}.yapim-v .video-d{left:auto;right:16%;margin:auto 0}.yapim-v .video-s{left:auto;top:auto;right:12px;bottom:12px}.yapim-v figcaption{font-weight:700;margin-top:12px}
+.galeri.gercekci .buyuk{padding:0;overflow:hidden}.gercekci .buyuk img{display:block}
+.gercekci .kucuk{flex-wrap:wrap}.gercekci .kucuk img{border-radius:8px}
+@media (max-width:640px){.yapim-v{grid-template-columns:1fr}.gercekci .kucuk{gap:6px}.gercekci .kucuk img{height:56px}}
 /* ahşap ev rehberi */
 .rehber-bant{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center;background:var(--beyaz);border-radius:var(--r);padding:36px 40px;text-decoration:none;box-shadow:0 1px 0 var(--cizgi);transition:box-shadow .15s}
 .rehber-bant:hover{box-shadow:0 14px 30px rgba(31,41,55,.10)}

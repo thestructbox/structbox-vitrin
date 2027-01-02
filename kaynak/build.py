@@ -60,7 +60,7 @@ T = {
   ruhsat_t='Yapıya başlamadan önce', ruhsat='Paftalar evin nasıl yapıldığını anlatır; statik proje ve yapı ruhsatı yerine geçmez. Arsanın imar durumu, zemin etüdü, statik proje ve ruhsat için belediyene ve yetkili mimar ile mühendise danış.',
   kutu3b_t='Almadan önce evi 3B gez', ic1='Çatısız görünüm', ic2='Zemin kat', ic1b='Çatı katı', oda_g='Salon', aksam_g='Akşam, ışıklar açıkken', plan_g='Kat planı ve ölçüler',
   magaza=dict(etsy=("Etsy'den satın al", 'İngilizce PDF · mm ve inç')),
-  dim_m='Metrik (mm)', dim_i='İnç', g3b='3B',
+  dim_m='Metrik (mm)', dim_i='İnç', g3b='3B', g_foto='Görünüm', g_detay='Yakından', g_parca='Parçalar', g_adim='Montaj', yv_t='Nasıl yapılır? Baştan sona izle', yv_s='Kesimden duvara sabitlemeye kadar bütün yapım, adım adım.', yv_n='Anlatım İngilizce, ölçüler ekranda yazıyor.', yv_o='Yapım videosunu oynat', yv_m='Metrik (mm)', yv_i='İnç',
   feat_t='Öne çıkan planlar', feat_all='Bütün planlar', kat_t='Kategoriler',
   vid_t='Yapmak istiyorsun ama nasıl yapacağını bilmiyor musun?', vid_s="Structbox'ı bir buçuk dakikada tanı: bir ev yükseliyor, logomuz devriliyor, kedi de yardım ediyor. Kendince.", vid_n='Video İngilizcedir.', vid_o='Tanıtım videosunu oynat', vid_k="YouTube kanalımız",
   in_t="Her PDF'in içinde", in_items=[('Malzeme ve alışveriş listesi', 'Bölgenizde kolayca bulunan kereste, levha, vida ve boya, adet adet.'), ('Kesim listesi ve yerleşimi', 'Hangi tahtadan hangi parçanın kesileceği, çizimiyle.'), ('Ölçülü parça çizimleri', 'Her parçanın ölçüsü, açısı ve evdeki yeri.'), ('Adım adım montaj', 'Her adımda çizim, vida bilgisi, kontrol ve ipucu.')],
@@ -106,7 +106,7 @@ T = {
   ruhsat_t='Before you start building', ruhsat='The sheets explain how the house is built; they do not replace a structural design or a building permit. Check zoning, soil, structural design and permits with your local building department and a licensed architect or engineer.',
   kutu3b_t='Explore the house in 3D before you buy', ic1='With the roof off', ic2='Ground floor', ic1b='Attic', oda_g='Living room', aksam_g='In the evening with the lights on', plan_g='Floor plan and dimensions',
   magaza=dict(etsy=('Buy on Etsy', 'English PDF · inch and metric')),
-  dim_m='Metric (mm)', dim_i='Inch', g3b='3D',
+  dim_m='Metric (mm)', dim_i='Inch', g3b='3D', g_foto='View', g_detay='Close-up', g_parca='Parts', g_adim='Assembly', yv_t='Watch the whole build', yv_s='Every step from the first cut to fixing it to the wall. Pick the version that matches your plywood.', yv_n='', yv_o='Play the build video', yv_m='Metric version (mm)', yv_i='Inch version',
   feat_t='Featured plans', feat_all='All plans', kat_t='Categories',
   vid_t='Want to build it, but don’t know how?', vid_s='Meet Structbox in a minute and a half: a house goes up, our logo falls down, and the cat helps. Sort of.', vid_n='', vid_o='Play the intro video', vid_k='Our YouTube channel',
   in_t='Inside every PDF', in_items=[('Shopping list', 'Lumber, sheets, screws and paint you can find locally, piece by piece.'), ('Cut list and layout', 'Which part comes from which board, with a drawing.'), ('Dimensioned part drawings', 'Every part with its sizes, angles and where it goes.'), ('Step-by-step assembly', 'A drawing for every step, with fixings, checks and tips.')],
@@ -186,13 +186,14 @@ def kart(k, L, etiket=True):
     t, u = T[L], P(k, L)
     et = f'<span class="ketiket">{e(KAT[k][L])}</span>' if etiket else ''
     return f'''<a class="kart" href="{t['prod'](k)}" data-zor="{e(u['skill'] or '')}">
-<div class="kres{" foto" if k in EVLER else ""}"><img src="/img/urun/{k}.webp" alt="{e(u['title'])}" loading="lazy" width="900" height="900"></div>
+<div class="kres{" foto" if k in FOTO else ""}"><img src="/img/urun/{k}.webp" alt="{e(u['title'])}" loading="lazy" width="900" height="900"></div>
 <div class="kbil">{et}<h3>{e(u['title'])}</h3>
 <p class="kmeta">{e(u['skill'] or '')}{' · ' + e(u['hours']) if u['hours'] else ''}</p></div></a>'''
 
 # ---------------------------------------------------------------- 3B evler
 MODEL3B = {'house': '/3b/ev1/', 'house2': '/3b/ev2/'}   # tarayıcıda açılan 3B montaj modeli (kaynak/3b/)
 EVLER = [k for k in S['kategoriler'][0]['urunler'] if k in MODEL3B]
+FOTO = EVLER + S.get('gercekci', [])   # kartı kenardan kenara dolduran gerçekçi görseller
 def asama_say(k):   # modeldeki aşama sayısı, doğrudan model verisinden
     b = open(os.path.join(KOK, MODEL3B[k].strip('/'), 'model-tam.bin'), 'rb').read()
     n = int.from_bytes(b[:4], 'little')
@@ -256,11 +257,23 @@ def yaz(yol, icerik):
     open(p, 'w', encoding='utf-8').write(icerik)
 
 # ---------------------------------------------------------------- sayfalar
+def video_kutu(yt, baslik, kapak, sure, etiket, olay):
+    return f'''<div class="video"><a class="video-ac" href="https://www.youtube.com/watch?v={yt}" data-yt="{yt}" data-baslik="{e(baslik)}" data-olay="{olay}" rel="noopener" aria-label="{e(etiket)}"><img src="/img/video/{kapak}" alt="" width="1280" height="720" loading="lazy"><span class="video-d" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="video-s">{sure}</span></a></div>'''
+def yapim_video(k, L):   # ürünün yapım videoları (site.json > yapim_videolari): Türkçede metrik, İngilizcede inç + metrik
+    t = T[L]; v = (S.get('yapim_videolari') or {}).get(k)
+    if not v: return ''
+    sira = ['metrik'] if L == 'tr' else ['inc', 'metrik']
+    ad = {'metrik': t['yv_m'], 'inc': t['yv_i']}
+    kutu = ''.join(f'<figure>{video_kutu(v[b]["youtube"], v[b]["baslik"], f"{k}-{b}.webp", v[b]["sure_yazi"], t["yv_o"] + ": " + ad[b], f"{k}-{b}")}' + (f'<figcaption>{e(ad[b])}</figcaption>' if len(sira) > 1 else '') + '</figure>' for b in sira)
+    return f'''<section class="kap blok yapim" id="video"><h2>{e(t['yv_t'])}</h2><p class="alt-baslik">{e(t['yv_s'])}{f" {e(t['yv_n'])}" if t['yv_n'] else ''}</p><div class="yapim-v{' tek' if len(sira) == 1 else ''}">{kutu}</div></section>'''
+def yapim_ld(k, L):
+    v = (S.get('yapim_videolari') or {}).get(k) or {}
+    return [{'@context': 'https://schema.org', '@type': 'VideoObject', 'name': x['baslik'], 'description': T['en']['yv_s'], 'thumbnailUrl': [f"{S['alan_adi']}/img/video/{k}-{b}.webp"], 'uploadDate': x['tarih'], 'duration': x['sure'], 'inLanguage': 'en', 'embedUrl': 'https://www.youtube-nocookie.com/embed/' + x['youtube']} for b, x in v.items() if L == 'en' or b == 'metrik']
 def video(L):      # tanıtım videosu: YouTube ancak oynat düğmesine basılınca yüklenir (site.js), o zamana kadar çerez yok
     t = T[L]; v = S.get('video') or {}
     if not v.get('youtube'): return ''
     kanal = f'<a class="hero-link" href="{S["iletisim"]["youtube"]}" rel="noopener">{e(t["vid_k"])} {t["ok"]}</a>'
-    return f'''<section class="kap blok video-b"><div class="video"><a class="video-ac" href="https://www.youtube.com/watch?v={v['youtube']}" data-yt="{v['youtube']}" data-baslik="{e(v['baslik'])}" rel="noopener" aria-label="{e(t['vid_o'])}"><img src="/img/video/tanitim.webp" alt="" width="1280" height="720" loading="lazy"><span class="video-d" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="video-s">{v['sure_yazi']}</span></a></div>
+    return f'''<section class="kap blok video-b">{video_kutu(v['youtube'], v['baslik'], 'tanitim.webp', v['sure_yazi'], t['vid_o'], 'tanitim')}
 <div><h2>{e(t['vid_t'])}</h2><p>{e(t['vid_s'])}{f' <small>{e(t["vid_n"])}</small>' if t['vid_n'] else ''}</p>{kanal}</div></section>
 '''
 def video_ld():
@@ -271,7 +284,7 @@ def video_ld():
 def ana(L):
     t = T[L]; ev = S['kategoriler'][0]; oy = S['kategoriler'][1]
     sec = ''.join(f'<button type="button" data-ev="{k}" aria-pressed="{"true" if i == 0 else "false"}">{e(t["kisa"].get(k) or P(k, L)["title"])}</button>' for i, k in enumerate(EVLER))
-    kats = ''.join(f'<a class="katk" href="{kyol(c, L)}"><img{' class="foto"' if c["kapak"] in EVLER else ''} src="/img/urun/{c["kapak"]}.webp" alt="" loading="lazy" width="900" height="900"><b>{e(c[L])}</b><small>{e(t["ne_n"](len(c["urunler"])))}</small></a>' for c in S['kategoriler'])
+    kats = ''.join(f'<a class="katk" href="{kyol(c, L)}"><img{' class="foto"' if c["kapak"] in FOTO else ''} src="/img/urun/{c["kapak"]}.webp" alt="" loading="lazy" width="900" height="900"><b>{e(c[L])}</b><small>{e(t["ne_n"](len(c["urunler"])))}</small></a>' for c in S['kategoriler'])
     ins = ''.join(f'<div class="ici"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in t['in_items'])
     how = ''.join(f'<div class="adim"><span class="no">{i+1}</span><h3>{e(a)}</h3><p>{e(b)}</p></div>' for i, (a, b) in enumerate(t['how']))
     g = f'''<section class="hero"><div class="kap hero-ic">
@@ -339,6 +352,9 @@ def urun(k, L):
     olcu = [(f'/img/olcu/{k}-olcu-{"tr" if L == "tr" else "enM"}.webp', t['dim_m']), (f'/img/olcu/{k}-olcu-en.webp', t['dim_i'])]
     olcu = [(s_, a) for s_, a in olcu if os.path.exists(os.path.join(KOK, s_.lstrip('/')))]
     thumbs = f'<button class="aktif" data-src="/img/urun/{k}.webp" aria-label="{e(t["g3b"])}"><img src="/img/urun/{k}.webp" alt="" width="90" height="90"><span>{e(t["g3b"])}</span></button>' + ''.join(f'<button data-src="{s_}" aria-label="{e(t["dim_alt"])}: {e(a)}"><img src="{s_}" alt="" width="120" height="90" loading="lazy"><span>{e(a)}</span></button>' for s_, a in olcu)
+    if k in S.get('gercekci', []):   # gerçekçi görseller: img/galeri/<ürün>-<ad>.webp
+        ek = [(f'/img/galeri/{k}-{a}.webp', t[x]) for a, x in (('detay', 'g_detay'), ('parca', 'g_parca'), (f'adim-{L}', 'g_adim')) if os.path.exists(os.path.join(KOK, 'img', 'galeri', f'{k}-{a}.webp'))]
+        thumbs = ''.join(f'<button{" class=aktif" if i == 0 else ""} data-src="{s_}" aria-label="{e(a)}"><img src="{s_}" alt="" width="{w}" height="90" loading="lazy"><span>{e(a)}</span></button>' for i, (s_, a, w) in enumerate([(f'/img/urun/{k}.webp', t['g_foto'], 90)] + [(x, a, 90) for x, a in ek[:1]] + [(x, a, 120) for x, a in olcu] + [(x, a, 90) for x, a in ek[1:]]))
     fact = lambda a, b: f'<div><span>{e(a)}</span><b>{e(str(b))}</b></div>' if b else ''
     rel = [x for x in KAT[k]['urunler'] if x != k][:3]
     if len(rel) < 3: rel += [x for x in S['one_cikan'] if x != k and x not in rel][:3 - len(rel)]
@@ -351,7 +367,7 @@ def urun(k, L):
         galeri = f'<div class="galeri ev-galeri">{kurucu(k, L, dugme=False)}{fig}</div>'
         ruhsat = f'<div class="uyari"><h2>{e(t["ruhsat_t"])}</h2><p>{e(t["ruhsat"])}</p></div>'
     else:
-        galeri = f'''<div class="galeri"><div class="buyuk"><img id="gbuyuk" src="/img/urun/{k}.webp" alt="{e(u['title'])} · {e(t['img_alt'])}" width="900" height="900"></div>
+        galeri = f'''<div class="galeri{' gercekci' if k in FOTO else ''}"><div class="buyuk"><img id="gbuyuk" src="/img/urun/{k}.webp" alt="{e(u['title'])} · {e(t['img_alt'])}" width="900" height="900"></div>
 <div class="kucuk" id="gkucuk">{thumbs}</div></div>'''
         ruhsat = ''
     g = f'''<section class="kap blok urun">
@@ -363,8 +379,9 @@ def urun(k, L):
 <h2>{e(t['specs_t'])}</h2><table class="olcu">{specs}</table>
 {f"<h2>{e(t['feats_t'])}</h2><ul class='tik'>{feats}</ul>" if feats else ''}
 <h2>{e(u.get('icerik_t') or t['pdf_t'])}</h2><ul class="tik">{pdf}</ul>{ruhsat}</div></div></section>
+{yapim_video(k, L)}
 <section class="kap blok"><h2>{e(t['related'])}</h2><div class="izgara">{''.join(kart(x, L) for x in rel)}</div></section>'''
-    ld = [iz_ld(L, [('Structbox', t['home']), (c[L], kyol(c, L)), (u['title'], t['prod'](k))])]
+    ld = [iz_ld(L, [('Structbox', t['home']), (c[L], kyol(c, L)), (u['title'], t['prod'](k))])] + yapim_ld(k, L)
     yaz(t['prod'](k), sayfa(L, t['prod'](k), f"{u['title']} · Structbox", (u['summary'] or '')[:155], g, {x: T[x]['prod'](k) for x in DILLER}, k, veri=ld))
 
 def sss(L):
@@ -484,6 +501,9 @@ for k in SATILAN: yonlendir('/ar/' + T['en']['prod'](k)[len('/en/'):], T['en']['
 # paylaşım görselleri (WhatsApp, Instagram, Facebook bağlantı önizlemesi): 1200 × 630 jpg
 from PIL import Image
 def paylas_gorseli(ad, urunler):
+    hazir = os.path.join(KOK, 'img', 'galeri', f'{ad}-paylas.jpg')
+    if os.path.exists(hazir):
+        os.makedirs(os.path.join(DIST, 'img', 'paylas'), exist_ok=True); shutil.copy(hazir, os.path.join(DIST, 'img', 'paylas', f'{ad}.jpg')); return
     zemin = Image.new('RGB', (1200, 630), (247, 240, 232))
     n = len(urunler); boy = 600 if n == 1 else 470
     for i, k in enumerate(urunler):
