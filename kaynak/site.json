@@ -115,55 +115,46 @@
  },
  "kategoriler": [
   {
-   "id": "ahsap-evler",
-   "yol_tr": "ahsap-evler",
+   "id": "timber-houses",
    "yol_en": "timber-houses",
-   "tr": "Ahşap evler",
    "en": "Timber houses",
-   "acik_tr": "İçinde yaşanacak iki ahşap karkas ev. Temelden mobilyaya kadar bütün yapımı 3B modelde ücretsiz gez.",
    "acik_en": "Two timber frame houses to live in. Walk through the whole build in 3D for free, from foundation to furniture.",
    "kapak": "house2",
    "urunler": [
     "house2",
     "house"
-   ]
+   ],
+   "eski_yol": "ahsap-evler"
   },
   {
-   "id": "oyun-evleri",
-   "yol_tr": "cocuk-oyun-evleri",
+   "id": "playhouses",
    "yol_en": "playhouses",
-   "tr": "Çocuk oyun evleri",
    "en": "Playhouses",
-   "acik_tr": "Bahçeye kurulan gerçek küçük evler: verandalı, A çatılı ve kemerli kapılı. Kenarlar yuvarlak, vidalar gömülü, camlar pleksi, kapılar kilitsiz.",
    "acik_en": "Real little houses for the garden: with a porch, an A-frame roof or an arched door. Rounded edges, sunk screws, acrylic windows and no locks.",
    "kapak": "cottage",
    "urunler": [
     "cottage",
     "dormer",
     "playhouse"
-   ]
+   ],
+   "eski_yol": "cocuk-oyun-evleri"
   },
   {
-   "id": "bahce",
-   "yol_tr": "bahce-yapilari",
+   "id": "garden-builds",
    "yol_en": "garden-builds",
-   "tr": "Bahçe yapıları",
    "en": "Garden builds",
-   "acik_tr": "Gölgede oturmak ve sebze yetiştirmek için: betona ankrajlı pergola ve yükseltilmiş bahçe yatağı.",
    "acik_en": "For sitting in the shade and growing vegetables: a pergola on concrete footings and a raised garden bed.",
    "kapak": "pergola",
    "urunler": [
     "pergola",
     "raisedbed"
-   ]
+   ],
+   "eski_yol": "bahce-yapilari"
   },
   {
-   "id": "hayvan-evleri",
-   "yol_tr": "hayvan-barinaklari",
+   "id": "pet-and-animal-houses",
    "yol_en": "pet-and-animal-houses",
-   "tr": "Hayvan barınakları",
    "en": "Pet & animal houses",
-   "acik_tr": "Tavuk, köpek, kedi ve kuşlar için kuru, havalanan ve kolay temizlenen barınaklar.",
    "acik_en": "Dry, ventilated and easy-to-clean shelters for hens, dogs, cats and birds.",
    "kapak": "coop",
    "urunler": [
@@ -171,30 +162,26 @@
     "doghouse",
     "catshelter",
     "birdhouse"
-   ]
+   ],
+   "eski_yol": "hayvan-barinaklari"
   },
   {
-   "id": "bahce-oyunlari",
-   "yol_tr": "bahce-oyunlari",
+   "id": "yard-games",
    "yol_en": "yard-games",
-   "tr": "Bahçe oyunları",
    "en": "Yard games",
-   "acik_tr": "Kalabalık sofralar, düğünler ve piknikler için standart ölçülerde büyük oyunlar.",
    "acik_en": "Big games in standard sizes for parties, weddings and picnics.",
    "kapak": "jenga",
    "urunler": [
     "jenga",
     "cornhole",
     "kubb"
-   ]
+   ],
+   "eski_yol": "bahce-oyunlari"
   },
   {
-   "id": "bulmacalar",
-   "yol_tr": "ahsap-bulmacalar",
+   "id": "wooden-puzzles",
    "yol_en": "wooden-puzzles",
-   "tr": "Ahşap bulmacalar",
    "en": "Wooden puzzles",
-   "acik_tr": "Az malzemeyle, masa başında yapılan klasik zekâ oyunları. Hediye için de güzel.",
    "acik_en": "Classic brain teasers made at the bench from very little wood. They make good gifts too.",
    "kapak": "soma",
    "urunler": [
@@ -202,15 +189,13 @@
     "burr",
     "pentomino",
     "tangram"
-   ]
+   ],
+   "eski_yol": "ahsap-bulmacalar"
   },
   {
-   "id": "ev",
-   "yol_tr": "mobilya-ve-mutfak",
+   "id": "furniture-and-kitchen",
    "yol_en": "furniture-and-kitchen",
-   "tr": "Mobilya ve mutfak",
    "en": "Furniture & kitchen",
-   "acik_tr": "Her gün kullanılan sade parçalar: raf, masa, ayakkabılık, tepsi ve sunum tahtası.",
    "acik_en": "Simple pieces for every day: shelves, a desk, a shoe rack, a tray and a serving board.",
    "kapak": "bookshelf",
    "urunler": [
@@ -219,7 +204,8 @@
     "shoerack",
     "tray",
     "board"
-   ]
+   ],
+   "eski_yol": "mobilya-ve-mutfak"
   }
  ],
  "one_cikan": [
@@ -234,12 +220,25 @@
  ],
  "alan_adi_bagli": true,
  "eski_kategori": {
-  "oyunlar": "bahce-oyunlari"
+  "ahsap-evler": "timber-houses",
+  "oyun-evleri": "playhouses",
+  "bahce": "garden-builds",
+  "hayvan-evleri": "pet-and-animal-houses",
+  "bahce-oyunlari": "yard-games",
+  "bulmacalar": "wooden-puzzles",
+  "ev": "furniture-and-kitchen",
+  "oyunlar": "yard-games"
  },
  "ilk_proje": [
   "raisedbed",
   "catshelter",
   "kubb",
   "tangram"
- ]
+ ],
+ "eski_sayfalar": {
+  "/katalog.html": "cat",
+  "/sss.html": "faq",
+  "/hakkimizda.html": "about",
+  "/rehber.html": "guide"
+ }
 }

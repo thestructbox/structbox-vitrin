@@ -1,26 +1,19 @@
-# Ahşap Ev Yapımı Rehberi'nin indirilebilir PDF'lerini üretir (TR, EN, AR).
-# Kullanım: python3 pdf.py   → pdf/ klasörüne 3 PDF
+# Ahşap ev yapımı rehberinin indirilebilir İngilizce PDF'ini üretir.
+# Kullanım: python3 pdf.py   → pdf/ klasörüne 1 PDF
 # Gerekenler: playwright (chromium) ve önce cizim/ciz.mjs ile üretilmiş cizim/out/*.svg
 # PDF yalnızca teknik içerik taşır: site menüsü, alt bilgi ve tarayıcı üst bilgisi yoktur.
-# Türkçe PDF, Claude Docs belgesinin kendi dışa aktarımıdır (pdf/ klasörüne elle konur); bu betik EN ve AR'yi aynı düzende üretir.
 import os, re, asyncio, html
 KOK = os.path.dirname(os.path.abspath(__file__))
 FONT = os.path.join(os.path.dirname(KOK), 'fonts')
 CIKTI = os.path.join(KOK, 'pdf')
-DOSYA = {'tr': 'Structbox-Ahsap-Ev-Yapimi-Rehberi-TR.pdf', 'en': 'Structbox-Timber-House-Building-Guide-EN.pdf'}
+DOSYA = {'en': 'Structbox-Timber-House-Building-Guide-EN.pdf'}
 BASLIK = {
- 'tr': ('Ahşap Ev Yapımı Rehberi', 'Structbox · Tek ve iki katlı ahşap karkas ev', '', ''),
  'en': ('Timber House Building Guide', 'Structbox · One- and two-storey timber-frame house', '', ''),
 }
 
 def metin(L):
-    if L == 'tr':
-        h = open(os.path.join(KOK, 'tr.html'), encoding='utf-8').read()
-        h = re.sub(r'<li data-checked="(?:true|false)"><p><input type="checkbox" disabled> (.*?)</p>\s*</li>', r'<li class="k">\1</li>', h, flags=re.S)
-        h = h.replace('<ul><li class="k">', '<ul class="kontrol"><li class="k">').replace('<li class="k">', '<li>')
-    else:
-        d = os.path.join(KOK, L)
-        h = '\n'.join(open(os.path.join(d, f), encoding='utf-8').read() for f in sorted(os.listdir(d)) if f.endswith('.html'))
+    d = os.path.join(KOK, L)
+    h = '\n'.join(open(os.path.join(d, f), encoding='utf-8').read() for f in sorted(os.listdir(d)) if f.endswith('.html'))
     h = re.sub(r'<h1>.*?</h1>\s*<p class="ust">.*?</p>', '', h, count=1, flags=re.S)
     # kaynak listesindeki bağlantılar düz metin olur (PDF teknik belge; tıklanır bağlantı gerekmez)
     toc = []

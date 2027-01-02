@@ -1,0 +1,82 @@
+[
+ [
+  "Kenar kirişi",
+  "Edge beam"
+ ],
+ [
+  "Orta kiriş|İç kiriş",
+  "Inner beam"
+ ],
+ [
+  "\\(batı\\)",
+  "(west)"
+ ],
+ [
+  "\\(doğu\\)",
+  "(east)"
+ ],
+ [
+  "\\(güney\\)",
+  "(south)"
+ ],
+ [
+  "\\(kuzey\\)",
+  "(north)"
+ ],
+ [
+  "\\(orta\\)",
+  "(middle)"
+ ],
+ [
+  "POZ (\\d)",
+  "Mark \\1"
+ ],
+ [
+  "boyuna (Ø\\d+) \\(3 alt \\+ 3 üst\\)",
+  "lengthwise \\1 (3 bottom + 3 top)"
+ ],
+ [
+  "etriye",
+  "stirrups"
+ ],
+ [
+  "(x|y) yönü \\(alt\\)",
+  "\\1 direction (bottom)"
+ ],
+ [
+  "(x|y) yönü \\(üst\\)",
+  "\\1 direction (top)"
+ ],
+ [
+  "Kalıp: plywood 18 mm \\+ 45×95 dikmeler \\(betondan sonra sökülür\\)",
+  "Formwork: 18 mm plywood + 45 × 95 studs (removed after the pour)"
+ ],
+ [
+  "Katlanır çatı merdiveni \\(3 parçalı, ısı yalıtımlı kapak, kat yüksekliği 2,80–3,05 m\\)",
+  "Folding attic ladder (3 sections, insulated hatch, floor height 2.80–3.05 m)"
+ ],
+ [
+  "Katlanır çatı merdiveni \\(3 parçalı, ısı yalıtımlı kapak, kat yüksekliği (.*?)\\)$",
+  "Folding attic ladder (3 sections, insulated hatch, floor height \\1)"
+ ],
+ [
+  "Merdiven boşluğu korkuluğu \\(h = 1000 mm, dikmeler 45×45, küpeşte 45×95\\)",
+  "Stair opening guardrail (h = 1000 mm, posts 45 × 45, handrail 45 × 95)"
+ ],
+ [
+  "Sıva altı kasalar Ø68 \\(alçı levha kutusu\\)",
+  "Recessed boxes Ø68 (drywall box)"
+ ],
+ [
+  "Tesisat boşluğu çıtaları 45 × 45 \\(dış duvarlar, yatay, 500 mm arayla\\)",
+  "Service cavity battens 45 × 45 (exterior walls, horizontal, every 500 mm)"
+ ],
+ [
+  "Toprak \\(geri dolgu, sıkıştırılmış; bitmiş zemin -300\\)",
+  "Soil (backfill, compacted; finished ground at -300)"
+ ],
+ [
+  "Çim \\(bitmiş bahçe\\)",
+  "Lawn (finished garden)"
+ ]
+]

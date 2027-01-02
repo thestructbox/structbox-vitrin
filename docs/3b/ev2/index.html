@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Verandalı Ahşap Ev 3+1 · 3B montaj modeli · Structbox</title>
-<meta name="description" content="Verandalı Ahşap Ev 3+1 planının 3B montaj modeli (çatı katı dahil): temelden anahtar teslime her aşamayı montaj paftalarındaki sırayla aç, kapat, döndür.">
+<title>Timber Frame House, 3 Bed with Veranda (Porch) · 3D assembly model · Structbox</title>
+<meta name="description" content="Timber Frame House, 3 Bed with Veranda (Porch): explore the free 3D assembly model. Open every build stage from foundation to garden, lift off the roof, click parts and measure.">
 <link rel="icon" href="/img/ikon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(/fonts/poppins-regular.woff2) format("woff2")}
@@ -20,9 +20,6 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:Poppins,system-ui,-ap
 .ust .bosluk{flex:1}
 .dil{border:1.5px solid var(--lac);background:none;border-radius:999px;padding:3px 11px;font:700 .8rem Poppins,sans-serif;cursor:pointer;color:var(--lac)}
 .dil:hover{background:var(--lac);color:var(--krem)}
-.dil-sec{display:inline-flex;border:1.5px solid var(--lac);border-radius:999px;overflow:hidden}
-.dil-sec button{border:0;background:none;padding:3px 10px;font:700 .78rem Poppins,sans-serif;cursor:pointer;color:var(--lac)}
-.dil-sec button.secili{background:var(--lac);color:#fff}
 #kose{position:fixed;z-index:7;width:14px;height:14px;margin:-7px 0 0 -7px;border:2.5px solid #16A34A;background:rgba(22,163,74,.18);pointer-events:none;display:none;box-shadow:0 0 0 1px #fff}
 #imlec{position:fixed;z-index:7;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;border:1.5px solid #C2611F;background:#fff;pointer-events:none;display:none}
 h1{font-size:1.05rem;margin:2px 16px 2px;line-height:1.3}
@@ -126,44 +123,43 @@ body.panelsiz .panel{display:none}body.panelsiz #mini{display:flex}body.panelsiz
 </head>
 <body>
 <div id="sahne"></div>
-<div id="yukleniyor" class="perde">Model yükleniyor…</div>
+<div id="yukleniyor" class="perde">Loading model…</div>
 <aside class="panel kapali" id="panel">
- <div class="ust"><a href="/" id="ana-link"><img src="/img/logo.svg" alt="Structbox"></a><span class="bosluk"></span><button class="dil ac" id="ac" aria-label="Bütün ayarlar">☰</button><button class="dil" id="panel-gizle" type="button">Gizle</button><span class="dil-sec" role="group" aria-label="Dil / Language"><button id="dil-tr" lang="tr">TR</button><button id="dil-en" lang="en">EN</button></span></div>
- <h1 id="baslik">Verandalı Ahşap Ev 3+1 · 3B montaj modeli</h1>
- <p class="alt" id="aciklama">Aşamalar montaj paftalarındaki sırayla numaralı. Kaydırıcıyla evi adım adım kur ya da her aşamayı kutucuğundan aç, kapat.</p>
- <div class="birim-kutu"><div class="birim-sec" role="group"><button id="b-mm" type="button">Metrik (mm)</button><button id="b-inc" type="button">İnç (in)</button></div><p class="birim-not" id="birim-not"></p></div>
- <div class="cati-kutu" id="isik-kutu" hidden><button id="aksam" type="button" class="acik">Akşam</button></div>
- <div class="cati-kutu"><button id="cati" type="button">Çatıyı kaldır</button><button id="olc" type="button" class="acik">Uzunluk ölç</button></div>
- <div class="cati-kutu cati-ek"><button id="tef" type="button">Tefrişi kaldır</button><button id="elk" type="button" class="acik">Elektrik tesisatını göster</button></div>
+ <div class="ust"><a href="/" id="ana-link"><img src="/img/logo.svg" alt="Structbox"></a><span class="bosluk"></span><button class="dil ac" id="ac" aria-label="All settings">☰</button><button class="dil" id="panel-gizle" type="button">Hide</button></div>
+ <h1 id="baslik">Timber Frame House, 3 Bed with Veranda (Porch) · 3D assembly model</h1>
+ <p class="alt" id="aciklama">Stages are numbered in the order of the assembly sheets. Build the house step by step with the slider, or switch each stage on and off with its checkbox.</p>
+ <div class="birim-kutu"><div class="birim-sec" role="group"><button id="b-mm" type="button">Metric (mm)</button><button id="b-inc" type="button">Imperial (in)</button></div><p class="birim-not" id="birim-not"></p></div>
+ <div class="cati-kutu" id="isik-kutu" hidden><button id="aksam" type="button" class="acik">Evening</button></div>
+ <div class="cati-kutu"><button id="cati" type="button">Remove roof</button><button id="olc" type="button" class="acik">Measure</button></div>
+ <div class="cati-kutu cati-ek"><button id="tef" type="button">Hide furniture</button><button id="elk" type="button" class="acik">Show wiring</button></div>
  <div class="asama gizli" id="asama-kutu">
-  <label for="kaydir" id="asama-baslik">Montaj aşaması</label>
+  <label for="kaydir" id="asama-baslik">Assembly stage</label>
   <input type="range" id="kaydir" min="0" max="33" value="33">
   <div class="ad" id="asama-ad"></div>
-  <div class="dugmeler"><button id="geri" class="ikinci">◀&#xFE0E;</button><button id="bitmis">Bitmiş ev</button><button id="hepsi" class="ikinci">Hepsini aç</button><button id="ileri" class="ikinci">▶&#xFE0E;</button></div>
+  <div class="dugmeler"><button id="geri" class="ikinci">◀&#xFE0E;</button><button id="bitmis">Finished house</button><button id="hepsi" class="ikinci">Show all</button><button id="ileri" class="ikinci">▶&#xFE0E;</button></div>
  </div>
  <div class="liste gizli" id="liste"></div>
  <div class="alt-bilgi" id="alt-bilgi"></div>
 </aside>
-<div id="mini"><button id="panel-ac" type="button">☰ Menü</button><input type="range" id="mini-kaydir" min="0" max="33" value="33" aria-label="Montaj aşaması"></div>
+<div id="mini"><button id="panel-ac" type="button">☰ Menu</button><input type="range" id="mini-kaydir" min="0" max="33" value="33" aria-label="Assembly stage"></div>
 <div id="kart" role="dialog" aria-live="polite"></div>
 <div id="sag-menu" role="menu"></div>
-<div class="ipucu" id="ipucu">Sol tık: döndür · Sağ tık: kaydır · Tekerlek: yakınlaştır</div>
+<div class="ipucu" id="ipucu">Left drag: rotate · Right drag: pan · Wheel: zoom</div>
 <script>
 // Görüntüleyici açılamazsa (WebGL yok, kütüphane yüklenemedi) 15 sn sonra aşama görselini göster
 setTimeout(function () {
   if (window.__hazir) return;
-  var en = /lang=en/.test(location.search) || (!/lang=/.test(location.search) && !/^tr/i.test(navigator.language || 'tr'));
   var y = document.getElementById('yukleniyor');
   y.style.pointerEvents = 'auto'; y.className = '';
   var sol = innerWidth > 760 ? 390 : 0;
   y.style.alignItems = innerWidth > 760 ? 'center' : 'flex-start';
   y.innerHTML = '<div style="margin-left:' + sol + 'px;max-width:calc(100vw - ' + (sol + 20) + 'px);text-align:center;padding:20px"><p>' +
-    (en ? '3D view could not start in this browser (WebGL or network).' : '3B görünüm bu tarayıcıda açılamadı (WebGL ya da bağlantı).') +
+    '3D view could not start in this browser (WebGL or network).' +
     '</p><img src="onizleme.webp" alt="" style="max-width:100%;max-height:80vh"></div>';
 }, 15000);
 </script>
 <script type="module">
-const EV = {"bakis": [0.8, -0.92, 0.13], "baslik_tr": "Verandalı Ahşap Ev 3+1 · 3B montaj modeli", "baslik_en": "Timber Frame House, 3 Bed with Veranda (Porch) · 3D assembly model", "aciklama_meta": "Verandalı Ahşap Ev 3+1 planının 3B montaj modeli (çatı katı dahil): temelden anahtar teslime her aşamayı montaj paftalarındaki sırayla aç, kapat, döndür.", "not_mm_tr": "Metrik ev: 12,50 × 10,00 m · Türkiye ve Avrupa paftaları", "not_inc_tr": "İnç evi: 40 × 32 ft · ABD paftaları", "not_mm_en": "Metric house: 12.50 × 10.00 m · Europe and Türkiye sheets", "not_inc_en": "Imperial house: 40 × 32 ft · US sheets", "cati": [99, 2, 1], "urun_tr": "/urun/verandali-ahsap-ev-3-1", "urun_en": "/en/plan/timber-house-with-porch-3-bedrooms"};   // eve özel ayarlar: kaynak/3b/<ev>/ev.json (build.py yerleştirir)
+const EV = {"bakis": [0.8, -0.92, 0.13], "baslik": "Timber Frame House, 3 Bed with Veranda (Porch) · 3D assembly model", "aciklama_meta": "Timber Frame House, 3 Bed with Veranda (Porch): explore the free 3D assembly model. Open every build stage from foundation to garden, lift off the roof, click parts and measure.", "not_mm": "Metric house: 12.50 × 10.00 m · metric sheets", "not_inc": "Imperial house: 40 × 32 ft · US sheets", "cati": [99, 2, 1], "urun": "/plan/timber-house-with-porch-3-bedrooms"};   // eve özel ayarlar: kaynak/3b/<ev>/ev.json (build.py yerleştirir)
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
@@ -209,33 +205,25 @@ function dokulu(mat, d) {
 }
 
 const METIN = {
-  tr: {baslik: EV.baslik_tr, aciklama: 'Aşamalar montaj paftalarındaki sırayla numaralı. Kaydırıcıyla evi adım adım kur ya da her aşamayı kutucuğundan aç, kapat.',
-       p_gizle: 'Gizle', p_ac: 'Menü', asama: 'Montaj aşaması', bitmis: 'Bitmiş ev', hepsi: 'Hepsini aç', cati_kaldir: 'Çatıyı kaldır', kat_kaldir: 'Çatı katını kaldır', cati_goster: 'Çatıyı göster', tef_kaldir: 'Tefrişi kaldır', tef_goster: 'Tefrişi göster', el_gizle: 'Elektrik tesisatını gizle', el_goster: 'Elektrik tesisatını göster', b_mm: 'Metrik (mm)', b_inc: 'İnç (in)', not_mm: EV.not_mm_tr, not_inc: EV.not_inc_tr, olc: 'Uzunluk ölç', olc_kapat: 'Ölçmeyi kapat', olc_ipucu: 'İki noktaya tıkla · yeşil kare: köşe yakalandı · Esc: temizle', ipucu: 'Tıkla: özellikler ve Gizle düğmesi · Çift tık: gizle · Sağ tık: gizle / tümünü göster · Sol sürükle: döndür · Sağ sürükle: kaydır · Tekerlek: yakınlaştır', tumunu_goster: 'Tümünü göster', gizle_ipucu: 'Parçayı gizlemek için üstüne çift tıkla ya da tıklayıp kartta Gizle düğmesine bas.', bu_gizle: 'Bu parçayı gizle', k_gizle: 'Gizle', k_mal: 'Malzeme', k_kes: 'Kesim', k_bag: 'Bağlantı ve vidalar', k_not: 'Not', k_olcu: 'Ölçülen boyut', k_kapat: 'Kapat', k_gorsel: 'Sürükle: yukarı-aşağı / sağa-sola çevir · Tekerlek veya + −: yakınlaştır · ⤢: büyüt', k_buyut: 'Büyüt', k_yakin: 'Yakınlaştır', k_uzak: 'Uzaklaştır',
-       aksam: 'Akşam', gunduz: 'Gündüz', g_hazir: 'Görünüm hazırlanıyor…', g_yavas: 'Cihaz zorlandığı için sade görünüme geçildi.',
-       yukle: 'Model yükleniyor…', ana: '/', urun: '/', dil: 'EN',
-       alt: 'Bütün ölçüler, kesim listeleri ve adım adım anlatım PDF montaj paftalarında.', plan: 'Planı incele ve satın al'},
-  en: {baslik: EV.baslik_en, aciklama: 'Stages are numbered in the order of the assembly sheets. Build the house step by step with the slider, or switch each stage on and off with its checkbox.',
-       p_gizle: 'Hide', p_ac: 'Menu', asama: 'Assembly stage', bitmis: 'Finished house', hepsi: 'Show all', cati_kaldir: 'Remove roof', kat_kaldir: 'Remove attic', cati_goster: 'Show roof', tef_kaldir: 'Hide furniture', tef_goster: 'Show furniture', el_gizle: 'Hide wiring', el_goster: 'Show wiring', b_mm: 'Metric (mm)', b_inc: 'Imperial (in)', not_mm: EV.not_mm_en, not_inc: EV.not_inc_en, olc: 'Measure', olc_kapat: 'Stop measuring', olc_ipucu: 'Click two points · green square: corner snapped · Esc: clear', ipucu: 'Click: details and Hide button · Double-click: hide · Right-click: hide / show all · Left drag: rotate · Right drag: pan · Wheel: zoom', tumunu_goster: 'Show all', gizle_ipucu: 'To hide a part, double-click it, or click it and press Hide on its card.', bu_gizle: 'Hide this part', k_gizle: 'Hide', k_mal: 'Material', k_kes: 'Cutting', k_bag: 'Fixing and fasteners', k_not: 'Note', k_olcu: 'Measured size', k_kapat: 'Close', k_gorsel: 'Drag: tilt up-down / turn · Wheel or + −: zoom · ⤢: enlarge', k_buyut: 'Enlarge', k_yakin: 'Zoom in', k_uzak: 'Zoom out',
+  en: {baslik: EV.baslik, aciklama: 'Stages are numbered in the order of the assembly sheets. Build the house step by step with the slider, or switch each stage on and off with its checkbox.',
+       p_gizle: 'Hide', p_ac: 'Menu', asama: 'Assembly stage', bitmis: 'Finished house', hepsi: 'Show all', cati_kaldir: 'Remove roof', kat_kaldir: 'Remove attic', cati_goster: 'Show roof', tef_kaldir: 'Hide furniture', tef_goster: 'Show furniture', el_gizle: 'Hide wiring', el_goster: 'Show wiring', b_mm: 'Metric (mm)', b_inc: 'Imperial (in)', not_mm: EV.not_mm, not_inc: EV.not_inc, olc: 'Measure', olc_kapat: 'Stop measuring', olc_ipucu: 'Click two points · green square: corner snapped · Esc: clear', ipucu: 'Click: details and Hide button · Double-click: hide · Right-click: hide / show all · Left drag: rotate · Right drag: pan · Wheel: zoom', tumunu_goster: 'Show all', gizle_ipucu: 'To hide a part, double-click it, or click it and press Hide on its card.', bu_gizle: 'Hide this part', k_gizle: 'Hide', k_mal: 'Material', k_kes: 'Cutting', k_bag: 'Fixing and fasteners', k_not: 'Note', k_olcu: 'Measured size', k_kapat: 'Close', k_gorsel: 'Drag: tilt up-down / turn · Wheel or + −: zoom · ⤢: enlarge', k_buyut: 'Enlarge', k_yakin: 'Zoom in', k_uzak: 'Zoom out',
        aksam: 'Evening', gunduz: 'Daytime', g_hazir: 'Preparing the view…', g_yavas: 'Switched to a lighter view because this device was struggling.',
-       yukle: 'Loading model…', ana: '/en/', urun: '/en/', dil: 'TR',
+       yukle: 'Loading model…', ana: '/',
        alt: 'All sizes, cut lists and step-by-step instructions are in the PDF assembly sheets.', plan: 'See the plan and buy'}
 };
 const qs = new URLSearchParams(location.search);
-let kayitli_dil = null;
-try { kayitli_dil = localStorage.getItem('structbox-dil'); } catch (e) {}
-let dil = qs.get('lang') === 'en' || qs.get('lang') === 'tr' ? qs.get('lang')
-  : (kayitli_dil || ((navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en'));
+const dil = 'en';   // site yalnız İngilizce
 // birim: metrik ev (Türkiye/Avrupa paftaları) ya da inç evi (ABD paftaları); her birinin kendi 3B modeli var
 let kayitli_birim = null;
 try { kayitli_birim = localStorage.getItem('structbox-birim'); } catch (e) {}
-let birim = qs.get('birim') === 'inc' || qs.get('birim') === 'mm' ? qs.get('birim') : (kayitli_birim === 'inc' ? 'inc' : 'mm');
+let birim = qs.get('birim') === 'inc' || qs.get('birim') === 'mm' ? qs.get('birim') : (kayitli_birim === 'mm' ? 'mm' : 'inc');
 const ek = () => (birim === 'inc' ? '-inc' : '');
 let perde = true;   // ev, bahçe ve ağaçlar birlikte görünsün diye ilk gerçekçi kareye kadar kapalı
 let gercek = null, gercek_acik = false;   // gerçekçi görünüm (ortak/gercek.js); ilk açılışta yüklenir
 // model hep gerçekçi açılır; sade görünüm yalnız bu oturumda cihazın grafik belleği dolduysa (?sade=1) kullanılır
 let dustu = qs.get('sade') === '1'; try { dustu = dustu || sessionStorage.getItem('structbox-dustu') === '1'; } catch (e) {}
 const ilk_gercek = !dustu, ilk_aksam = qs.get('isik') === 'aksam';
-function adres_yaz() { history.replaceState(null, '', '?lang=' + dil + '&birim=' + birim + (gercek_acik && gercek.aksam ? '&isik=aksam' : '')); }
+function adres_yaz() { history.replaceState(null, '', '?birim=' + birim + (gercek_acik && gercek.aksam ? '&isik=aksam' : '')); }
 const $ = (id) => document.getElementById(id);
 
 const kap = $('sahne');
@@ -247,7 +235,7 @@ try {
   $('yukleniyor').style.pointerEvents = 'auto'; $('yukleniyor').className = '';
   $('aciklama').textContent = '';
   $('yukleniyor').innerHTML = `<div style="margin-left:${innerWidth > 760 ? 390 : 0}px;max-width:calc(100vw - ${innerWidth > 760 ? 410 : 20}px);text-align:center;padding:20px">
-    <p>${dil === 'tr' ? 'Tarayıcınız 3B görüntülemeyi (WebGL) desteklemiyor.' : 'Your browser does not support 3D viewing (WebGL).'}</p>
+    <p>Your browser does not support 3D viewing (WebGL).</p>
     <img src="onizleme.webp" alt="" style="max-width:100%;max-height:80vh"></div>`;
   throw hata;
 }
@@ -361,7 +349,7 @@ function metinleri_yaz() {
   document.documentElement.lang = dil;
   $('baslik').textContent = m.baslik; $('aciklama').textContent = m.aciklama;
   $('asama-baslik').textContent = m.asama; $('mini-kaydir').setAttribute('aria-label', m.asama); $('panel-gizle').textContent = m.p_gizle; $('panel-ac').textContent = '☰ ' + m.p_ac; $('bitmis').textContent = m.bitmis; $('hepsi').textContent = m.hepsi;
-  $('ipucu').textContent = m.ipucu; $('dil-tr').classList.toggle('secili', dil === 'tr'); $('dil-en').classList.toggle('secili', dil === 'en'); $('alt-bilgi').innerHTML = '<a class="plan-al" href="' + EV['urun_' + dil] + '">' + m.plan + ' →</a><span>' + m.alt + '</span>';
+  $('ipucu').textContent = m.ipucu; $('alt-bilgi').innerHTML = '<a class="plan-al" href="' + EV.urun + '">' + m.plan + ' →</a><span>' + m.alt + '</span>';
   gercek_yaz();
   $('ana-link').href = m.ana; $('yukleniyor').textContent = m.yukle;
   cati_yaz();
@@ -502,7 +490,7 @@ async function gercek_sec(ac) {
   kesit_uygula(); gercek_yaz(); adres_yaz(); ciz_iste();
 }
 let yavas_say = 0, son_kare = 0, kamera_oynadi = false;
-const gercekModul = () => import(new URL('../ortak/gercek.js?v=09f324f770', location.href).href);
+const gercekModul = () => import(new URL('../ortak/gercek.js?v=a847d7b01e', location.href).href);
 if (ilk_gercek) gercekModul().then((M) => M.onYukle()).catch(() => {});   // görünüm dosyaları modelle aynı anda iner
 function perde_ac() {
   if (!perde) return; perde = false;
@@ -542,7 +530,7 @@ function inc_yaz(mm) {
   const ft = Math.floor(tam / 12), kalan = tam % 12;
   return yazi + ' (' + ft + '′ ' + ic(kalan, pay) + '″)';
 }
-function mm_yaz(mm) { return Math.round(mm).toLocaleString(dil === 'tr' ? 'tr-TR' : 'en-US') + ' mm'; }
+function mm_yaz(mm) { return Math.round(mm).toLocaleString('en-US') + ' mm'; }
 function olc_temizle() { olc_p.length = 0; olc_onizle = null; olc_cizgi.visible = false; olc_etiket.style.display = 'none'; olc_n.forEach((d) => { d.style.display = 'none'; }); }
 function ekrana(v) {
   const p = v.clone().project(kamera);
@@ -562,8 +550,8 @@ function olc_ciz() {
     // metrik evde yalnız mm, inç evinde yalnız inç (12 inçten uzunsa ft-in de)
     const iki = (v) => birim === 'mm' ? mm_yaz(v) : inc_yaz(v);
     const kisa = iki;
-    olc_etiket.innerHTML = iki(L) + '<small>' + (dil === 'tr' ? 'yatay ' : 'horizontal ') + kisa(Math.hypot(dx, dy)) +
-      ' · ' + (dil === 'tr' ? 'düşey ' : 'vertical ') + kisa(dz) + '</small>';
+    olc_etiket.innerHTML = iki(L) + '<small>' + 'horizontal ' + kisa(Math.hypot(dx, dy)) +
+      ' · ' + 'vertical ' + kisa(dz) + '</small>';
     olc_etiket.style.display = on ? 'block' : 'none'; olc_etiket.style.left = x + 'px'; olc_etiket.style.top = y + 'px';
   }
 }
@@ -801,8 +789,8 @@ function kart_yaz() {
   if (!secim) return;
   const m = METIN[dil], {p, j} = secim;
   const b = V.bilgi[p.bi[j]];
-  const sab = V.sablon[b[0]][dil] || V.sablon[b[0]].tr;
-  const satir = (b[1] && (b[1][dil] || b[1].tr)) || [];
+  const sab = V.sablon[b[0]][dil];
+  const satir = (b[1] && b[1][dil]) || [];
   const et = V.etiketler[p.e][dil].replace(/^\d\d · /, '');
   const k = secim.kutu, d = [k.max.x - k.min.x, k.max.y - k.min.y, k.max.z - k.min.z].sort((a, c) => c - a);
   const tef = ['tefris', 'arazi', 'dolgu', 'peyzaj'].includes(V.etiketler[p.e].k);
@@ -889,16 +877,6 @@ $('geri').onclick = () => asamaya(Math.max(0, +$('kaydir').value - 1));
 $('ileri').onclick = () => asamaya(Math.min(V.etiketler.length - 1, +$('kaydir').value + 1));
 $('bitmis').onclick = () => asamaya(V.etiketler.length - 1);
 $('hepsi').onclick = () => { V.etiketler.forEach((e, j) => { $('k' + j).checked = true; }); uygula(); };
-function dil_sec(d) {
-  dil = d;
-  adres_yaz();
-  try { localStorage.setItem('structbox-dil', dil); } catch (e) {}
-  metinleri_yaz();
-  if (olc_p.length) olc_ciz();
-  if (secim) kart_yaz();
-}
-$('dil-tr').onclick = () => dil_sec('tr');
-$('dil-en').onclick = () => dil_sec('en');
 $('ac').onclick = () => $('panel').classList.toggle('kapali');
 if (kucuk_ekran()) { $('panel').classList.add('kapali'); document.body.classList.add('panelsiz'); }
 
@@ -910,7 +888,7 @@ addEventListener('resize', () => { cizici.setSize(innerWidth, innerHeight); if (
 
 // ---- bütün aşamalar herkese açık: model tek dosyada (json uzunluğu + json + ikili veri), kod gerekmez
 async function tam_yukle() {
-  const paket = await fetch('model-tam' + ek() + '.bin?v=c1bfda1003').then((r) => r.arrayBuffer());
+  const paket = await fetch('model-tam' + ek() + '.bin?v=fff159401b').then((r) => r.arrayBuffer());
   const n = new DataView(paket).getUint32(0, true);
   const json = JSON.parse(new TextDecoder().decode(new Uint8Array(paket, 4, n)));
   return [json, paket.slice(4 + n)];

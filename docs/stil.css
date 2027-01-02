@@ -23,9 +23,6 @@ h3{font-size:1.05rem;font-weight:500}
 .menu a{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--ard)}
 .menu a:hover,.menu a[aria-current]{color:var(--tur)}
 :focus-visible{outline:3px solid var(--tur);outline-offset:2px}
-.diller{display:flex;gap:8px}
-.dil{text-decoration:none;font-weight:700;font-size:.85rem;border:1.5px solid var(--lac);border-radius:999px;padding:4px 12px}
-.dil:hover{background:var(--lac);color:var(--krem)}
 .ac{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--lac)}
 /* düğmeler */
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 8px}
@@ -241,7 +238,7 @@ ul.kontrol li:before{content:"";position:absolute;inset-inline-start:0;top:4px;w
 @media (max-width:860px){
  .menu{display:none!important;position:absolute;top:72px;left:0;right:0;background:var(--krem);flex-direction:column;padding:16px 24px;gap:14px;border-bottom:1px solid var(--cizgi)}
  .menu.acik{display:flex!important}
- .ac{display:block}
+ .ac{display:block;margin-left:auto}
  .diller{margin-left:auto}
 }
 @media (max-width:640px){

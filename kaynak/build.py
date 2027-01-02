@@ -3,7 +3,7 @@
 
 Kullanım:  cd kaynak && python3 build.py   -> ../docs/ klasörüne bütün siteyi yazar (GitHub Pages)
 Veri:      site.json (mağaza linkleri, kategoriler), urunler.json (PDF motorundan), img/
-Türkçe sayfalar kökte (/), İngilizce sayfalar /en/ altında. Eski /ar/ adresleri İngilizce karşılığına yönlenir.
+Site yalnız İngilizcedir (2 Ocak 2027) ve kökte durur. Eski Türkçe, /en/ ve /ar/ adresleri yeni karşılığına yönlenir.
 """
 import json, os, re, shutil, html
 
@@ -14,8 +14,7 @@ U = json.load(open(os.path.join(KOK, 'urunler.json'), encoding='utf-8'))
 _ek = os.path.join(KOK, 'urunler-ek.json')   # motor dışı ürünler (ör. Tek Katlı Ahşap Ev)
 if os.path.exists(_ek):
     U.update({k: v for k, v in json.load(open(_ek, encoding='utf-8')).items() if not k.startswith('_')})
-DILLER = ('tr', 'en')
-ETIKET = {'tr': 'TR', 'en': 'EN'}
+DILLER = ('en',)
 e = html.escape
 
 TRMAP = str.maketrans('çğıöşüÇĞİÖŞÜâîûÂÎÛ', 'cgiosuCGIOSUaiuAIU')
@@ -28,69 +27,23 @@ KAT = {k: c for c in S['kategoriler'] for k in c['urunler']}
 def sayac():       # çerezsiz ziyaretçi sayacı (GoatCounter); site.json "sayac" hesap adıdır, boşsa hiç eklenmez
     return f'<script data-goatcounter="https://{S["sayac"]}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n' if S.get('sayac') else ''
 def kyol(c, L):   # başlığın kendi sayfası
-    return ('/' if L == 'tr' else '/en/') + c['yol_' + L] + '.html'
+    return '/' + c['yol_en'] + '.html'
 def surum(f):     # stil ve betik değişince adresleri de değişsin (önbellek)
     import hashlib
     return hashlib.sha1(open(os.path.join(KOK, f), 'rb').read()).hexdigest()[:8]
 def P(k, L):
     return U[k][L]
-def ad(k, L): return U[k]['tr' if L == 'tr' else 'en']['title']
+def ad(k, L): return U[k][L]['title']
 def sl(k, L): return slug(ad(k, L))
 def link(k, magaza):
     return (S.get('urun_linkleri', {}).get(k, {}) or {}).get(magaza) or S['magaza'][magaza]
 
 # ---------------------------------------------------------------- metinler
 T = {
- 'tr': dict(
-  lang='tr', home='/', cat='/katalog.html', faq='/sss.html', about='/hakkimizda.html', prod=lambda k: f'/urun/{sl(k,"tr")}.html',
-  ok='→', nav=['Bütün planlar', 'Nasıl çalışır', 'Ücretsiz rehber', 'SSS', 'Hakkımızda'],
-  guide='/rehber.html', g_t='Ahşap Ev Yapımı Rehberi', g_s='Tek ve iki katlı ahşap karkas evi temelden çatıya adım adım anlatan, ücretsiz PDF rehber. Deprem yönetmeliği, detay çizimleri ve her parçanın neden orada olduğunu anlatan tablolarla.',
-  g_note='Ücretsiz. Rehber bir yapım kılavuzudur; statik proje ve yapı ruhsatı yerine geçmez.', g_in='Rehberde neler var',
-  g_list=['Deprem yönetmeliği (TBDY 2018 Bölüm 12) ve dünya standartlarıyla karşılaştırma', 'Örnek tek katlı ev (Ev-1) ve iki katlı ev (Ev-2): plan, kesit ve ölçüler', 'Temel, taban kirişi ve ankraj, duvarlar, tavan ve çatı, dış kabuk', '3 bağlantı detayı çizimi ve her parçanın nedenini anlatan tablolar', 'Aşama aşama kontrol listeleri, bağlantı özeti ve malzeme listesi'],
-  g_band_t='Ücretsiz: Ahşap Ev Yapımı Rehberi', g_band_s='Platform tipi ahşap karkas ev; temel, duvar, çatı, kabuk ve iki katlı sürüm. TBDY 2018 ve dünya standartlarına göre, detay çizimleriyle.', g_band_b='PDF olarak indir',
-  hero_t='Evini önce ekranda kur, sonra arsanda.', hero_s='İki ahşap evin bütün yapımı 3B modelde: kazıdan bahçeye her aşamayı aç, çatıyı kaldırıp içine bak, istediğin yeri ölç. Ücretsiz, program kurmadan.',
-  hero_b1='Ev planlarını gör', ac3b="Bu evi 3B'de gez", ac3b_k="3B'de gez", oynat='Yapımı oynat', durdur='Durdur', asama='Yapım aşaması',
-  kisa=dict(house2='3+1 verandalı, 125 m²', house='2+1 tek katlı, 84 m²'), ne_t='Ne yapmak istiyorsun?', ne_n=lambda n: f'{n} plan',
-  ev_t='Yaşanacak iki ev, bütün aşamalarıyla', ev_s='Önce modelde gez, beğenirsen planını al.', ev_plan='Planı incele', ev_as=lambda n: f'{n} aşama 3B',
-  oz_t='3B modelde neler yapabilirsin', oz_s='Tarayıcıda açılır, telefonda da çalışır. Kod ya da üyelik istemez.',
-  oz=[('Evi aşama aşama kur', 'Kaydırıcıyı çek: temel, iskelet, çatı, cephe, iç mekân. Sıra, montaj paftalarındaki sırayla aynı.'), ('Çatıyı kaldır, içine bak', 'Odaların yerini, mobilyaların sığıp sığmadığını yukarıdan gör.'), ('Parçaya tıkla, öğren', 'Her parçanın ölçüsü, malzemesi, kesimi ve nasıl bağlandığı bilgi kartında yazar.'), ('İstediğin yeri ölç', 'İki noktaya tıkla, aradaki uzunluğu oku. Metrik evde mm, inç evinde inç.')],
-  cocuk_t='Çocuklar için oyun evleri', ilk_t='İlk projen için kolay planlar', ilk_s='Başlangıç seviyesinde, 3–5 saatte biten işler.', hepsi='Hepsini gör',
-  zor_t='Zorluk', kat_diger='Öteki başlıklar', kat_git='Bu başlığı aç',
-  evs_t='Ahşap ev planları ve ücretsiz 3B montaj modelleri', evs_kars='İki evi karşılaştır', evs_al='Plan paketinde neler var',
-  ruhsat_t='Yapıya başlamadan önce', ruhsat='Paftalar evin nasıl yapıldığını anlatır; statik proje ve yapı ruhsatı yerine geçmez. Arsanın imar durumu, zemin etüdü, statik proje ve ruhsat için belediyene ve yetkili mimar ile mühendise danış.',
-  kutu3b_t='Almadan önce evi 3B gez', ic1='Çatısız görünüm', ic2='Zemin kat', ic1b='Çatı katı', oda_g='Salon', aksam_g='Akşam, ışıklar açıkken', plan_g='Kat planı ve ölçüler',
-  magaza=dict(etsy=("Etsy'den satın al", 'İngilizce PDF · mm ve inç')),
-  dim_m='Metrik (mm)', dim_i='İnç', g3b='3B', g_foto='Görünüm', g_detay='Yakından', g_parca='Parçalar', g_adim='Montaj', yv_t='Nasıl yapılır? Baştan sona izle', yv_s='Kesimden duvara sabitlemeye kadar bütün yapım, adım adım.', yv_n='Anlatım İngilizce, ölçüler ekranda yazıyor.', yv_o='Yapım videosunu oynat', yv_m='Metrik (mm)', yv_i='İnç',
-  feat_t='Öne çıkan planlar', feat_all='Bütün planlar', kat_t='Kategoriler',
-  vid_t='Yapmak istiyorsun ama nasıl yapacağını bilmiyor musun?', vid_s="Structbox'ı bir buçuk dakikada tanı: bir ev yükseliyor, logomuz devriliyor, kedi de yardım ediyor. Kendince.", vid_n='Video İngilizcedir.', vid_o='Tanıtım videosunu oynat', vid_k="YouTube kanalımız",
-  in_t="Her PDF'in içinde", in_items=[('Malzeme ve alışveriş listesi', 'Bölgenizde kolayca bulunan kereste, levha, vida ve boya, adet adet.'), ('Kesim listesi ve yerleşimi', 'Hangi tahtadan hangi parçanın kesileceği, çizimiyle.'), ('Ölçülü parça çizimleri', 'Her parçanın ölçüsü, açısı ve evdeki yeri.'), ('Adım adım montaj', 'Her adımda çizim, vida bilgisi, kontrol ve ipucu.')],
-  how_t='Nasıl çalışır', how=[('Planı seç', 'Katalogdan yapmak istediğin projeyi bul; ölçülerine ve zorluğuna bak.'), ('Satın al, indir', "Etsy'de öde, PDF'i hemen indir."), ('Atölyeye geç', 'Listeyle malzemeleri al, adımları sırayla izle.')],
-  cat_t='Bütün planlar', cat_s='Yedi başlık altında, evden bulmacaya.', all='Hepsi',
-  card_more='İncele', skill='Zorluk', time='Süre', parts='Parça', steps='Montaj adımı', specs_t='Ölçüler', feats_t='Öne çıkanlar',
-  buy_note='Dijital ürün: PDF plan. Ahşap ya da malzeme gönderilmez.',
-  pdf_t="PDF'in içinde", pdf_items=['Kapak ve genel ölçüler', 'Malzeme, alet ve alışveriş listesi', 'Kesim listesi ve kesim yerleşimi', 'Her parçanın ölçülü çizimi', 'Adım adım montaj çizimleri', 'Boya ve bakım rehberi'],
-  img_alt='3B çizim', dim_alt='Ölçü görseli', related='Benzer planlar',
-  faq_t='Sık sorulan sorular', faqs=[
-   ('3B modeller ücretli mi?', 'Hayır. İki ahşap evin 3B montaj modeli herkese açık; bütün aşamaları ücretsiz gezebilirsin. Ücretli olan, kesim listeleri ve adım adım anlatımın olduğu PDF paftalar.'),
-   ('Ev planıyla ruhsat alabilir miyim?', 'Plan tek başına yetmez. Paftalar evin nasıl yapıldığını anlatır; ruhsat için arsana göre hazırlanmış mimari ve statik proje gerekir. Belediyene ve yetkili mimar ile mühendise danış.'),
-   ('Fiziksel bir ürün mü gönderiyorsunuz?', 'Hayır. Sattığımız şey dijital bir PDF yapım planı. Ahşap, kit ya da malzeme gönderilmez; planı izleyerek projeyi kendin yaparsın.'),
-   ("PDF'i nasıl alırım?", "Etsy'de ödemeyi tamamladıktan sonra indirme bağlantısı hemen e-postana ve Etsy hesabına gelir."),
-   ('PDF hangi dilde?', "Etsy'de satılan planlar İngilizcedir. Çizimler ve ölçüler ağırlıkta olduğu için adımları görselden de izleyebilirsin."),
-   ('Hangi ölçü birimi kullanılıyor?', 'Her planın iki sürümü var: metrik (mm) ve inç. Türkiye için metrik sürümü kullan.'),
-   ('Malzemeleri nereden alırım?', 'Metrik sürümün malzeme listesi Avrupa ölçülerine göredir; kereste, levha ve vidaları kerestecilerde ve yapı marketlerde bulabilirsin. Kesim listesini götürürsen çoğu kereste kesimi orada yaptırabilirsin.'),
-   ('Daha önce hiç yapmadım, yapabilir miyim?', 'Her planın zorluk seviyesi ve tahmini süresi ürün sayfasında yazıyor. "Başlangıç" planları ilk proje için uygundur. Rehberler kısa cümlelerle, her adımda kontrol ve ipucuyla yazılır.'),
-   ('Hangi aletler gerekir?', 'Her planın başında alet listesi var. Çoğu proje için bir testere, bir matkap/vidalama, şerit metre ve su terazisi yeterli.'),
-   ('Planı paylaşabilir ya da satabilir miyim?', 'Plan kişisel kullanım içindir. Projeyi kendin için yapabilirsin; PDF\'i kopyalamak, paylaşmak veya satmak yasaktır.'),
-   ('Dosyada bir sorun olursa?', 'Bize yaz, hemen yardımcı olalım. İletişim bilgileri Hakkımızda sayfasında.')],
-  about_t='Hakkımızda', abouts=['Structbox, ahşapla bir şey yapmak isteyen herkes için yapım planları hazırlar. Amacımız basit: daha önce hiç testere tutmamış birinin bile, elindeki planı izleyerek gerçek bir şey yapabilmesi. Kimi planlar bir öğleden sonrada biter, ahşap evler ise bir ekiple aylar sürer.',
-   'Her planda malzeme listesinden kesim yerleşimine, parçaların ölçülü çizimlerinden adım adım montaja kadar her şey bulunur. Çocuklar için hazırlanan planlarda güvenlik kurallarına ayrıca dikkat edilir: yuvarlatılmış kenarlar, gömülü vidalar, cam yerine pleksi ve kilitsiz kapılar.'],
-  contact_t='İletişim', mail='E-posta', ig='Instagram',
-  foot='Ahşap yapım planları', rights='Tüm hakları saklıdır.',
-  meta_home='Structbox · Ahşap ev ve ahşap yapım planları, ücretsiz 3B modelle', meta_desc='Ahşap ev planlarını ücretsiz 3B modelde temelden çatıya gez. Çocuk oyun evi, pergola, kümes, mobilya ve ahşap oyunlar için adım adım PDF yapım planları.'),
  'en': dict(
-  lang='en', home='/en/', cat='/en/catalog.html', faq='/en/faq.html', about='/en/about.html', prod=lambda k: f'/en/plan/{sl(k,"en")}.html',
+  lang='en', home='/', cat='/catalog.html', faq='/faq.html', about='/about.html', prod=lambda k: f'/plan/{sl(k,"en")}.html',
   ok='→', nav=['All plans', 'How it works', 'Free guide', 'FAQ', 'About'],
-  guide='/en/guide.html', g_t='Timber House Building Guide', g_s='A free PDF guide to building a one- or two-storey timber-frame house, step by step from foundation to roof. With the earthquake code, detail drawings and tables explaining why every part is where it is.',
+  guide='/guide.html', g_t='Timber House Building Guide', g_s='A free PDF guide to building a one- or two-storey timber-frame house, step by step from foundation to roof. With the earthquake code, detail drawings and tables explaining why every part is where it is.',
   g_note='Free. The guide is a construction manual; it does not replace a structural design or a building permit.', g_in="What's inside",
   g_list=['Earthquake code (TBDY 2018 Chapter 12) and comparison with world standards', 'Example one-storey house (House-1) and two-storey house (House-2): plan, sections and sizes', 'Foundation, sill plate and anchors, walls, ceiling and roof, envelope', '3 connection detail drawings and tables explaining why each part is there', 'Stage-by-stage checklists, connection summary and material list'],
   g_band_t='Free: Timber House Building Guide', g_band_s='A platform-framed timber house: foundation, walls, roof, envelope and a two-storey version. To the Turkish earthquake code and world standards, with detail drawings.', g_band_b='Download the PDF',
@@ -105,7 +58,7 @@ T = {
   evs_t='Timber house plans with free 3D assembly models', evs_kars='Compare the two houses', evs_al='What the plan package includes',
   ruhsat_t='Before you start building', ruhsat='The sheets explain how the house is built; they do not replace a structural design or a building permit. Check zoning, soil, structural design and permits with your local building department and a licensed architect or engineer.',
   kutu3b_t='Explore the house in 3D before you buy', ic1='With the roof off', ic2='Ground floor', ic1b='Attic', oda_g='Living room', aksam_g='In the evening with the lights on', plan_g='Floor plan and dimensions',
-  magaza=dict(etsy=('Buy on Etsy', 'English PDF · inch and metric')),
+  magaza=dict(etsy=('Buy on Etsy', 'PDF · inch and metric')),
   dim_m='Metric (mm)', dim_i='Inch', g3b='3D', g_foto='View', g_detay='Close-up', g_parca='Parts', g_adim='Assembly', yv_t='Watch the whole build', yv_s='Every step from the first cut to fixing it to the wall. Pick the version that matches your plywood.', yv_n='', yv_o='Play the build video', yv_m='Metric version (mm)', yv_i='Inch version',
   feat_t='Featured plans', feat_all='All plans', kat_t='Categories',
   vid_t='Want to build it, but don’t know how?', vid_s='Meet Structbox in a minute and a half: a house goes up, our logo falls down, and the cat helps. Sort of.', vid_n='', vid_o='Play the intro video', vid_k='Our YouTube channel',
@@ -121,7 +74,7 @@ T = {
    ('Can I get a building permit with the house plan?', 'Not with the plan alone. The sheets explain how the house is built; a permit needs drawings and a structural design made for your site. Ask your local building department and a licensed architect or engineer.'),
    ('Do you ship a physical product?', 'No. You buy a digital PDF woodworking plan. No wood, kit or materials are shipped; you build the project yourself by following the plan.'),
    ('How do I get the PDF?', 'Right after checkout on Etsy, the download is available in your account and in your confirmation email.'),
-   ('Which units are used?', 'Every plan comes in two English versions: imperial (inches) and metric (mm). Materials are listed with sizes sold in the US and Europe.'),
+   ('Which units are used?', 'Every plan comes in two versions: imperial (inches) and metric (mm). Materials are listed with sizes sold in the US and Europe.'),
    ('I have never built anything. Can I do this?', 'Each plan shows its skill level and estimated time. "Beginner" plans are a good first project. Instructions use short sentences with a check and a tip at every step.'),
    ('Which tools do I need?', 'Every plan starts with a tool list. Most projects need a saw, a drill/driver, a tape measure and a level.'),
    ('Can I share or sell the plan?', 'Plans are for personal use. You may build the project for yourself; copying, sharing or reselling the PDF is not allowed.'),
@@ -138,7 +91,7 @@ def sayfa(L, yol, baslik, aciklama, govde, alts, gorsel='genel', veri=None, eski
     # alts: {dil: o dildeki aynı sayfanın adresi}
     t = T[L]
     evler = S['kategoriler'][0]
-    nav = [(kyol(evler, L), evler[L] + ' 3B' if L == 'tr' else '3D ' + evler[L].lower()), (t['cat'], t['nav'][0]), (t['guide'], t['nav'][2]), (t['faq'], t['nav'][3]), (t['about'], t['nav'][4])]
+    nav = [(kyol(evler, L), '3D ' + evler[L].lower()), (t['cat'], t['nav'][0]), (t['guide'], t['nav'][2]), (t['faq'], t['nav'][3]), (t['about'], t['nav'][4])]
     navh = ''.join(f'<a href="{h}"{" aria-current=page" if h == yol else ""}>{e(x)}</a>' for h, x in nav)
     kath = ''.join(f'<a href="{kyol(c, L)}">{e(c[L])}</a>' for c in S['kategoriler'])
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(v, ensure_ascii=False)}</script>' for v in (veri or []))
@@ -152,7 +105,6 @@ def sayfa(L, yol, baslik, aciklama, govde, alts, gorsel='genel', veri=None, eski
 <link rel="icon" href="/img/favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="canonical" href="{S['alan_adi']}{temiz(yol)}">
-{''.join(f'<link rel="alternate" hreflang="{x}" href="{S["alan_adi"]}{temiz(alts[x])}">' for x in DILLER)}<link rel="alternate" hreflang="x-default" href="{S['alan_adi']}{temiz(alts['tr'])}">
 <meta property="og:title" content="{e(baslik)}">
 <meta property="og:description" content="{e(aciklama)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Structbox">
@@ -166,7 +118,6 @@ def sayfa(L, yol, baslik, aciklama, govde, alts, gorsel='genel', veri=None, eski
 <header class="ust"><div class="kap">
 <a class="logo" href="{t['home']}"><img src="/img/logo.svg" alt="Structbox" width="176" height="50"></a>
 <nav class="menu" id="menu">{navh}</nav>
-<div class="diller">{''.join(f'<a class="dil" href="{alts[x]}" hreflang="{x}" lang="{x}">{ETIKET[x]}</a>' for x in DILLER if x != L)}</div>
 <button class="ac" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button>
 </div></header>
 <main>
@@ -177,7 +128,7 @@ def sayfa(L, yol, baslik, aciklama, govde, alts, gorsel='genel', veri=None, eski
 <div class="altlink">{kath}</div>
 <div class="altlink">{navh}</div>
 <div class="altlink"><a href="{S['magaza']['etsy']}" rel="noopener">Etsy</a><a href="{S['iletisim']['instagram']}" rel="noopener">Instagram</a><a href="{S['iletisim']['youtube']}" rel="noopener">YouTube</a></div>
-</div><div class="kap telif">© 2026 Structbox. {e(t['rights'])}</div></footer>
+</div><div class="kap telif">© 2027 Structbox. {e(t['rights'])}</div></footer>
 </body>
 </html>
 '''
@@ -201,7 +152,7 @@ def asama_say(k):   # modeldeki aşama sayısı, doğrudan model verisinden
 ASAMA_SAY = {k: asama_say(k) for k in EVLER}
 ASAMA = {k: json.load(open(os.path.join(KOK, 'img', 'ev', k, 'asama.json'), encoding='utf-8')) for k in EVLER}
 def adres3b(k, L, birim=None):
-    return f'{MODEL3B[k]}?lang={L}&amp;birim={birim or ("mm" if L == "tr" else "inc")}'
+    return f'{MODEL3B[k]}?birim={birim or "inc"}'
 def kurucu(k, L, oto=False, gizli=False, dugme=True):
     # evi aşama aşama kuran kaydırıcı: gerçek 3B modelden alınmış kareler (img/ev/<ev>/); son kare betiksiz de görünür
     t = T[L]; a = ASAMA[k]; son = a[-1]
@@ -230,12 +181,12 @@ def satin(k, L, buyuk=True):
     return ''.join(f'<a class="btn magaza {"ana" if i == 0 else "ikinci"}" href="{link(k, m)}" rel="noopener"><b>{e(t["magaza"][m][0])}</b><small>{e(alt.get(m) or t["magaza"][m][1])}</small></a>' for i, m in enumerate(sira))
 
 def temiz(yol):
-    # sayfa adresini uzantısız yazar: /rehber.html -> /rehber, /en/index.html -> /en/
+    # sayfa adresini uzantısız yazar: /guide.html -> /guide
     if yol.endswith('index.html'): return yol[:-len('index.html')]
     return yol[:-5] if yol.endswith('.html') else yol
 
 def goreli(yol, icerik):
-    # alan adı bağlıyken sayfa bağlantıları kökten ve uzantısız yazılır (structbox.com.tr/rehber);
+    # alan adı bağlıyken sayfa bağlantıları kökten ve uzantısız yazılır (structbox.com.tr/guide);
     # bağlı değilken (github.io alt klasörü) her şey sayfanın yerine göre göreli olur ve index.html'e gider
     derin = yol.count('/') - 1
     on = '/' if yol == '/404.html' else '../' * derin  # 404 her adreste açılır: kökten yazılır
@@ -259,16 +210,16 @@ def yaz(yol, icerik):
 # ---------------------------------------------------------------- sayfalar
 def video_kutu(yt, baslik, kapak, sure, etiket, olay):
     return f'''<div class="video"><a class="video-ac" href="https://www.youtube.com/watch?v={yt}" data-yt="{yt}" data-baslik="{e(baslik)}" data-olay="{olay}" rel="noopener" aria-label="{e(etiket)}"><img src="/img/video/{kapak}" alt="" width="1280" height="720" loading="lazy"><span class="video-d" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="video-s">{sure}</span></a></div>'''
-def yapim_video(k, L):   # ürünün yapım videoları (site.json > yapim_videolari): Türkçede metrik, İngilizcede inç + metrik
+def yapim_video(k, L):   # ürünün yapım videoları (site.json > yapim_videolari): inç + metrik
     t = T[L]; v = (S.get('yapim_videolari') or {}).get(k)
     if not v: return ''
-    sira = ['metrik'] if L == 'tr' else ['inc', 'metrik']
+    sira = ['inc', 'metrik']
     ad = {'metrik': t['yv_m'], 'inc': t['yv_i']}
     kutu = ''.join(f'<figure>{video_kutu(v[b]["youtube"], v[b]["baslik"], f"{k}-{b}.webp", v[b]["sure_yazi"], t["yv_o"] + ": " + ad[b], f"{k}-{b}")}' + (f'<figcaption>{e(ad[b])}</figcaption>' if len(sira) > 1 else '') + '</figure>' for b in sira)
     return f'''<section class="kap blok yapim" id="video"><h2>{e(t['yv_t'])}</h2><p class="alt-baslik">{e(t['yv_s'])}{f" {e(t['yv_n'])}" if t['yv_n'] else ''}</p><div class="yapim-v{' tek' if len(sira) == 1 else ''}">{kutu}</div></section>'''
 def yapim_ld(k, L):
     v = (S.get('yapim_videolari') or {}).get(k) or {}
-    return [{'@context': 'https://schema.org', '@type': 'VideoObject', 'name': x['baslik'], 'description': T['en']['yv_s'], 'thumbnailUrl': [f"{S['alan_adi']}/img/video/{k}-{b}.webp"], 'uploadDate': x['tarih'], 'duration': x['sure'], 'inLanguage': 'en', 'embedUrl': 'https://www.youtube-nocookie.com/embed/' + x['youtube']} for b, x in v.items() if L == 'en' or b == 'metrik']
+    return [{'@context': 'https://schema.org', '@type': 'VideoObject', 'name': x['baslik'], 'description': T['en']['yv_s'], 'thumbnailUrl': [f"{S['alan_adi']}/img/video/{k}-{b}.webp"], 'uploadDate': x['tarih'], 'duration': x['sure'], 'inLanguage': 'en', 'embedUrl': 'https://www.youtube-nocookie.com/embed/' + x['youtube']} for b, x in v.items()]
 def video(L):      # tanıtım videosu: YouTube ancak oynat düğmesine basılınca yüklenir (site.js), o zamana kadar çerez yok
     t = T[L]; v = S.get('video') or {}
     if not v.get('youtube'): return ''
@@ -332,13 +283,13 @@ def baslik_sayfasi(c, L):
         g = f'''<section class="kap blok">{iz}<h1>{e(c[L])}</h1><p class="alt-baslik">{e(c['acik_' + L])}</p><div class="izgara">{''.join(kart(k, L, False) for k in c['urunler'])}</div></section>'''
     g += f'<section class="kap blok"><h2>{e(t["kat_diger"])}</h2><nav class="cipler">{diger}</nav></section>'
     ld = [iz_ld(L, [('Structbox', t['home']), (t['cat_t'], t['cat']), (c[L], yol)])]
-    yaz(yol, sayfa(L, yol, f"{t['evs_t'] if ev else c[L] + (' için yapım planları' if L == 'tr' else ' plans')} · Structbox", c['acik_' + L], g, {x: kyol(c, x) for x in DILLER}, gorsel='genel' if ev else c['kapak'], veri=ld))
+    yaz(yol, sayfa(L, yol, f"{t['evs_t'] if ev else c[L] + ' plans'} · Structbox", c['acik_' + L], g, {x: kyol(c, x) for x in DILLER}, gorsel='genel' if ev else c['kapak'], veri=ld))
 
 def model3b(k, L):
     # satın alma düğmelerinin altında 3B kutusu; İngilizcede inç ve metrik ev ayrı ayrı
     if k not in MODEL3B: return ''
     t = T[L]
-    d = f'<a class="btn ikinci" href="{adres3b(k, L)}">{e(t["ac3b_k"])}</a>' if L == 'tr' else f'<a class="btn ikinci" href="{adres3b(k, L, "inc")}">Imperial house (in)</a><a class="btn ikinci" href="{adres3b(k, L, "mm")}">Metric house (mm)</a>'
+    d = f'<a class="btn ikinci" href="{adres3b(k, L, "inc")}">Imperial house (in)</a><a class="btn ikinci" href="{adres3b(k, L, "mm")}">Metric house (mm)</a>'
     return f'<div class="kutu3b"><h2>{e(t["kutu3b_t"])}</h2><p>{e(t["ev_as"](ASAMA_SAY[k]))}. {e(t["oz_s"])}</p><div class="btns">{d}</div></div>'
 
 def urun(k, L):
@@ -349,7 +300,7 @@ def urun(k, L):
     feats = ''.join(f'<li>{e(x)}</li>' for x in (u['features'] or []))
     pdf = ''.join(f'<li>{e(x)}</li>' for x in (u.get('icerik') or t['pdf_items']))
     # ölçü görselleri: metrik (Türkçe sayfada Türkçe mm, diğerlerinde İngilizce mm) ve inç (İngilizce, inç + mm)
-    olcu = [(f'/img/olcu/{k}-olcu-{"tr" if L == "tr" else "enM"}.webp', t['dim_m']), (f'/img/olcu/{k}-olcu-en.webp', t['dim_i'])]
+    olcu = [(f'/img/olcu/{k}-olcu-enM.webp', t['dim_m']), (f'/img/olcu/{k}-olcu-en.webp', t['dim_i'])]
     olcu = [(s_, a) for s_, a in olcu if os.path.exists(os.path.join(KOK, s_.lstrip('/')))]
     thumbs = f'<button class="aktif" data-src="/img/urun/{k}.webp" aria-label="{e(t["g3b"])}"><img src="/img/urun/{k}.webp" alt="" width="90" height="90"><span>{e(t["g3b"])}</span></button>' + ''.join(f'<button data-src="{s_}" aria-label="{e(t["dim_alt"])}: {e(a)}"><img src="{s_}" alt="" width="120" height="90" loading="lazy"><span>{e(a)}</span></button>' for s_, a in olcu)
     if k in S.get('gercekci', []):   # gerçekçi görseller: img/galeri/<ürün>-<ad>.webp
@@ -403,35 +354,23 @@ def hakkinda(L):
     yaz(t['about'], sayfa(L, t['about'], f"{t['about_t']} · Structbox", t['meta_desc'], g, {x: T[x]['about'] for x in DILLER}))
 
 def bulunamadi():
-    # GitHub Pages bulunamayan her adreste bu sayfayı gösterir (Türkçe + İngilizce)
-    t = T['tr']; te = T['en']
-    g = f'''<section class="kap blok dar"><h1>Sayfa bulunamadı</h1>
-<p class="alt-baslik">Aradığın sayfa taşınmış ya da hiç olmamış olabilir. <span lang="en">Page not found.</span></p>
-<div class="btns"><a class="btn ana" href="/">Ana sayfa</a><a class="btn ikinci" href="{t['cat']}">Bütün planlar</a><a class="btn ikinci" href="{te['home']}" lang="en">English</a></div></section>'''
-    yaz('/404.html', sayfa('tr', '/404.html', 'Sayfa bulunamadı · Structbox', t['meta_desc'], g, {x: T[x]['home'] for x in DILLER}))
+    # GitHub Pages bulunamayan her adreste bu sayfayı gösterir
+    t = T['en']
+    g = f'''<section class="kap blok dar"><h1>Page not found</h1>
+<p class="alt-baslik">The page may have moved or never existed.</p>
+<div class="btns"><a class="btn ana" href="/">Home</a><a class="btn ikinci" href="{t['cat']}">All plans</a></div></section>'''
+    yaz('/404.html', sayfa('en', '/404.html', 'Page not found · Structbox', t['meta_desc'], g, {x: T[x]['home'] for x in DILLER}))
 
 # ---------------------------------------------------------------- ahşap ev rehberi
 REH = os.path.join(KOK, 'rehber')
-REH_TARIH = {'tr': '20 Aralık 2026', 'en': '20 December 2026'}
-def rehber_metni(L):
-    if L == 'tr':
-        h = open(os.path.join(REH, 'tr.html'), encoding='utf-8').read()
-        h = re.sub(r'<li data-checked="(?:true|false)"><p><input type="checkbox" disabled> (.*?)</p>\s*</li>', r'<li class="k">\1</li>', h, flags=re.S)
-        h = h.replace('<ul><li class="k">', '<ul class="kontrol"><li class="k">').replace('<li class="k">', '<li>')
-    else:
-        d = os.path.join(REH, L)
-        h = '\n'.join(open(os.path.join(d, f), encoding='utf-8').read() for f in sorted(os.listdir(d)) if f.endswith('.html'))
-    h = re.sub(r'<h1>.*?</h1>\s*<p class="ust">.*?</p>', '', h, count=1, flags=re.S)
-    return h
-
-PDF_AD = {'tr': 'Structbox-Ahsap-Ev-Yapimi-Rehberi-TR.pdf', 'en': 'Structbox-Timber-House-Building-Guide-EN.pdf'}
-PDF_ETIKET = {'tr': ('Türkçe', 'Türkçe PDF'), 'en': ('English', 'English PDF')}
+PDF_AD = {'en': 'Structbox-Timber-House-Building-Guide-EN.pdf'}
+PDF_ETIKET = {'en': ('English', 'Download the PDF')}
 def rehber(L):
-    # rehber sitede gösterilmez; yalnızca dile göre indirilebilir PDF'ler sunulur (rehber/pdf.py üretir)
+    # rehber sitede gösterilmez; yalnızca indirilebilir PDF sunulur (rehber/pdf.py üretir)
     t = T[L]; sira = [L] + [x for x in DILLER if x != L]
     def boyut(x):
         return f"{os.path.getsize(os.path.join(REH, 'pdf', PDF_AD[x])) / 1e6:.1f} MB"
-    btn = ''.join(f'<a class="btn magaza {"ana" if i == 0 else "ikinci"}" href="/indir/{PDF_AD[x]}" download lang="{x}"><b>{e(PDF_ETIKET[x][1])}</b><small>PDF · {boyut(x)}</small></a>' for i, x in enumerate(sira))
+    btn = ''.join(f'<a class="btn magaza {"ana" if i == 0 else "ikinci"}" href="/download/{PDF_AD[x]}" download lang="{x}"><b>{e(PDF_ETIKET[x][1])}</b><small>PDF · {boyut(x)}</small></a>' for i, x in enumerate(sira))
     maddeler = ''.join(f'<li>{e(m)}</li>' for m in t['g_list'])
     g = f'''<section class="kap blok dar"><h1>{e(t['g_t'])}</h1>
 <p class="alt-baslik">{e(t['g_s'])}</p>
@@ -457,13 +396,36 @@ for _d in os.listdir(os.path.join(DIST, '3b')):
     _ej = os.path.join(DIST, '3b', _d, 'ev.json')
     _ev = _json.load(open(_ej, encoding='utf-8'))
     _k = next(k for k, v in MODEL3B.items() if v == f'/3b/{_d}/')   # panelden ürün sayfasına giden düğme
-    _ev.update({'urun_' + L: temiz(T[L]['prod'](_k)) for L in DILLER})
+    _ev['urun'] = temiz(T['en']['prod'](_k))
     _m = _sablon.replace('{{ev_json}}', _json.dumps(_ev, ensure_ascii=False))
-    for _k in ('baslik_tr', 'aciklama_meta'):
+    for _k in ('baslik', 'aciklama_meta'):
         _m = _m.replace('{{%s}}' % _k, e(_ev[_k]))
     assert '{{' not in _m, _d
     open(os.path.join(DIST, '3b', _d, 'index.html'), 'w', encoding='utf-8').write(_m)
     os.remove(_ej)
+# model verisindeki parça bilgileri: yayına yalnız İngilizce metin çıkar; çevrilmemiş metin kalırsa üretim durur
+_cev = [(re.compile(a), b) for a, b in _json.load(open(os.path.join(KOK, 'ceviri3b.json'), encoding='utf-8'))]
+_tr = re.compile(r'[ğışĞİŞÇüöÜÖ]|(?<![Ff]a)ç')
+def _ing(x):
+    if isinstance(x, dict):
+        if 'tr' in x: x = {**{k: v for k, v in x.items() if k != 'tr'}, 'en': x.get('en', x['tr'])}
+        return {k: _ing(v) for k, v in x.items()}
+    if isinstance(x, list): return [_ing(v) for v in x]
+    if isinstance(x, str):
+        for a, b in _cev: x = a.sub(b, x)
+        assert not _tr.search(x), 'çevrilmemiş metin: ' + x
+    return x
+for _d in os.listdir(os.path.join(DIST, '3b')):
+    for _f in ('model-tam.bin', 'model-tam-inc.bin') if _d != 'ortak' else ():
+        _p = os.path.join(DIST, '3b', _d, _f); _b = open(_p, 'rb').read(); _n = int.from_bytes(_b[:4], 'little')
+        _v = _json.loads(_b[4:4 + _n]); _ad = [x['tr']['b'] for x in _v['sablon']]; _v = _ing(_v)
+        for x, a in zip(_v['sablon'], _ad): x['ad'] = a   # ekranda görünmez: gercek.js malzemeyi bu iç addan tanır
+        _h = _json.dumps(_v, ensure_ascii=False, separators=(',', ':')).encode('utf-8'); _h += b' ' * (-len(_h) % 4)
+        open(_p, 'wb').write(len(_h).to_bytes(4, 'little') + _h + _b[4 + _n:])
+# Türkçe görseller yayına çıkmaz
+for _p, _, _fs in os.walk(os.path.join(DIST, 'img')):
+    for _f in _fs:
+        if '-tr.' in _f: os.remove(os.path.join(_p, _f))
 # önbellek: veri değişince adres de değişsin (GitHub Pages dosyaları 10 dk önbellekte tutar)
 import hashlib
 _or = os.path.join(KOK, '3b', 'ortak')
@@ -477,11 +439,11 @@ for _d in os.listdir(os.path.join(DIST, '3b')):
     open(_i, 'w', encoding='utf-8').write(_m)
 for _f in ('stil.css', 'site.js'): shutil.copy(os.path.join(KOK, _f), os.path.join(DIST, _f))
 for _k in EVLER: os.remove(os.path.join(DIST, 'img', 'ev', _k, 'asama.json'))
-os.makedirs(os.path.join(DIST, 'indir'))
-for _f in (PDF_AD[x] for x in DILLER): shutil.copy(os.path.join(KOK, 'rehber', 'pdf', _f), os.path.join(DIST, 'indir', _f))
+for _y in ('download', 'indir'):   # indir: eskiden paylaşılmış adres çalışmaya devam etsin
+    os.makedirs(os.path.join(DIST, _y)); shutil.copy(os.path.join(KOK, 'rehber', 'pdf', PDF_AD['en']), os.path.join(DIST, _y, PDF_AD['en']))
 # ana sayfa rehber bandı için yazısız kesit görseli (renkler sabit)
 RENK = {'--cds-text-primary': '#1F2937', '--cds-text-secondary': '#6B7280', '--cds-chart-axis': '#9CA3AF', '--cds-chart-grid': '#E5E7EB', '--cds-chart-categorical-1': '#D9843F', '--cds-chart-reference-tint': '#F3E6D6'}
-_svg = open(os.path.join(KOK, 'rehber', 'cizim', 'out', 'ev2-kesit-tr.svg'), encoding='utf-8').read()
+_svg = open(os.path.join(KOK, 'rehber', 'cizim', 'out', 'ev2-kesit-en.svg'), encoding='utf-8').read()
 _svg = re.sub(r'<text[^>]*>.*?</text>', '', _svg).replace('viewBox="0 0 760 630"', 'viewBox="130 60 500 520"')
 _svg = re.sub(r'var\((--[a-z0-9-]+)\)', lambda m: RENK[m.group(1)], _svg)
 open(os.path.join(DIST, 'img', 'rehber-kesit.svg'), 'w', encoding='utf-8').write(_svg)
@@ -493,11 +455,16 @@ for L in DILLER:
     for k in SATILAN: urun(k, L)
 # kapalı dillerin eski adresleri: aynı sayfanın İngilizcesine yönlendiren küçük sayfalar
 def yonlendir(eski, yeni):
+    if eski.endswith('/'): eski += 'index.html'
     hedef = S['alan_adi'] + temiz(yeni)
     yaz(eski, f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>Structbox</title><link rel="canonical" href="{hedef}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={hedef}"></head><body><a href="{hedef}">{hedef}</a></body></html>')
-# eski Arapça adresler (/ar/...) aynı yolun İngilizcesine gider
-for p in ('home', 'cat', 'guide', 'faq', 'about'): yonlendir('/ar/' + T['en'][p][len('/en/'):], T['en'][p])
-for k in SATILAN: yonlendir('/ar/' + T['en']['prod'](k)[len('/en/'):], T['en']['prod'](k))
+# eski adresler: /ar/..., /en/... ve kökteki Türkçe sayfalar (Türkçe ad yalnız bu yönlendirme için urunler.json'dan okunur)
+_en = T['en']
+for _y in [_en[p] for p in ('home', 'cat', 'guide', 'faq', 'about')] + [kyol(c, 'en') for c in S['kategoriler']] + [_en['prod'](k) for k in SATILAN]:
+    for _o in ('/en', '/ar'): yonlendir(_o + _y, _y)
+for _e, p in S['eski_sayfalar'].items(): yonlendir(_e, _en[p])
+for c in S['kategoriler']: yonlendir('/' + c['eski_yol'] + '.html', kyol(c, 'en'))
+for k in SATILAN: yonlendir(f'/urun/{slug(U[k]["tr"]["title"])}.html', _en['prod'](k))
 # paylaşım görselleri (WhatsApp, Instagram, Facebook bağlantı önizlemesi): 1200 × 630 jpg
 from PIL import Image
 def paylas_gorseli(ad, urunler):

@@ -1,12 +1,13 @@
 {
- "bakis": [0.8, -0.92, 0.13],
- "baslik_tr": "Verandalı Ahşap Ev 3+1 · 3B montaj modeli",
- "baslik_en": "Timber Frame House, 3 Bed with Veranda (Porch) · 3D assembly model",
- "aciklama_meta": "Verandalı Ahşap Ev 3+1 planının 3B montaj modeli (çatı katı dahil): temelden anahtar teslime her aşamayı montaj paftalarındaki sırayla aç, kapat, döndür.",
- "not_mm_tr": "Metrik ev: 12,50 × 10,00 m · Türkiye ve Avrupa paftaları",
- "not_inc_tr": "İnç evi: 40 × 32 ft · ABD paftaları",
- "not_mm_en": "Metric house: 12.50 × 10.00 m · Europe and Türkiye sheets",
- "not_inc_en": "Imperial house: 40 × 32 ft · US sheets",
+ "bakis": [
+  0.8,
+  -0.92,
+  0.13
+ ],
+ "baslik": "Timber Frame House, 3 Bed with Veranda (Porch) · 3D assembly model",
+ "aciklama_meta": "Timber Frame House, 3 Bed with Veranda (Porch): explore the free 3D assembly model. Open every build stage from foundation to garden, lift off the roof, click parts and measure.",
+ "not_mm": "Metric house: 12.50 × 10.00 m · metric sheets",
+ "not_inc": "Imperial house: 40 × 32 ft · US sheets",
  "cati": [
   99,
   2,

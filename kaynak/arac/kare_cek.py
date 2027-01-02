@@ -29,8 +29,8 @@ EV = {'house': dict(ev='ev1', asama=[0, 1, 2, 4, 5, 8, 10, 11, 12, 13, 15, 17, 1
                      ic=[(1, (9250, 7900, 3600), (6400, -6800, 18500)), (2, (9250, 7800, 700), (7600, -7400, 18600))], oda=('13600,8200,1300', '9500,6100,1950'))}
 def kisa(s): return re.sub(r'\s*\([^)]*\)', '', re.sub(r'^\d\d · (M-\d\d · [\d.\-]+ )?', '', s))
 def webp(im, yol, w, q): os.makedirs(os.path.dirname(yol), exist_ok=True); im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(yol, quality=q, method=6)
-def ac(c, ev, ek_='', L='tr'):
-    pg = c.new_page(); pg.goto(f'http://site.test/3b/{ev}/?lang={L}&birim=mm{ek_}'); pg.wait_for_function('window.__gercek', timeout=300000)
+def ac(c, ev, ek_=''):
+    pg = c.new_page(); pg.goto(f'http://site.test/3b/{ev}/?birim=mm{ek_}'); pg.wait_for_function('window.__gercek', timeout=300000)
     pg.add_style_tag(content='.panel,.ipucu{display:none!important}'); return pg
 def kam(pg, t, k):
     t, k = (x if isinstance(x, str) else ','.join(map(str, x)) for x in (t, k))
@@ -49,8 +49,8 @@ def ev_al(c, k):
     ad = [{'no': s, 'tr': re.sub(' P1–P3 ve H', '', kisa(et[s][0])), 'en': re.sub(' P1–P3 and H', '', kisa(et[s][1]))} for s in E['asama']]; ad[-1].update(tr='Bahçe: ev bitti', en='Garden: the house is finished')
     json.dump(ad, open(f'{d}/asama.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 def oz_al(c):       # "3B modelde neler yapabilirsin" görselleri (iki dilde)
-    for L in ('tr', 'en'):
-        pg = ac(c, 'ev2', L=L); pg.add_style_tag(content='#kart{font-size:.95rem!important;width:400px!important}#olcu-etiket{font-size:1.5rem!important;padding:8px 16px!important}#olcu-etiket small{font-size:1.1rem!important}')
+    for L in ('en',):
+        pg = ac(c, 'ev2'); pg.add_style_tag(content='#kart{font-size:.95rem!important;width:400px!important}#olcu-etiket{font-size:1.5rem!important;padding:8px 16px!important}#olcu-etiket small{font-size:1.1rem!important}')
         def kay(ad): webp(al(pg, .3), f'{CIK}/oz-{ad}-{L}.webp', 900, 82); print('oz', ad, L, flush=True)
         pg.evaluate('K.asamaya(18)'); kam(pg, (9200, 8000, 2300), (-6700, -20800, 11500)); kay('asama')
         kam(pg, (6500, 6000, 4600), (-3200, -7600, 12400)); pg.wait_for_timeout(1500); pg.mouse.click(330, 300); pg.wait_for_timeout(1500); kay('kart'); pg.keyboard.press('Escape')

@@ -199,7 +199,7 @@ void gercekMal(){
     for (const p of ps) {
       const say = p.n / 9;
       for (let i = 0; i < p.ts.length; i++) {
-        const t0 = p.off + p.ts[i], t1 = p.off + (i + 1 < p.ts.length ? p.ts[i + 1] : say), ad = V.sablon[V.bilgi[p.bi[i]][0]].tr.b, m = malzeme(k, p.r, p.d, ad);
+        const t0 = p.off + p.ts[i], t1 = p.off + (i + 1 < p.ts.length ? p.ts[i + 1] : say), ad = V.sablon[V.bilgi[p.bi[i]][0]].ad, m = malzeme(k, p.r, p.d, ad);
         const mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
         for (let q = t0 * 9; q < t1 * 9; q++) { const e = q % 3, v = poz[q]; if (v < mn[e]) mn[e] = v; if (v > mx[e]) mx[e] = v; }
         const b = mx.map((v, e) => v - mn[e]), ek = b.indexOf(Math.max(...b)), tohum = Math.abs(Math.imul(((mn[0] + mn[1] * 31 + mn[2] * 17) | 0) + 7919, 2654435761 | 0) >>> 13) % 256;
@@ -279,7 +279,7 @@ void gercekMal(){
       const poz = p.mesh.userData.orj || p.mesh.geometry.attributes.position.array;
       for (let i = 0; i < p.ts.length; i++) {
         const t0 = p.off + p.ts[i], t1 = p.off + (i + 1 < p.ts.length ? p.ts[i + 1] : p.n / 9), b = new THREE.Box3(); for (let q = t0 * 9; q < t1 * 9; q += 3) b.expandByPoint(new THREE.Vector3(poz[q], poz[q + 1], poz[q + 2]));
-        const ad = V.sablon[V.bilgi[p.bi[i]][0]].tr.b, c = b.getCenter(new THREE.Vector3());
+        const ad = V.sablon[V.bilgi[p.bi[i]][0]].ad, c = b.getCenter(new THREE.Vector3());
         if (k === 'arazi') { if (b.max.x - b.min.x > 9000) A = A ? A.union(b) : b.clone(); continue; }
         if (/^(Ağaç|Tree)/.test(ad)) { if (p.r.toUpperCase() === '#6B4F36') agac.push([c.x, c.y, 0]); else { let e = null, u = 1e9; agac.forEach((a) => { const m = Math.hypot(a[0] - c.x, a[1] - c.y); if (m < u) { u = m; e = a; } }); if (e && u < 2500) e[2] = Math.max(e[2], b.max.z); else cali.ust = Math.max(cali.ust || 0, b.max.z); } continue; }
         if (/^(Çalı|Shrub)/.test(ad)) { const e = cali.find((q) => Math.hypot(q.x - c.x, q.y - c.y) < 450); if (e) { e.z = Math.max(e.z, b.max.z); e.r = Math.max(e.r, b.max.x - c.x + Math.abs(c.x - e.x)); } else cali.push({x: c.x, y: c.y, z: b.max.z, r: (b.max.x - b.min.x) / 2}); continue; }
@@ -310,7 +310,7 @@ void gercekMal(){
     // akşam ışıkları: lambaların kendi yerleri
     const amp = [], pen = [], evK = new THREE.Box3();
     V.parcalar.forEach((p) => { const k = V.etiketler[p.e].k; if (k !== 'elektrik_son' && k !== 'pencere' && k !== 'beton') return; const poz = p.mesh.userData.orj || p.mesh.geometry.attributes.position.array;
-      for (let i = 0; i < p.ts.length; i++) { const ad = V.sablon[V.bilgi[p.bi[i]][0]].tr.b, t0 = p.off + p.ts[i], t1 = p.off + (i + 1 < p.ts.length ? p.ts[i + 1] : p.n / 9), b = new THREE.Box3(); for (let q = t0 * 9; q < t1 * 9; q += 3) b.expandByPoint(new THREE.Vector3(poz[q], poz[q + 1], poz[q + 2]));
+      for (let i = 0; i < p.ts.length; i++) { const ad = V.sablon[V.bilgi[p.bi[i]][0]].ad, t0 = p.off + p.ts[i], t1 = p.off + (i + 1 < p.ts.length ? p.ts[i + 1] : p.n / 9), b = new THREE.Box3(); for (let q = t0 * 9; q < t1 * 9; q += 3) b.expandByPoint(new THREE.Vector3(poz[q], poz[q + 1], poz[q + 2]));
         const c = b.getCenter(new THREE.Vector3()), u = b.getSize(new THREE.Vector3());
         if (k === 'beton') { evK.union(b); continue; }
         if (k === 'elektrik_son') { if (['#FBFAF4', '#F7F4E8'].includes(p.r.toUpperCase())) amp.push(new THREE.Vector4(c.x, c.y, b.min.z - 20, 1)); continue; }
@@ -324,7 +324,7 @@ void gercekMal(){
     if (window.__gercekBilgi) console.log('SAY lamba ' + amp.length + ' pencere ' + pen.length);
     isiklar.forEach((l) => sahne.remove(l)); isiklar = []; const yerL = [];
     V.parcalar.forEach((p) => { const k = V.etiketler[p.e].k; if (k !== 'peyzaj' && k !== 'elektrik_son') return; const poz = p.mesh.userData.orj || p.mesh.geometry.attributes.position.array;
-      for (let i = 0; i < p.ts.length; i++) { const ad = V.sablon[V.bilgi[p.bi[i]][0]].tr.b; if (malzeme(k, p.r, p.d, ad).f !== 2) continue; const t0 = p.off + p.ts[i], t1 = p.off + (i + 1 < p.ts.length ? p.ts[i + 1] : p.n / 9), b = new THREE.Box3(); for (let q = t0 * 9; q < t1 * 9; q += 3) b.expandByPoint(new THREE.Vector3(poz[q], poz[q + 1], poz[q + 2])); const c = b.getCenter(new THREE.Vector3());
+      for (let i = 0; i < p.ts.length; i++) { const ad = V.sablon[V.bilgi[p.bi[i]][0]].ad; if (malzeme(k, p.r, p.d, ad).f !== 2) continue; const t0 = p.off + p.ts[i], t1 = p.off + (i + 1 < p.ts.length ? p.ts[i + 1] : p.n / 9), b = new THREE.Box3(); for (let q = t0 * 9; q < t1 * 9; q += 3) b.expandByPoint(new THREE.Vector3(poz[q], poz[q + 1], poz[q + 2])); const c = b.getCenter(new THREE.Vector3());
         const tur = k === 'peyzaj' ? 0 : p.r.toUpperCase() === '#F4E7B8' ? (/Veranda|Porch/.test(ad) ? 1 : 2) : 9; if (tur < 9) yerL.push([c, tur, p.e]); } });
     yerL.slice(0, 8).forEach(([c, t, e]) => { const l = new THREE.PointLight(new THREE.Color().setRGB(1, .70, .42, THREE.LinearSRGBColorSpace), [.75, 5.5, 2.2][t] * 1e6, [6000, 12000, 7000][t], 2); l.position.copy(c); if (t === 1) l.position.z -= 120; if (t === 2) l.position.y -= 130; l.userData.e = e; l.visible = false; isiklar.push(l); sahne.add(l); });
   }
