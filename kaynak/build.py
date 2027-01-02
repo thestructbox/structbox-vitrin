@@ -210,16 +210,17 @@ def yaz(yol, icerik):
 # ---------------------------------------------------------------- sayfalar
 def video_kutu(yt, baslik, kapak, sure, etiket, olay):
     return f'''<div class="video"><a class="video-ac" href="https://www.youtube.com/watch?v={yt}" data-yt="{yt}" data-baslik="{e(baslik)}" data-olay="{olay}" rel="noopener" aria-label="{e(etiket)}"><img src="/img/video/{kapak}" alt="" width="1280" height="720" loading="lazy"><span class="video-d" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="video-s">{sure}</span></a></div>'''
+def yapim_yazi(k): return (S.get('yapim_yazi') or {}).get(k) or T['en']['yv_s']
 def yapim_video(k, L):   # ürünün yapım videoları (site.json > yapim_videolari): inç + metrik
     t = T[L]; v = (S.get('yapim_videolari') or {}).get(k)
     if not v: return ''
     sira = ['inc', 'metrik']
     ad = {'metrik': t['yv_m'], 'inc': t['yv_i']}
     kutu = ''.join(f'<figure>{video_kutu(v[b]["youtube"], v[b]["baslik"], f"{k}-{b}.webp", v[b]["sure_yazi"], t["yv_o"] + ": " + ad[b], f"{k}-{b}")}' + (f'<figcaption>{e(ad[b])}</figcaption>' if len(sira) > 1 else '') + '</figure>' for b in sira)
-    return f'''<section class="kap blok yapim" id="video"><h2>{e(t['yv_t'])}</h2><p class="alt-baslik">{e(t['yv_s'])}{f" {e(t['yv_n'])}" if t['yv_n'] else ''}</p><div class="yapim-v{' tek' if len(sira) == 1 else ''}">{kutu}</div></section>'''
+    return f'''<section class="kap blok yapim" id="video"><h2>{e(t['yv_t'])}</h2><p class="alt-baslik">{e(yapim_yazi(k))}{f" {e(t['yv_n'])}" if t['yv_n'] else ''}</p><div class="yapim-v{' tek' if len(sira) == 1 else ''}">{kutu}</div></section>'''
 def yapim_ld(k, L):
     v = (S.get('yapim_videolari') or {}).get(k) or {}
-    return [{'@context': 'https://schema.org', '@type': 'VideoObject', 'name': x['baslik'], 'description': T['en']['yv_s'], 'thumbnailUrl': [f"{S['alan_adi']}/img/video/{k}-{b}.webp"], 'uploadDate': x['tarih'], 'duration': x['sure'], 'inLanguage': 'en', 'embedUrl': 'https://www.youtube-nocookie.com/embed/' + x['youtube']} for b, x in v.items()]
+    return [{'@context': 'https://schema.org', '@type': 'VideoObject', 'name': x['baslik'], 'description': yapim_yazi(k), 'thumbnailUrl': [f"{S['alan_adi']}/img/video/{k}-{b}.webp"], 'uploadDate': x['tarih'], 'duration': x['sure'], 'inLanguage': 'en', 'embedUrl': 'https://www.youtube-nocookie.com/embed/' + x['youtube']} for b, x in v.items()]
 def video(L):      # tanıtım videosu: YouTube ancak oynat düğmesine basılınca yüklenir (site.js), o zamana kadar çerez yok
     t = T[L]; v = S.get('video') or {}
     if not v.get('youtube'): return ''

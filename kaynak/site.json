@@ -32,7 +32,27 @@
     "sure_yazi": "8:01",
     "tarih": "2027-01-02"
    }
+  },
+  "desk": {
+   "metrik": {
+    "youtube": "IsVb-HFZDsE",
+    "baslik": "How to Build a Desk, Step by Step | Metric Version",
+    "sure": "PT7M",
+    "sure_yazi": "7:00",
+    "tarih": "2027-01-02"
+   },
+   "inc": {
+    "youtube": "zsWed4cw82w",
+    "baslik": "How to Build a Desk, Step by Step | Inch Version",
+    "sure": "PT7M5S",
+    "sure_yazi": "7:05",
+    "tarih": "2027-01-02"
+   }
   }
+ },
+ "yapim_yazi": {
+  "_aciklama": "Yapım videolarının altındaki cümle. Yazılmayan ürün build.py içindeki genel cümleyi (yv_s) kullanır.",
+  "desk": "Every step from the first cut to fixing the top, with every screw hidden. Pick the version that matches your lumber."
  },
  "video": {
   "_aciklama": "Ana sayfadaki tanıtım videosu. youtube: videonun kimliği; boş bırakılırsa bölüm siteden kalkar. Kapak görseli: img/video/tanitim.webp",
